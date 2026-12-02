@@ -1,0 +1,1353 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jhon Davis — Diseño Gráfico, Video & Animación 2D</title>
+  <link rel="icon" type="image/png" href="icon_JD-banner.png" />
+
+  <!-- Tipografías editoriales minimalistas -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Iconos Lucide -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            canvas: '#0F0E0F',        /* Fondo oscuro plomo solicitado */
+            surface: '#171618',       /* Elevación sutil para tarjetas y botones */
+            obsidian: '#F5F5F0',      /* Blanco hueso/marfil para textos principales */
+            ivory: '#F7F4C8',         /* Crema cálido del isotipo JD */
+            limeBrand: '#B4D916',     /* Verde lima vibrante del arte de firma */
+            emeraldBrand: '#10B981',  /* Verde esmeralda luminoso para modo oscuro */
+            sageMuted: '#9A9B96',     /* Gris cálido legible sobre fondo plomo */
+            hairline: '#262427',      /* Líneas divisoras ultra sutiles en modo oscuro */
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #0F0E0F;
+      color: #F5F5F0;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Retícula sutil inspirada en el fondo geométrico del arte de firma */
+    .signature-grid {
+      background-size: 48px 48px;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    }
+
+    /* Ocultar barras de desplazamiento manteniendo scroll táctil fluido */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Carrusel horizontal estilo Instagram con snap preciso */
+    .ig-carousel-track {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .ig-carousel-slide {
+      flex: 0 0 100%;
+      width: 100%;
+      scroll-snap-align: center;
+      scroll-snap-stop: always;
+    }
+
+    /* Transiciones limpias de tarjetas */
+    .work-card {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .work-card:hover .work-media {
+      transform: scale(1.015);
+    }
+    .work-media {
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Subrayado sutil para filtros activos */
+    .filter-link {
+      position: relative;
+    }
+    .filter-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0%;
+      height: 2px;
+      background-color: #B4D916;
+      transition: width 0.25s ease;
+    }
+    .filter-link.active::after {
+      width: 100%;
+    }
+  </style>
+</head>
+
+<body class="min-h-screen selection:bg-limeBrand selection:text-canvas">
+
+  <!-- NAVEGACIÓN MINIMALISTA (Solo marca + identidad) -->
+  <header class="sticky top-0 z-40 bg-canvas/90 backdrop-blur-md border-b border-hairline w-full">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+      <!-- Isotipo JD oficial + Nombre y especialidad -->
+      <a href="#" class="flex items-center gap-3.5 group shrink-0">
+        <div class="w-10 h-10 rounded-full bg-surface border border-hairline flex items-center justify-center shadow-sm group-hover:border-limeBrand/50 transition-colors shrink-0 overflow-hidden">
+          <img
+            src="icon_JD-banner.png"
+            alt="Isotipo Jhon Davis"
+            onerror="this.style.display='none'"
+            class="w-full h-full object-cover rounded-full"
+          />
+        </div>
+        <div class="flex flex-col leading-tight">
+          <span class="font-display font-bold text-base tracking-tight text-obsidian whitespace-nowrap">Jhon Davis</span>
+          <span class="text-[11px] font-medium text-sageMuted whitespace-nowrap">Diseño Visual & Motion</span>
+        </div>
+      </a>
+    </div>
+  </header>
+
+  <!-- HERO MINIMALISTA CON BANNER PANORÁMICO INTEGRADO -->
+  <section class="relative overflow-hidden border-b border-hairline w-full bg-canvas">
+    <!-- Imagen panorámica de fondo posicionada a la derecha -->
+    <div class="absolute inset-0 pointer-events-none select-none overflow-hidden">
+      <img
+        src="Banner web1.jpg"
+        alt="Jhon Davis — Edición de video y diseño publicitario"
+        onerror="this.style.display='none'"
+        class="w-full h-full object-cover object-[78%_center] sm:object-right opacity-35 sm:opacity-65 transition-opacity duration-500"
+      />
+      <!-- Degradado lateral para lectura perfecta sobre la izquierda y fusión con #0F0E0F -->
+      <div class="absolute inset-0 bg-gradient-to-r from-[#0F0E0F] via-[#0F0E0F]/92 sm:via-[#0F0E0F]/80 to-[#0F0E0F]/35 sm:to-transparent"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-[#0F0E0F] via-transparent to-[#0F0E0F]/50"></div>
+    </div>
+
+    <div class="relative z-10 max-w-5xl mx-auto px-5 sm:px-8 py-16 sm:py-24">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-10 lg:gap-12">
+        <div class="max-w-xl w-full">
+          <!-- Indicador orgánico sutil -->
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface border border-hairline mb-6">
+            <span class="w-2 h-2 rounded-full bg-limeBrand"></span>
+            <span class="text-xs font-medium text-sageMuted">Disponible para proyectos freelance y remotos</span>
+          </div>
+
+          <h1 class="font-display text-3xl sm:text-5xl font-bold tracking-tight text-obsidian leading-[1.12] mb-5">
+            Diseño gráfico, edición de video y animación 2D con enfoque comercial.
+          </h1>
+
+          <p class="text-base sm:text-lg text-sageMuted leading-relaxed mb-8 max-w-xl font-normal">
+            Identidad visual, sistemas para redes sociales y motion graphics pensados para destacar marcas y convertir.
+          </p>
+
+          <!-- Acciones principales (Fila 1: Navegación interna | Fila 2: Contacto directo) -->
+          <div class="flex flex-col gap-3">
+            <!-- Fila 1: Explorar piezas + Sobre mí -->
+            <div class="flex flex-nowrap items-center gap-2.5 sm:gap-3">
+              <a href="#proyectos" class="inline-flex items-center gap-2 px-4 py-3 sm:px-5 rounded-full bg-ivory hover:bg-white text-canvas text-sm font-semibold whitespace-nowrap transition-colors">
+                <span>Explorar piezas</span>
+                <i data-lucide="arrow-down" class="w-4 h-4 shrink-0"></i>
+              </a>
+
+              <a href="#sobre-mi" class="inline-flex items-center gap-2 px-4 py-3 sm:px-5 rounded-full bg-ivory hover:bg-white text-canvas text-sm font-semibold whitespace-nowrap transition-colors">
+                <span>Sobre mí</span>
+                <i data-lucide="arrow-down" class="w-4 h-4 shrink-0"></i>
+              </a>
+            </div>
+
+            <!-- Fila 2: Enviar Email (izquierda) + WhatsApp (derecha) -->
+            <div class="flex flex-nowrap items-center gap-2.5 sm:gap-3">
+              <a href="https://mail.google.com/mail/?view=cm&fs=1&to=hola@jhondavis.site&su=Consulta%20de%20proyecto%20—%20Portafolio" target="_blank" rel="noopener noreferrer" onclick="copyEmail(true)" class="inline-flex items-center gap-2 px-4 py-3 sm:px-5 rounded-full bg-surface hover:bg-white/5 text-obsidian border border-hairline hover:border-limeBrand/60 text-sm font-medium whitespace-nowrap transition-all">
+                <i data-lucide="mail" class="w-4 h-4 text-limeBrand shrink-0"></i>
+                <span>Enviar Email</span>
+                <i data-lucide="arrow-up-right" class="w-4 h-4 text-sageMuted shrink-0"></i>
+              </a>
+
+              <a href="https://wa.me/584149231226?text=Hola%20Jhon,%20vi%20tu%20portafolio%20y%20me%20gustar%C3%ADa%20conversar%20sobre%20un%20proyecto." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-3 sm:px-5 rounded-full bg-surface hover:bg-white/5 text-obsidian border border-hairline hover:border-emeraldBrand/60 text-sm font-medium whitespace-nowrap transition-all">
+                <span class="w-2 h-2 rounded-full bg-emeraldBrand shrink-0"></span>
+                <span>WhatsApp</span>
+                <i data-lucide="arrow-up-right" class="w-4 h-4 text-sageMuted shrink-0"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tarjeta flotante 1:1 no cliqueable para mini video en bucle -->
+        <div class="w-64 sm:w-72 md:w-80 aspect-square shrink-0 rounded-2xl overflow-hidden bg-surface/90 backdrop-blur-md border border-white/15 shadow-[0_24px_60px_rgba(0,0,0,0.85)] pointer-events-none select-none relative">
+          <video
+            src="showreel-mini.mp4"
+            autoplay
+            loop
+            muted
+            playsinline
+            disablepictureinpicture
+            controlslist="nodownload nofullscreen noremoteplayback"
+            onerror="this.style.display='none'"
+            class="w-full h-full object-cover"
+          ></video>
+          <!-- Marco interior sutil para acabado premium -->
+          <div class="absolute inset-0 rounded-2xl ring-1 ring-inset ring-white/10"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN DE PORTAFOLIO (PROTAGONISMO ABSOLUTO DE LAS PIEZAS) -->
+  <main id="proyectos" class="max-w-5xl mx-auto px-5 sm:px-8 py-14 sm:py-20">
+
+    <!-- Encabezado editorial de la galería -->
+    <div class="mb-7">
+      <h2 class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-obsidian">
+        Proyectos Seleccionados
+      </h2>
+      <p class="text-sm text-sageMuted mt-1.5">
+        Explora por formato o desliza cada pieza para ver los detalles.
+      </p>
+    </div>
+
+    <!-- Barra de filtros minimalista alineada a la izquierda (multilínea visible en móvil) -->
+    <div class="flex items-center justify-start pb-6 mb-10 border-b border-hairline">
+      <div class="flex flex-wrap items-center gap-x-5 gap-y-3.5 sm:gap-x-6">
+        <button onclick="filterProjects('all')" data-filter="all" class="filter-link active text-sm font-medium text-obsidian whitespace-nowrap transition-colors">
+          Todos
+        </button>
+        <button onclick="filterProjects('single')" data-filter="single" class="filter-link text-sm font-medium text-sageMuted hover:text-obsidian whitespace-nowrap transition-colors">
+          Piezas Gráficas
+        </button>
+        <button onclick="filterProjects('carousel')" data-filter="carousel" class="filter-link text-sm font-medium text-sageMuted hover:text-obsidian whitespace-nowrap transition-colors">
+          Carruseles
+        </button>
+        <button onclick="filterProjects('reels')" data-filter="reels" class="filter-link text-sm font-medium text-sageMuted hover:text-obsidian whitespace-nowrap transition-colors">
+          Reels & Vertical
+        </button>
+        <button onclick="filterProjects('logos')" data-filter="logos" class="filter-link text-sm font-medium text-sageMuted hover:text-obsidian whitespace-nowrap transition-colors">
+          Logos Animados
+        </button>
+      </div>
+    </div>
+
+    <!-- Cuadrícula Editorial de 2 Columnas con proporción Instagram (4:5) -->
+    <div id="portfolio-grid" class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-14">
+      <!-- Se renderiza dinámicamente desde JS -->
+    </div>
+
+  </main>
+
+  <!-- SECCIÓN BIOGRAFÍA (Fondo #000001 fundido con retrato Foto-bio.jpg) -->
+  <section id="sobre-mi" class="bg-[#000001] border-t border-hairline w-full overflow-hidden">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 pt-16 sm:pt-24 pb-0 md:py-20">
+      <div class="grid grid-cols-1 md:grid-cols-12 items-center gap-10 md:gap-12">
+        
+        <!-- Columna Izquierda: Biografía breve -->
+        <div class="md:col-span-7">
+          <div class="inline-flex items-center gap-2 text-xs font-medium text-limeBrand mb-3">
+            <span class="w-1.5 h-1.5 rounded-full bg-limeBrand"></span>
+            <span>Sobre mí</span>
+          </div>
+
+          <h2 class="font-display text-2xl sm:text-4xl font-bold text-obsidian tracking-tight leading-tight mb-5">
+            Hola, soy Jhon Davis.
+          </h2>
+
+          <div class="space-y-4 text-sm sm:text-base text-sageMuted leading-relaxed">
+            <p>
+              Soy diseñador gráfico, editor de video y animador 2D enfocado en crear piezas visuales con criterio comercial y estética editorial para marcas, creadores y emprendimientos.
+            </p>
+            <p>
+              Combino dirección de arte, retoque publicitario, sistemas de carruseles para redes sociales y motion graphics en After Effects y Premiere Pro para transformar ideas en contenido claro, atractivo y memorable.
+            </p>
+          </div>
+
+          <!-- Especialidades clave -->
+          <div class="mt-7 pt-6 border-t border-white/10 flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-xs font-medium text-obsidian">Diseño Publicitario</span>
+            <span class="px-3 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-xs font-medium text-obsidian">Carruseles & Social Media</span>
+            <span class="px-3 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-xs font-medium text-obsidian">Edición de Video</span>
+            <span class="px-3 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-xs font-medium text-obsidian">Animación 2D & Logos</span>
+          </div>
+        </div>
+
+        <!-- Columna Derecha: Retrato fundido sobre #000001 -->
+        <div class="md:col-span-5 flex justify-center md:justify-end">
+          <div class="relative w-full max-w-xs sm:max-w-sm aspect-square overflow-hidden bg-[#000001]">
+            <img
+              src="Foto-bio.jpg"
+              alt="Retrato de Jhon Davis"
+              onerror="this.style.display='none'"
+              class="w-full h-full object-cover object-top select-none"
+            />
+            <!-- Viñeta sutil en bordes para integración orgánica con #000001 -->
+            <div class="pointer-events-none absolute inset-0 shadow-[inset_0_0_32px_14px_#000001]"></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO MINIMALISTA -->
+  <footer id="contacto" class="border-t border-hairline bg-surface/40">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 py-16 sm:py-20">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-10">
+
+        <div class="max-w-md">
+          <div class="inline-flex items-center gap-2 text-xs font-medium text-emeraldBrand mb-3">
+            <span class="w-1.5 h-1.5 rounded-full bg-emeraldBrand"></span>
+            <span>Contacto directo</span>
+          </div>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-obsidian tracking-tight mb-3">
+            ¿Tienes un proyecto o marca en mente? Conversemos.
+          </h2>
+          <p class="text-sm text-sageMuted leading-relaxed">
+            Disponible para identidades de marca, piezas publicitarias, edición de video para redes y motion graphics 2D.
+          </p>
+        </div>
+
+        <!-- Botones de contacto directo (WhatsApp y Enviar Email) -->
+        <div class="flex flex-nowrap items-center gap-2.5 sm:gap-3.5 md:justify-end">
+          <a href="https://wa.me/584149231226?text=Hola%20Jhon,%20vi%20tu%20portafolio%20y%20me%20gustar%C3%ADa%20conversar%20sobre%20un%20proyecto." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-4 py-3 sm:px-6 sm:py-3.5 rounded-full bg-surface hover:bg-white/5 text-obsidian border border-hairline hover:border-emeraldBrand/60 text-sm sm:text-base font-medium whitespace-nowrap transition-all">
+            <span class="w-2.5 h-2.5 rounded-full bg-emeraldBrand shrink-0"></span>
+            <span>WhatsApp</span>
+            <i data-lucide="arrow-up-right" class="w-4 h-4 text-sageMuted shrink-0"></i>
+          </a>
+
+          <a href="https://mail.google.com/mail/?view=cm&fs=1&to=hola@jhondavis.site&su=Consulta%20de%20proyecto%20—%20Portafolio" target="_blank" rel="noopener noreferrer" onclick="copyEmail(true)" class="inline-flex items-center justify-center gap-2 px-4 py-3 sm:px-6 sm:py-3.5 rounded-full bg-surface hover:bg-white/5 text-obsidian border border-hairline hover:border-limeBrand/60 text-sm sm:text-base font-medium whitespace-nowrap transition-all">
+            <i data-lucide="mail" class="w-4 h-4 text-limeBrand shrink-0"></i>
+            <span>Enviar Email</span>
+            <i data-lucide="arrow-up-right" class="w-4 h-4 text-sageMuted shrink-0"></i>
+          </a>
+        </div>
+
+      </div>
+
+      <div class="mt-14 pt-6 border-t border-hairline flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-sageMuted">
+        <p>© 2026 Jhon Davis — Diseño Gráfico, Video & Animación 2D</p>
+        <p class="font-medium text-obsidian">jhondavis.site</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL / VISOR ESTILO INSTAGRAM (Pantalla completa con deslizamiento táctil en móvil) -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden bg-black/95 backdrop-blur-md">
+    <div class="w-full h-[100dvh] md:p-6 flex items-center justify-center">
+
+      <!-- Contenedor principal: Pantalla completa 100% en móvil, tarjeta dividida estilo IG Web en escritorio -->
+      <div class="relative w-full h-full md:w-auto md:max-w-[95vw] md:h-[86vh] md:max-h-[760px] bg-canvas md:bg-surface md:border md:border-hairline md:rounded-2xl overflow-hidden flex flex-col md:flex-row shadow-2xl">
+
+        <!-- Cabecera móvil estilo Instagram (Usuario + Contador + Cerrar) -->
+        <div class="flex md:hidden items-center justify-between px-4 py-3 bg-canvas border-b border-hairline shrink-0 z-20">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-7 h-7 rounded-full bg-surface border border-hairline flex items-center justify-center shrink-0">
+              <span class="font-display text-[11px] font-bold text-ivory">JD</span>
+            </div>
+            <div class="min-w-0">
+              <p class="text-xs font-semibold text-obsidian truncate">jhondavis</p>
+              <p id="modal-mobile-subtitle" class="text-[11px] text-sageMuted truncate">Carrusel Editorial</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3 shrink-0">
+            <span id="modal-mobile-counter" class="hidden text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-surface border border-hairline text-obsidian">1/8</span>
+            <button onclick="closeProjectModal()" aria-label="Cerrar" class="w-9 h-9 rounded-full bg-surface border border-hairline text-obsidian flex items-center justify-center active:scale-95 transition-transform">
+              <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- ZONA DE IMAGEN / CARRUSEL TÁCTIL (Estilo Instagram continuo 4:5 sin franjas) -->
+        <div id="modal-media-container" class="relative flex-1 md:flex-none md:aspect-[4/5] md:h-full bg-black flex items-center justify-center overflow-hidden min-h-0">
+
+          <!-- Píldora contadora superior derecha (Estilo Instagram 1/8) -->
+          <div id="modal-counter-pill" class="hidden md:flex items-center px-3 py-1 rounded-full bg-black/75 backdrop-blur-md border border-white/10 text-xs font-semibold text-white absolute top-4 right-4 z-20 pointer-events-none">
+            1/8
+          </div>
+
+          <!-- Pista deslizable con dedo (Touch Swipe + Scroll Snap) -->
+          <div id="modal-carousel-track" class="ig-carousel-track w-full h-full no-scrollbar">
+            <!-- Láminas inyectadas por JS -->
+          </div>
+
+          <!-- Flechas de navegación discretas para escritorio -->
+          <button id="prev-slide-btn" onclick="navigateModalSlide(-1)" aria-label="Anterior" class="hidden md:flex absolute left-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-black/65 hover:bg-black/90 text-white border border-white/15 items-center justify-center transition-all opacity-80 hover:opacity-100">
+            <i data-lucide="chevron-left" class="w-5 h-5"></i>
+          </button>
+          <button id="next-slide-btn" onclick="navigateModalSlide(1)" aria-label="Siguiente" class="hidden md:flex absolute right-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-black/65 hover:bg-black/90 text-white border border-white/15 items-center justify-center transition-all opacity-80 hover:opacity-100">
+            <i data-lucide="chevron-right" class="w-5 h-5"></i>
+          </button>
+
+          <!-- Indicador de puntos inferior estilo Instagram -->
+          <div id="modal-dots" class="hidden absolute bottom-3 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/50 backdrop-blur-sm">
+            <!-- Puntos generados dinámicamente -->
+          </div>
+        </div>
+
+        <!-- PANEL DE INFORMACIÓN (Compacto abajo en móvil, columna lateral estilo IG en escritorio) -->
+        <aside class="w-full md:w-[340px] lg:w-[360px] bg-surface border-t md:border-t-0 md:border-l border-hairline flex flex-col shrink-0">
+
+          <!-- Cabecera escritorio estilo Instagram -->
+          <div class="hidden md:flex items-center justify-between px-5 py-4 border-b border-hairline">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-full bg-canvas border border-hairline flex items-center justify-center">
+                <span class="font-display text-xs font-bold text-ivory">JD</span>
+              </div>
+              <div>
+                <p class="text-xs font-semibold text-obsidian leading-tight">jhondavis</p>
+                <p id="modal-category" class="text-[11px] text-emeraldBrand font-medium">Redes & Carruseles</p>
+              </div>
+            </div>
+            <button onclick="closeProjectModal()" aria-label="Cerrar" class="w-8 h-8 rounded-full hover:bg-white/5 text-sageMuted hover:text-obsidian flex items-center justify-center transition-colors">
+              <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <!-- Descripción del proyecto -->
+          <div class="px-4 py-3.5 sm:p-5 overflow-y-auto max-h-[26vh] md:max-h-none md:flex-1">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <h3 id="modal-title" class="font-display text-base sm:text-lg font-bold text-obsidian leading-snug">
+                Título del proyecto
+              </h3>
+            </div>
+            <p id="modal-client" class="text-xs text-limeBrand font-medium mb-2.5">
+              Cliente / Formato
+            </p>
+            <p id="modal-desc" class="text-xs sm:text-sm text-sageMuted leading-relaxed">
+              Descripción breve del proyecto.
+            </p>
+          </div>
+
+          <!-- Pie fijo con acción directa -->
+          <div class="px-4 py-3 sm:px-5 sm:py-3.5 bg-canvas/70 border-t border-hairline flex items-center justify-end gap-3 shrink-0">
+            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=hola@jhondavis.site&su=Consulta%20de%20proyecto%20—%20Portafolio" target="_blank" rel="noopener noreferrer" onclick="copyEmail(true)" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-ivory hover:bg-white text-canvas text-xs font-semibold transition-colors">
+              <span>Escribir correo</span>
+              <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST DE CONFIRMACIÓN -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-xl bg-surface border border-hairline text-obsidian text-xs font-medium shadow-xl">
+    <span class="w-2 h-2 rounded-full bg-limeBrand"></span>
+    <span id="toast-text">Correo copiado: hola@jhondavis.site</span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // DATOS DEL PORTAFOLIO (Piezas Gráficas + Carruseles Reales + Video)
+    // =========================================================================
+    const portfolioItems = [
+      // --- PIEZAS GRÁFICAS (SINGLE) ---
+      {
+        id: 'beer-and-bear-single',
+        title: 'Beer & Bear — Campaña Publicitaria',
+        client: 'Pieza Única · Fotomontaje & Retoque Comercial',
+        category: 'single',
+        categoryLabel: 'Piezas Gráficas',
+        year: '2026',
+        description: 'Composición publicitaria de producto con integración fotográfica de alto impacto, salpicaduras, iluminación dramática y tratamiento de color comercial.',
+        type: 'image',
+        imageUrl: '1. Piezas Gráficas/Beer-and-bear-single.jpg'
+      },
+      {
+        id: 'fanta-single',
+        title: 'Fanta — Key Visual de Producto',
+        client: 'Pieza Única · Dirección de Arte & Publicidad',
+        category: 'single',
+        categoryLabel: 'Piezas Gráficas',
+        year: '2026',
+        description: 'Pieza publicitaria vibrante enfocada en frescura y dinamismo visual, integrando empaques, fruta en suspensión y paleta cromática cálida.',
+        type: 'image',
+        imageUrl: '1. Piezas Gráficas/Fanta-single.jpg'
+      },
+      {
+        id: 'devaderm-single',
+        title: 'Devaderm — Pureza & Cuidado Dermatológico',
+        client: 'Pieza Única · Retoque Cosmético & Composición',
+        category: 'single',
+        categoryLabel: 'Piezas Gráficas',
+        year: '2026',
+        description: 'Composición limpia y etérea que transmite suavidad y ligereza mediante integración atmosférica, iluminación natural y acabados de producto.',
+        type: 'image',
+        imageUrl: '1. Piezas Gráficas/Devaderm-single.jpg'
+      },
+      {
+        id: 'peanut-single',
+        title: 'Peanut Butter — Fotomontaje Gastronómico',
+        client: 'Pieza Única · Retoque & Composición 3D/Foto',
+        category: 'single',
+        categoryLabel: 'Piezas Gráficas',
+        year: '2026',
+        description: 'Pieza comercial dinámica con elementos en gravedad cero, texturas cremosas y composición centrada en el atractivo visual del producto.',
+        type: 'image',
+        imageUrl: '1. Piezas Gráficas/Peanut-single.jpg'
+      },
+
+      // --- CARRUSELES (CAROUSEL) ---
+      {
+        id: 'passat-vr6-carousel',
+        title: 'Passat GLX VR6 — Powered by Schrick',
+        client: 'Carrusel Editorial · Gráfica Textil & Mockups',
+        category: 'carousel',
+        categoryLabel: 'Carruseles',
+        year: '2026',
+        description: 'Serie editorial de 8 láminas diseñada en formato vertical 4:5 para Instagram. Explora estética halftone de alto contraste, cultura automotriz de los 90 y aplicación real en prendas streetwear.',
+        type: 'carousel',
+        slides: [
+          { src: '2. Carruseles/Playera Passat GLX VR6 - Personal/Playera-Passat-GLX-VR6-carousel (1).jpg', caption: 'Portada · Passat GLX VR6 Powered By SCHRICK' },
+          { src: '2. Carruseles/Playera Passat GLX VR6 - Personal/Playera-Passat-GLX-VR6-carousel (2).jpg', caption: 'Gráfica Principal · Edición Carmesí' },
+          { src: '2. Carruseles/Playera Passat GLX VR6 - Personal/Playera-Passat-GLX-VR6-carousel (3).jpg', caption: 'Detalle de Textura y Estampado Textil' },
+          { src: '2. Carruseles/Playera Passat GLX VR6 - Personal/Playera-Passat-GLX-VR6-carousel (4).jpg', caption: 'Aplicación Streetwear · Hoodie Backprint' },
+          { src: '2. Carruseles/Playera Passat GLX VR6 - Personal/Playera-Passat-GLX-VR6-carousel (5).jpg', caption: 'Variante Monocromática · Blanco & Negro' },
+          { src: '2. Carruseles/Playera Passat GLX VR6 - Personal/Playera-Passat-GLX-VR6-carousel (6).jpg', caption: 'Mockup Lifestyle · Camiseta Vintage' },
+          { src: '2. Carruseles/Playera Passat GLX VR6 - Personal/Playera-Passat-GLX-VR6-carousel (7).jpg', caption: 'Presentación de Producto · Edición Limitada' },
+          { src: '2. Carruseles/Playera Passat GLX VR6 - Personal/Playera-Passat-GLX-VR6-carousel (8).jpg', caption: 'Cierre de Marca · Jhon Davis' }
+        ]
+      },
+      {
+        id: 'jetta-vr6-carousel',
+        title: 'Jetta GLX VR6 — Motorsport Apparel',
+        client: 'Carrusel Editorial · Gráfica Automotriz & Streetwear',
+        category: 'carousel',
+        categoryLabel: 'Carruseles',
+        year: '2026',
+        description: 'Carrusel de 6 láminas con estética editorial automotriz, planos técnicos blueprint y presentación en indumentaria urbana de alto impacto visual.',
+        type: 'carousel',
+        slides: [
+          { src: '2. Carruseles/Playera Jetta GLX VR6 - Personal/Playera-Jetta-GLX-VR6-carousel (1).jpg', caption: 'Portada · Jetta GLX VR6' },
+          { src: '2. Carruseles/Playera Jetta GLX VR6 - Personal/Playera-Jetta-GLX-VR6-carousel (2).jpg', caption: 'Arte Principal · Blueprint & Motorsport' },
+          { src: '2. Carruseles/Playera Jetta GLX VR6 - Personal/Playera-Jetta-GLX-VR6-carousel (3).jpg', caption: 'Detalle de Espalda · Estampado Gráfico' },
+          { src: '2. Carruseles/Playera Jetta GLX VR6 - Personal/Playera-Jetta-GLX-VR6-carousel (4).jpg', caption: 'Vista Frontal · Minimal Branding' },
+          { src: '2. Carruseles/Playera Jetta GLX VR6 - Personal/Playera-Jetta-GLX-VR6-carousel (5).jpg', caption: 'Detalle Lateral · Manga y Acabados' },
+          { src: '2. Carruseles/Playera Jetta GLX VR6 - Personal/Playera-Jetta-GLX-VR6-carousel (6).jpg', caption: 'Presentación Completa · Front & Back' }
+        ]
+      },
+      {
+        id: 'alejandro-cocacola-carousel',
+        title: 'Caso de Estudio: Coca-Cola — Branding & Estrategia',
+        client: 'Carrusel Educativo · Marca Personal',
+        category: 'carousel',
+        categoryLabel: 'Carruseles',
+        year: '2026',
+        description: 'Carrusel narrativo de 6 láminas sobre evolución de marca, posicionamiento emocional y adaptabilidad visual diseñado para maximizar guardados y lecturas en Instagram.',
+        type: 'carousel',
+        slides: [
+          { src: '2. Carruseles/Cocacóla - Alejandro Castillo/Alejandro-Cocacóla-carousel (1).jpg', caption: 'Portada · ¿Cómo una marca de más de 100 años sigue siendo #1?' },
+          { src: '2. Carruseles/Cocacóla - Alejandro Castillo/Alejandro-Cocacóla-carousel (2).jpg', caption: 'Posicionamiento Emocional' },
+          { src: '2. Carruseles/Cocacóla - Alejandro Castillo/Alejandro-Cocacóla-carousel (3).jpg', caption: 'Escucha Activa del Mercado' },
+          { src: '2. Carruseles/Cocacóla - Alejandro Castillo/Alejandro-Cocacóla-carousel (4).jpg', caption: 'Diversificación sin Perder el Foco' },
+          { src: '2. Carruseles/Cocacóla - Alejandro Castillo/Alejandro-Cocacóla-carousel (5).jpg', caption: 'Evolución Constante en Imagen y Canales' },
+          { src: '2. Carruseles/Cocacóla - Alejandro Castillo/Alejandro-Cocacóla-carousel (6).jpg', caption: 'Conclusión y Llamado a la Acción' }
+        ]
+      },
+      {
+        id: 'spiderman-botox-carousel',
+        title: 'Campaña Creativa · Clínica Apoquindo (Mixto)',
+        client: 'Carrusel Mixto (Foto + Video) · Salud & Estética',
+        category: 'carousel',
+        categoryLabel: 'Carruseles',
+        year: '2026',
+        description: 'Carrusel interactivo de 4 láminas con efecto de continuidad visual entre slides y cierre animado en video MP4 para mayor retención.',
+        type: 'carousel',
+        slides: [
+          { src: '2. Carruseles/Spiderman Botox - Frenemy/Spiderman-botox-carousel (1).jpg', caption: 'Slide 1 · Gancho Visual' },
+          { src: '2. Carruseles/Spiderman Botox - Frenemy/Spiderman-botox-carousel (2).jpg', caption: 'Slide 2 · Continuidad Panorámica' },
+          { src: '2. Carruseles/Spiderman Botox - Frenemy/Spiderman-botox-carousel (3).jpg', caption: 'Slide 3 · Transición Visual' },
+          { videoSrc: '2. Carruseles/Spiderman Botox - Frenemy/Spiderman-botox-carousel (4).mp4', caption: 'Slide 4 · Cierre Animado Clínica Apoquindo' }
+        ]
+      },
+      {
+        id: 'mundial-botox-carousel',
+        title: 'Especial Mundial — Estética Preventiva',
+        client: 'Carrusel Temático · Marketing Médico',
+        category: 'carousel',
+        categoryLabel: 'Carruseles',
+        year: '2026',
+        description: 'Serie editorial de 7 láminas que aprovecha tendencias deportivas para educar de forma entretenida y clara sobre tratamientos estéticos preventivos.',
+        type: 'carousel',
+        slides: [
+          { src: '2. Carruseles/Mundial de BOTOX - Frenemy/Mundial-de-botox-carousel (1).jpg', caption: 'Portada · Especial Mundial' },
+          { src: '2. Carruseles/Mundial de BOTOX - Frenemy/Mundial-de-botox-carousel (2).jpg', caption: 'Análisis Visual 1' },
+          { src: '2. Carruseles/Mundial de BOTOX - Frenemy/Mundial-de-botox-carousel (3).jpg', caption: 'Análisis Visual 2' },
+          { src: '2. Carruseles/Mundial de BOTOX - Frenemy/Mundial-de-botox-carousel (4).jpg', caption: 'Enfoque Preventivo' },
+          { src: '2. Carruseles/Mundial de BOTOX - Frenemy/Mundial-de-botox-carousel (5).jpg', caption: 'Señales Clave a Evaluar' },
+          { src: '2. Carruseles/Mundial de BOTOX - Frenemy/Mundial-de-botox-carousel (6).jpg', caption: 'Beneficios y Aplicación Natural' },
+          { src: '2. Carruseles/Mundial de BOTOX - Frenemy/Mundial-de-botox-carousel (7).jpg', caption: 'Cierre · Agenda tu Evaluación' }
+        ]
+      },
+      {
+        id: 'spiderman-carillas-carousel',
+        title: 'Carillas Dentales — Estética & Sonrisa',
+        client: 'Carrusel Continuo · Odontología Estética',
+        category: 'carousel',
+        categoryLabel: 'Carruseles',
+        year: '2026',
+        description: 'Carrusel de 4 láminas unidas por un hilo visual continuo, comparando cerámica vs. resina con estética oscura de alto contraste.',
+        type: 'carousel',
+        slides: [
+          { src: '2. Carruseles/Spiderman Carillas Carrousel - Frenemy/Spiderman-carillas-carousel (1).jpg', caption: 'Portada · Carillas Estéticas' },
+          { src: '2. Carruseles/Spiderman Carillas Carrousel - Frenemy/Spiderman-carillas-carousel (2).jpg', caption: 'Transición Visual' },
+          { src: '2. Carruseles/Spiderman Carillas Carrousel - Frenemy/Spiderman-carillas-carousel (3).jpg', caption: 'Comparativa: Cerámica vs. Resina' },
+          { src: '2. Carruseles/Spiderman Carillas Carrousel - Frenemy/Spiderman-carillas-carousel (4).jpg', caption: 'Cierre · Comenta Sonrisa' }
+        ]
+      },
+
+      // --- REELS & VERTICAL (8 Videos locales en 3. Reels & Vertical/) ---
+      {
+        id: 'reel-arte-barroco',
+        title: 'Arte Barroco — Techos & Arquitectura',
+        client: 'Reel Vertical 9:16 · Edición Comercial',
+        category: 'reels',
+        categoryLabel: 'Reels & Vertical',
+        year: '2026',
+        description: 'Edición vertical dinámica destacando acabados arquitectónicos y ritmo visual diseñado para maximizar retención en redes.',
+        type: 'local-video',
+        aspect: '9:16',
+        videoSrc: '3. Reels & Vertical/Arte Barróco-techos-reels.mp4'
+      },
+      {
+        id: 'reel-asados-don-abel',
+        title: 'Asados Don Abel — Tacos & Gastronomía',
+        client: 'Reel Vertical 9:16 · Food & Social Media',
+        category: 'reels',
+        categoryLabel: 'Reels & Vertical',
+        year: '2026',
+        description: 'Montaje gastronómico de alto apetito con cortes rítmicos, diseño sonoro y gradación cálida para atraer comensales.',
+        type: 'local-video',
+        aspect: '9:16',
+        videoSrc: '3. Reels & Vertical/Asados Don Abel-tacos-reels.mp4'
+      },
+      {
+        id: 'reel-canal-de-vida-1',
+        title: 'Canal de Vida — Producción Institucional I',
+        client: 'Reel Vertical 9:16 · Storytelling & Mensaje',
+        category: 'reels',
+        categoryLabel: 'Reels & Vertical',
+        year: '2025',
+        description: 'Edición narrativa en formato vertical con ritmo envolvente, tipografía en pantalla y narrativa visual.',
+        type: 'local-video',
+        aspect: '9:16',
+        videoSrc: '3. Reels & Vertical/Canal de vida-1-reels.mp4'
+      },
+      {
+        id: 'reel-canal-de-vida-2',
+        title: 'Canal de Vida — Producción Institucional II',
+        client: 'Reel Vertical 9:16 · Edición & Ritmo',
+        category: 'reels',
+        categoryLabel: 'Reels & Vertical',
+        year: '2026',
+        description: 'Pieza vertical optimizada para interacción orgánica con cortes limpios y dinamismo visual.',
+        type: 'local-video',
+        aspect: '9:16',
+        videoSrc: '3. Reels & Vertical/Canal de Vida-2-reels.mp4'
+      },
+      {
+        id: 'reel-contevial-presentacion',
+        title: 'Contevial — Presentación Corporativa',
+        client: 'Reel Vertical 9:16 · Industria & Construcción',
+        category: 'reels',
+        categoryLabel: 'Reels & Vertical',
+        year: '2026',
+        description: 'Video corporativo adaptado a formato vertical mostrando capacidad operativa, maquinaria y respaldo de marca.',
+        type: 'local-video',
+        aspect: '9:16',
+        videoSrc: '3. Reels & Vertical/Contevial-Presentación-reels.mp4'
+      },
+      {
+        id: 'reel-contevial-vialidad',
+        title: 'Contevial — Proyectos de Vialidad',
+        client: 'Reel Vertical 9:16 · Infraestructura',
+        category: 'reels',
+        categoryLabel: 'Reels & Vertical',
+        year: '2026',
+        description: 'Cápsula dinámica sobre obras viales con transiciones limpias y enfoque informativo.',
+        type: 'local-video',
+        aspect: '9:16',
+        videoSrc: '3. Reels & Vertical/Contevial-Vialidad-reels.mp4'
+      },
+      {
+        id: 'reel-namacar-mazda',
+        title: 'Namacar — Mazda 3 (2019)',
+        client: 'Reel Vertical 9:16 · Automotriz',
+        category: 'reels',
+        categoryLabel: 'Reels & Vertical',
+        year: '2026',
+        description: 'Showcase automotriz con tomas dinámicas, detalle interior/exterior y edición rítmica para venta de vehículos.',
+        type: 'local-video',
+        aspect: '9:16',
+        videoSrc: '3. Reels & Vertical/Namacar-mazda 3 2019-reels.mp4'
+      },
+      {
+        id: 'reel-smk-priority',
+        title: 'SMK Priority Club — Nueva Imagen',
+        client: 'Reel Vertical 9:16 · Lanzamiento de Marca',
+        category: 'reels',
+        categoryLabel: 'Reels & Vertical',
+        year: '2025',
+        description: 'Pieza de lanzamiento y renovación visual con estética moderna y transiciones de alto impacto.',
+        type: 'local-video',
+        aspect: '9:16',
+        videoSrc: '3. Reels & Vertical/SMK Priority Club-nueva imagen-reels.mp4'
+      },
+
+      // --- LOGOS ANIMADOS (8 Videos 1:1 en bucle continuo sin clic/expansión) ---
+      {
+        id: 'logo-almacen-parrales',
+        title: 'Almacén Parrales — Logo Reveal',
+        client: 'Animación 2D · Bucle 1:1',
+        category: 'logos',
+        categoryLabel: 'Logos Animados',
+        type: 'logo-loop',
+        videoSrc: '4. Logos Animados/AlmacénParrales-logoanimado-logos.mp4'
+      },
+      {
+        id: 'logo-dentalk',
+        title: 'Dentalk — Identidad en Movimiento',
+        client: 'Animación 2D · Bucle 1:1',
+        category: 'logos',
+        categoryLabel: 'Logos Animados',
+        type: 'logo-loop',
+        videoSrc: '4. Logos Animados/Dentalk-logoanimado-logos.mp4'
+      },
+      {
+        id: 'logo-geodomos',
+        title: 'GeoDomos — Logo Reveal',
+        client: 'Animación 2D · Bucle 1:1',
+        category: 'logos',
+        categoryLabel: 'Logos Animados',
+        type: 'logo-loop',
+        videoSrc: '4. Logos Animados/GeoDomos-logoanimado-logos.mp4'
+      },
+      {
+        id: 'logo-k',
+        title: 'Marca K — Motion Identity',
+        client: 'Animación 2D · Bucle 1:1',
+        category: 'logos',
+        categoryLabel: 'Logos Animados',
+        type: 'logo-loop',
+        videoSrc: '4. Logos Animados/K-logoanimado-logos.mp4'
+      },
+      {
+        id: 'logo-natugraph',
+        title: 'Natugraph — Logo Reveal',
+        client: 'Animación 2D · Bucle 1:1',
+        category: 'logos',
+        categoryLabel: 'Logos Animados',
+        type: 'logo-loop',
+        videoSrc: '4. Logos Animados/Natugraph-logoanimado-logos.mp4'
+      },
+      {
+        id: 'logo-sacierp',
+        title: 'SaciERP — Identidad Corporativa 2D',
+        client: 'Animación 2D · Bucle 1:1',
+        category: 'logos',
+        categoryLabel: 'Logos Animados',
+        type: 'logo-loop',
+        videoSrc: '4. Logos Animados/SaciERP-logoanimado-logos.mp4'
+      },
+      {
+        id: 'logo-smk',
+        title: 'SMK — Logo Reveal',
+        client: 'Animación 2D · Bucle 1:1',
+        category: 'logos',
+        categoryLabel: 'Logos Animados',
+        type: 'logo-loop',
+        videoSrc: '4. Logos Animados/SMK-logoanimado-logos.mp4'
+      },
+      {
+        id: 'logo-spigen',
+        title: 'Spigen — Motion Logo',
+        client: 'Animación 2D · Bucle 1:1',
+        category: 'logos',
+        categoryLabel: 'Logos Animados',
+        type: 'logo-loop',
+        videoSrc: '4. Logos Animados/Spigen-logoanimado-logos.mp4'
+      }
+    ];
+
+    let activeModalSlides = [];
+    let currentModalIndex = 0;
+
+    // Genera un respaldo SVG limpio en caso de que aún no subas una imagen local
+    function createFallbackDataUri(title, sub, index = 1) {
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350">
+          <rect width="1080" height="1350" fill="#141315"/>
+          <rect x="60" y="60" width="960" height="1230" rx="24" fill="none" stroke="#2A282C" stroke-width="2"/>
+          <circle cx="540" cy="590" r="140" fill="none" stroke="#B4D916" stroke-width="2" opacity="0.4"/>
+          <text x="540" y="585" fill="#F7F4C8" font-family="sans-serif" font-size="42" font-weight="700" text-anchor="middle">${title}</text>
+          <text x="540" y="640" fill="#9A9B96" font-family="sans-serif" font-size="22" letter-spacing="4" text-anchor="middle">${sub || 'LÁMINA ' + index}</text>
+        </svg>`;
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    // Genera la vista previa visual para proyectos sin archivo externo todavía
+    function renderVisualPreview(item) {
+      if (item.type === 'carousel' && item.slides && item.slides.length > 0) {
+        const slidesHtml = item.slides.map((slide, idx) => {
+          // Soporte para lámina de video local (.mp4/.webm) dentro de un carrusel mixto
+          if (slide.videoSrc) {
+            return `
+              <div class="ig-carousel-slide relative w-full h-full bg-black flex items-center justify-center">
+                <video
+                  src="${slide.videoSrc}"
+                  autoplay
+                  loop
+                  muted
+                  playsinline
+                  class="w-full h-full object-cover select-none pointer-events-none"
+                ></video>
+                <span class="absolute bottom-3 right-3 z-10 px-2 py-0.5 rounded-full bg-black/70 border border-white/15 text-[10px] font-semibold text-limeBrand uppercase tracking-wider pointer-events-none">
+                  Video
+                </span>
+              </div>
+            `;
+          }
+
+          // Soporte para lámina de YouTube dentro de un carrusel mixto
+          if (slide.youtubeId) {
+            return `
+              <div class="ig-carousel-slide relative w-full h-full bg-black flex items-center justify-center">
+                <img
+                  src="https://img.youtube.com/vi/${slide.youtubeId}/hqdefault.jpg"
+                  alt="${slide.caption || 'Video Slide'}"
+                  loading="lazy"
+                  class="w-full h-full object-cover opacity-80 select-none pointer-events-none"
+                />
+                <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                  <div class="w-12 h-12 rounded-full bg-ivory/95 text-canvas flex items-center justify-center shadow-lg">
+                    <i data-lucide="play" class="w-4 h-4 fill-current ml-0.5"></i>
+                  </div>
+                </div>
+              </div>
+            `;
+          }
+
+          // Lámina estándar de imagen
+          // Lámina de imagen dentro del modal (edge-to-edge continuo sin bordes negros)
+          const fallback = createFallbackDataUri(item.title, slide.caption, idx + 1);
+          return `
+            <div class="ig-carousel-slide relative w-full h-full flex items-center justify-center bg-black overflow-hidden">
+              <img
+                src="${slide.src}"
+                alt="${slide.caption}"
+                onerror="this.onerror=null;this.src='${fallback}';"
+                class="w-full h-full object-contain md:object-cover select-none"
+              />
+            </div>
+          `;
+        }).join('');
+
+        const dotsHtml = item.slides.map((_, idx) => `
+          <span class="card-dot-${item.id} w-1.5 h-1.5 rounded-full transition-all ${idx === 0 ? 'bg-limeBrand w-3' : 'bg-white/40'}"></span>
+        `).join('');
+
+        return `
+          <div class="relative w-full h-full group/carousel" onclick="event.stopPropagation()">
+            <!-- Pista deslizable directamente en la tarjeta -->
+            <div
+              id="card-track-${item.id}"
+              onscroll="syncCardCarousel('${item.id}', ${item.slides.length})"
+              onclick="openProjectModal('${item.id}', getCardCurrentIndex('${item.id}'))"
+              class="ig-carousel-track w-full h-full no-scrollbar cursor-pointer"
+            >
+              ${slidesHtml}
+            </div>
+
+            <!-- Contador estilo Instagram arriba a la derecha (1/8) -->
+            <div id="card-badge-${item.id}" class="absolute top-3.5 right-3.5 z-10 px-2.5 py-1 rounded-full bg-black/75 backdrop-blur-md border border-white/10 text-[11px] font-semibold text-white pointer-events-none">
+              1/${item.slides.length}
+            </div>
+
+            <!-- Botón expandir a pantalla completa -->
+            <button
+              type="button"
+              onclick="openProjectModal('${item.id}', getCardCurrentIndex('${item.id}'))"
+              aria-label="Ver en pantalla completa"
+              class="absolute top-3.5 left-3.5 z-10 w-8 h-8 rounded-full bg-black/65 hover:bg-black text-white border border-white/15 flex items-center justify-center opacity-90 transition-opacity"
+            >
+              <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+            </button>
+
+            <!-- Flechas rápidas en escritorio -->
+            <button
+              type="button"
+              onclick="stepCardCarousel('${item.id}', -1, ${item.slides.length})"
+              aria-label="Anterior"
+              class="hidden sm:flex absolute left-2.5 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-black/65 hover:bg-black text-white border border-white/15 items-center justify-center opacity-0 group-hover/carousel:opacity-100 transition-opacity"
+            >
+              <i data-lucide="chevron-left" class="w-4 h-4"></i>
+            </button>
+            <button
+              type="button"
+              onclick="stepCardCarousel('${item.id}', 1, ${item.slides.length})"
+              aria-label="Siguiente"
+              class="hidden sm:flex absolute right-2.5 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-black/65 hover:bg-black text-white border border-white/15 items-center justify-center opacity-0 group-hover/carousel:opacity-100 transition-opacity"
+            >
+              <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </button>
+
+            <!-- Puntos indicadores estilo Instagram abajo -->
+            <div class="absolute bottom-3 left-1/2 -translate-x-1/2 z-10 flex items-center gap-1 px-2.5 py-1 rounded-full bg-black/55 backdrop-blur-sm pointer-events-none">
+              ${dotsHtml}
+            </div>
+          </div>
+        `;
+      }
+
+      if (item.imageUrl) {
+        return `<img src="${item.imageUrl}" alt="${item.title}" class="work-media w-full h-full object-cover" />`;
+      }
+
+      if (item.type === 'logo-loop' && item.videoSrc) {
+        return `
+          <video
+            src="${item.videoSrc}"
+            autoplay
+            loop
+            muted
+            playsinline
+            disablepictureinpicture
+            controlslist="nodownload nofullscreen noremoteplayback"
+            class="w-full h-full object-cover pointer-events-none select-none"
+          ></video>
+        `;
+      }
+
+      if (item.type === 'local-video' && item.videoSrc) {
+        return `
+          <div class="relative w-full h-full bg-black">
+            <video
+              src="${item.videoSrc}"
+              muted
+              loop
+              playsinline
+              preload="metadata"
+              onmouseenter="this.play()"
+              onmouseleave="this.pause()"
+              class="work-media w-full h-full object-cover"
+            ></video>
+            <div class="absolute inset-0 flex items-center justify-center bg-black/20 group-hover:bg-black/10 transition-colors pointer-events-none">
+              <div class="w-12 h-12 rounded-full bg-ivory/95 text-canvas flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform">
+                <i data-lucide="play" class="w-4 h-4 fill-current ml-0.5"></i>
+              </div>
+            </div>
+            <span class="absolute top-3.5 right-3.5 px-2.5 py-1 rounded-full bg-black/75 backdrop-blur-md border border-white/10 text-[10px] font-semibold text-emeraldBrand uppercase tracking-wider pointer-events-none">
+              Reel 9:16
+            </span>
+          </div>
+        `;
+      }
+
+      if (item.previewTheme === 'obsidian-lime') {
+        return `
+          <div class="work-media w-full h-full bg-[#141315] flex flex-col justify-between p-7 sm:p-9 relative overflow-hidden">
+            <div class="flex items-center justify-between">
+              <span class="w-2.5 h-2.5 rounded-full bg-limeBrand"></span>
+              <span class="text-[11px] font-mono tracking-widest text-white/40">02 / BRAND</span>
+            </div>
+            <div class="my-auto">
+              <div class="w-12 h-1 bg-limeBrand mb-4"></div>
+              <p class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-ivory">${item.previewLabel}</p>
+              <p class="text-[11px] tracking-[0.2em] text-white/55 mt-1.5">${item.previewSub}</p>
+            </div>
+            <div class="grid grid-cols-4 gap-2 pt-4 border-t border-white/10">
+              <div class="h-1.5 rounded-full bg-ivory"></div>
+              <div class="h-1.5 rounded-full bg-limeBrand"></div>
+              <div class="h-1.5 rounded-full bg-emeraldBrand"></div>
+              <div class="h-1.5 rounded-full bg-white/20"></div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (item.previewTheme === 'emerald-clean') {
+        return `
+          <div class="work-media w-full h-full bg-[#131716] flex flex-col justify-between p-7 sm:p-9 relative overflow-hidden">
+            <div class="flex items-center justify-between">
+              <span class="inline-flex items-center gap-1.5 text-[11px] font-medium text-emeraldBrand">
+                <span class="w-2 h-2 rounded-full bg-emeraldBrand"></span> REEL / 2D
+              </span>
+              <span class="text-[11px] font-mono text-white/40">03 / MOTION</span>
+            </div>
+            <div class="my-auto flex items-center justify-center">
+              <div class="relative w-36 h-36 rounded-full border border-emeraldBrand/35 flex items-center justify-center">
+                <div class="w-24 h-24 rounded-full border border-limeBrand/50 flex items-center justify-center">
+                  <div class="w-12 h-12 rounded-full bg-ivory text-canvas flex items-center justify-center shadow-md">
+                    <i data-lucide="play" class="w-4 h-4 fill-current ml-0.5"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div>
+              <p class="font-display text-xl font-bold text-obsidian">${item.previewLabel}</p>
+              <p class="text-[11px] tracking-[0.18em] text-sageMuted mt-1">${item.previewSub}</p>
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="work-media w-full h-full bg-[#171618] flex flex-col justify-between p-7 sm:p-9 relative overflow-hidden">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-mono tracking-widest text-sageMuted">CAPSULE 01</span>
+            <span class="w-2.5 h-2.5 rounded-full bg-emeraldBrand"></span>
+          </div>
+          <div class="my-auto border-y border-hairline py-6">
+            <p class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-ivory">${item.previewLabel}</p>
+            <p class="text-[11px] tracking-[0.2em] text-limeBrand mt-2 font-medium">${item.previewSub}</p>
+          </div>
+          <div class="flex items-center justify-between text-[11px] text-sageMuted">
+            <span>STUDIO GRAPHICS</span>
+            <span>4:5</span>
+          </div>
+        </div>
+      `;
+    }
+
+    // Obtener índice actual de un carrusel en tarjeta
+    function getCardCurrentIndex(id) {
+      const track = document.getElementById(`card-track-${id}`);
+      if (!track || !track.clientWidth) return 0;
+      return Math.round(track.scrollLeft / track.clientWidth);
+    }
+
+    // Sincronizar badge (1/8) y puntos al deslizar con el dedo en la tarjeta
+    function syncCardCarousel(id, total) {
+      const idx = getCardCurrentIndex(id);
+      const badge = document.getElementById(`card-badge-${id}`);
+      if (badge) badge.textContent = `${idx + 1}/${total}`;
+
+      const dots = document.querySelectorAll(`.card-dot-${id}`);
+      dots.forEach((dot, i) => {
+        if (i === idx) {
+          dot.classList.remove('bg-white/40');
+          dot.classList.add('bg-limeBrand', 'w-3');
+        } else {
+          dot.classList.remove('bg-limeBrand', 'w-3');
+          dot.classList.add('bg-white/40');
+        }
+      });
+    }
+
+    // Avanzar/retroceder con flechas en la tarjeta (escritorio)
+    function stepCardCarousel(id, dir, total) {
+      const track = document.getElementById(`card-track-${id}`);
+      if (!track) return;
+      const current = getCardCurrentIndex(id);
+      const next = (current + dir + total) % total;
+      track.scrollTo({ left: next * track.clientWidth, behavior: 'smooth' });
+    }
+
+    // Renderizar cuadrícula filtrada
+    function renderGallery(filter = 'all') {
+      const grid = document.getElementById('portfolio-grid');
+      const filtered = filter === 'all'
+        ? portfolioItems
+        : portfolioItems.filter(item => item.category === filter);
+
+      grid.innerHTML = filtered.map(item => {
+        const isLogoLoop = item.type === 'logo-loop';
+        const aspectClass = isLogoLoop ? 'aspect-square' : 'aspect-[4/5]';
+        const interactiveClass = isLogoLoop ? 'cursor-default' : 'work-card group cursor-pointer';
+        const clickAttr = isLogoLoop ? '' : `onclick="openProjectModal('${item.id}', 0)"`;
+        const titleHoverClass = isLogoLoop ? '' : 'group-hover:text-limeBrand transition-colors';
+
+        return `
+          <article ${clickAttr} class="${interactiveClass} flex flex-col">
+            <!-- Contenedor (1:1 para Logos Animados, 4:5 para el resto) -->
+            <div class="relative ${aspectClass} w-full rounded-2xl overflow-hidden border border-hairline bg-surface mb-4">
+              ${renderVisualPreview(item)}
+            </div>
+
+            <!-- Pie editorial limpio -->
+            <div class="flex items-start justify-between gap-4 px-0.5">
+              <div>
+                <h3 class="font-display text-lg font-bold text-obsidian ${titleHoverClass}">
+                  ${item.title}
+                </h3>
+                <p class="text-xs text-sageMuted mt-0.5">${item.client}</p>
+              </div>
+              <span class="text-xs font-medium text-sageMuted shrink-0 pt-1">
+                ${item.categoryLabel}
+              </span>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    // Cambiar categoría activa
+    function filterProjects(category) {
+      document.querySelectorAll('.filter-link').forEach(btn => {
+        if (btn.dataset.filter === category) {
+          btn.classList.add('active', 'text-obsidian');
+          btn.classList.remove('text-sageMuted');
+        } else {
+          btn.classList.remove('active', 'text-obsidian');
+          btn.classList.add('text-sageMuted');
+        }
+      });
+      renderGallery(category);
+    }
+
+    // =========================================================================
+    // VISOR MODAL ESTILO INSTAGRAM (Pantalla completa + Swipe táctil en móvil)
+    // =========================================================================
+    function openProjectModal(id, startSlide = 0) {
+      const item = portfolioItems.find(p => p.id === id);
+      if (!item) return;
+
+      document.getElementById('modal-category').textContent = item.categoryLabel;
+      document.getElementById('modal-mobile-subtitle').textContent = item.categoryLabel;
+      document.getElementById('modal-title').textContent = item.title;
+      document.getElementById('modal-client').textContent = item.client;
+      document.getElementById('modal-desc').textContent = item.description;
+
+      const track = document.getElementById('modal-carousel-track');
+      const dotsContainer = document.getElementById('modal-dots');
+      const counterPill = document.getElementById('modal-counter-pill');
+      const mobileCounter = document.getElementById('modal-mobile-counter');
+      const prevBtn = document.getElementById('prev-slide-btn');
+      const nextBtn = document.getElementById('next-slide-btn');
+
+      if (item.type === 'carousel' && item.slides && item.slides.length > 0) {
+        activeModalSlides = item.slides;
+        currentModalIndex = startSlide;
+
+        track.innerHTML = item.slides.map((slide, idx) => {
+          // Lámina de video MP4 dentro del modal
+          if (slide.videoSrc) {
+            return `
+              <div class="ig-carousel-slide relative w-full h-full flex items-center justify-center bg-black">
+                <video
+                  src="${slide.videoSrc}"
+                  autoplay
+                  loop
+                  muted
+                  playsinline
+                  controls
+                  class="w-full h-full object-contain"
+                ></video>
+              </div>
+            `;
+          }
+
+          // Lámina de YouTube dentro del modal
+          if (slide.youtubeId) {
+            return `
+              <div class="ig-carousel-slide relative w-full h-full flex items-center justify-center bg-black px-2 sm:px-6">
+                <div class="w-full aspect-[4/5] max-h-full rounded-xl overflow-hidden bg-black">
+                  <iframe
+                    class="w-full h-full"
+                    src="https://www.youtube.com/embed/${slide.youtubeId}?rel=0"
+                    title="${slide.caption || item.title}"
+                    frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen
+                  ></iframe>
+                </div>
+              </div>
+            `;
+          }
+
+          // Lámina de imagen dentro del modal
+          const fallback = createFallbackDataUri(item.title, slide.caption, idx + 1);
+          return `
+            <div class="ig-carousel-slide relative w-full h-full flex items-center justify-center bg-black">
+              <img
+                src="${slide.src}"
+                alt="${slide.caption}"
+                onerror="this.onerror=null;this.src='${fallback}';"
+                class="w-full h-full object-contain select-none"
+              />
+            </div>
+          `;
+        }).join('');
+
+        dotsContainer.innerHTML = item.slides.map((_, idx) => `
+          <button
+            type="button"
+            onclick="goToModalSlide(${idx})"
+            aria-label="Ir a imagen ${idx + 1}"
+            class="modal-dot w-1.5 h-1.5 rounded-full transition-all ${idx === startSlide ? 'bg-limeBrand w-3.5' : 'bg-white/40'}"
+          ></button>
+        `).join('');
+
+        dotsContainer.classList.remove('hidden');
+        counterPill.classList.remove('hidden');
+        mobileCounter.classList.remove('hidden');
+        prevBtn.classList.remove('md:hidden');
+        nextBtn.classList.remove('md:hidden');
+
+        track.onscroll = () => {
+          if (!track.clientWidth) return;
+          const idx = Math.round(track.scrollLeft / track.clientWidth);
+          if (idx !== currentModalIndex && idx >= 0 && idx < activeModalSlides.length) {
+            currentModalIndex = idx;
+            updateModalIndicators();
+          }
+        };
+      } else {
+        activeModalSlides = [];
+        currentModalIndex = 0;
+        track.onscroll = null;
+
+        dotsContainer.classList.add('hidden');
+        counterPill.classList.add('hidden');
+        mobileCounter.classList.add('hidden');
+        prevBtn.classList.add('md:hidden');
+        nextBtn.classList.add('md:hidden');
+
+        if (item.type === 'video' && item.youtubeId) {
+          track.innerHTML = `
+            <div class="w-full aspect-video max-h-full">
+              <iframe class="w-full h-full" src="https://www.youtube.com/embed/${item.youtubeId}?autoplay=1&rel=0" title="${item.title}" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+            </div>
+          `;
+        } else if (item.type === 'local-video' && item.videoSrc) {
+          track.innerHTML = `
+            <div class="w-full h-full flex items-center justify-center bg-black">
+              <video
+                src="${item.videoSrc}"
+                autoplay
+                loop
+                controls
+                playsinline
+                class="w-full h-full object-contain"
+              ></video>
+            </div>
+          `;
+        } else {
+          track.innerHTML = `
+            <div class="w-full h-full flex items-center justify-center">
+              <div class="w-full max-w-md aspect-[4/5]">
+                ${renderVisualPreview(item)}
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      const modal = document.getElementById('project-modal');
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      lucide.createIcons();
+
+      if (activeModalSlides.length > 0) {
+        updateModalIndicators();
+        requestAnimationFrame(() => {
+          track.scrollTo({ left: startSlide * track.clientWidth, behavior: 'instant' });
+        });
+      }
+    }
+
+    function updateModalIndicators() {
+      const total = activeModalSlides.length;
+      if (!total) return;
+
+      const label = `${currentModalIndex + 1}/${total}`;
+      document.getElementById('modal-counter-pill').textContent = label;
+      document.getElementById('modal-mobile-counter').textContent = label;
+
+      document.querySelectorAll('.modal-dot').forEach((dot, idx) => {
+        if (idx === currentModalIndex) {
+          dot.classList.remove('bg-white/40');
+          dot.classList.add('bg-limeBrand', 'w-3.5');
+        } else {
+          dot.classList.remove('bg-limeBrand', 'w-3.5');
+          dot.classList.add('bg-white/40');
+        }
+      });
+    }
+
+    function goToModalSlide(index) {
+      const track = document.getElementById('modal-carousel-track');
+      if (!track || !activeModalSlides.length) return;
+      currentModalIndex = index;
+      track.scrollTo({ left: index * track.clientWidth, behavior: 'smooth' });
+      updateModalIndicators();
+    }
+
+    function navigateModalSlide(direction) {
+      if (!activeModalSlides.length) return;
+      const total = activeModalSlides.length;
+      const next = (currentModalIndex + direction + total) % total;
+      goToModalSlide(next);
+    }
+
+    function closeProjectModal() {
+      document.getElementById('project-modal').classList.add('hidden');
+      document.getElementById('modal-carousel-track').innerHTML = '';
+      document.body.style.overflow = '';
+    }
+
+    document.addEventListener('keydown', (e) => {
+      const modalOpen = !document.getElementById('project-modal').classList.contains('hidden');
+      if (!modalOpen) return;
+      if (e.key === 'Escape') closeProjectModal();
+      if (e.key === 'ArrowRight') navigateModalSlide(1);
+      if (e.key === 'ArrowLeft') navigateModalSlide(-1);
+    });
+
+    // Copiar correo con feedback inmediato en toast (y soporte híbrido al abrir Gmail)
+    function copyEmail(openedGmail = false) {
+      const email = 'hola@jhondavis.site';
+      const input = document.createElement('input');
+      input.value = email;
+      document.body.appendChild(input);
+      input.select();
+      try {
+        document.execCommand('copy');
+      } catch (e) {}
+      document.body.removeChild(input);
+
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-text').textContent = openedGmail
+        ? 'Abriendo Gmail · Correo copiado: ' + email
+        : 'Copiado: ' + email;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3000);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderGallery('all');
+    });
+  </script>
+</body>
+</html>
