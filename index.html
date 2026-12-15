@@ -61,6 +61,11 @@
     .hidden {
       display: none !important;
     }
+    @media (max-width: 767px) {
+      .mobile-hide-only {
+        display: none !important;
+      }
+    }
     .sr-only {
       position: absolute;
       width: 1px;
@@ -108,6 +113,13 @@
       scroll-snap-type: x mandatory;
       scroll-behavior: smooth;
       -webkit-overflow-scrolling: touch;
+      cursor: grab;
+    }
+
+    .ig-carousel-track.is-dragging {
+      scroll-snap-type: none;
+      scroll-behavior: auto;
+      cursor: grabbing;
     }
 
     .ig-carousel-slide {
@@ -404,12 +416,12 @@
 
       <!-- Identidad de marca -->
       <a href="#" class="flex items-center gap-3.5 group">
-        <div class="magnetic-el w-10 h-10 rounded-full bg-surface border border-hairline group-hover:border-limeBrand/50 flex items-center justify-center overflow-hidden p-1.5 shadow-sm">
+        <div style="background-color: #000000 !important;" class="magnetic-el w-10 h-10 aspect-square rounded-full bg-black border border-hairline group-hover:border-limeBrand/50 flex items-center justify-center overflow-hidden p-0 shadow-sm shrink-0">
           <img
             src="icon_JD-banner.png"
             alt="Isotipo Jhon Davis"
             onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
-            class="w-full h-full object-contain"
+            class="w-full h-full object-cover scale-[1.06]"
           />
           <span style="display:none;" class="font-display font-bold text-xs tracking-tight text-ivory">JD</span>
         </div>
@@ -531,25 +543,25 @@
           <div data-parallax="32" class="orbit-parallax pointer-events-none absolute bottom-14 right-4 sm:bottom-16 sm:right-6 w-7 h-7 sm:w-9 sm:h-9 rounded-full orbit-sphere-dark z-20"></div>
           <div data-parallax="-22" class="orbit-parallax pointer-events-none absolute bottom-24 left-2 sm:bottom-28 sm:left-3 w-3 h-3 rounded-full bg-emeraldBrand/85 shadow-[0_0_14px_#10B981] z-20"></div>
 
-          <!-- 4. Píldora flotante superior izquierda (Arrastrable en PC / Fija en Móvil): MOTION 2D · AE / PR -->
+          <!-- 4. Píldora flotante superior izquierda (Solo visible en PC; oculta en móvil para no tapar el video): MOTION 2D · AE / PR -->
           <div
             data-parallax="-18"
             data-draggable-chip
             title="Arrástrame"
-            class="orbit-parallax orbit-chip md:cursor-grab md:active:cursor-grabbing absolute -top-1 left-0 sm:top-3 sm:-left-6 z-30 inline-flex items-center gap-2.5 px-4 py-2.5 sm:px-5 sm:py-3 rounded-full bg-surface/95 border border-limeBrand/40 text-xs sm:text-[13px] font-semibold tracking-wide text-obsidian"
+            class="orbit-parallax orbit-chip mobile-hide-only inline-flex cursor-grab active:cursor-grabbing absolute -top-1 left-0 sm:top-3 sm:-left-6 z-30 items-center gap-2.5 px-4 py-2.5 sm:px-5 sm:py-3 rounded-full bg-surface/95 border border-limeBrand/40 text-xs sm:text-[13px] font-semibold tracking-wide text-obsidian"
           >
             <span class="w-2 h-2 rounded-full bg-limeBrand shrink-0 shadow-[0_0_10px_#B2D715]"></span>
             <span>MOTION 2D · AE / PR</span>
           </div>
 
-          <!-- 5. Píldora flotante derecha (Enlace directo a WhatsApp): DISPONIBLE · WHATSAPP -->
+          <!-- 5. Píldora flotante derecha (Solo visible en PC; oculta en móvil para no tapar el video): DISPONIBLE · WHATSAPP -->
           <a
             href="https://wa.me/584149231226?text=Hola%20Jhon,%20vi%20tu%20portafolio%20y%20me%20gustar%C3%ADa%20conversar%20sobre%20un%20proyecto."
             target="_blank"
             rel="noopener noreferrer"
             data-parallax="22"
             title="Escribir por WhatsApp"
-            class="orbit-parallax orbit-chip group cursor-pointer absolute top-[54%] -translate-y-1/2 -right-1 sm:-right-7 z-30 inline-flex items-center gap-2.5 px-4 py-2.5 sm:px-5 sm:py-3 rounded-full bg-[#0C1411]/95 border border-emeraldBrand/45 hover:border-emeraldBrand text-xs sm:text-[13px] font-semibold tracking-wide text-obsidian transition-colors"
+            class="orbit-parallax orbit-chip group mobile-hide-only inline-flex cursor-pointer absolute top-[54%] -translate-y-1/2 -right-1 sm:-right-7 z-30 items-center gap-2.5 px-4 py-2.5 sm:px-5 sm:py-3 rounded-full bg-[#0C1411]/95 border border-emeraldBrand/45 hover:border-emeraldBrand text-xs sm:text-[13px] font-semibold tracking-wide text-obsidian transition-colors"
           >
             <span class="w-2.5 h-2.5 rounded-full bg-emeraldBrand shrink-0 shadow-[0_0_12px_#10B981] animate-dot-pulse"></span>
             <span>DISPONIBLE · WHATSAPP</span>
@@ -680,7 +692,7 @@
     </div>
 
     <!-- Barra de filtros minimalista -->
-    <div class="flex items-center justify-start pb-6 mb-10 border-b border-hairline reveal-on-scroll">
+    <div class="flex items-center justify-start pb-2 mb-8 reveal-on-scroll">
       <div class="flex flex-wrap items-center gap-x-5 gap-y-3.5 sm:gap-x-6">
         <button onclick="filterProjects('all')" data-filter="all" class="filter-link active text-sm font-medium text-obsidian whitespace-nowrap transition-colors">
           Todos
@@ -786,12 +798,12 @@
             <span>AFTER EFFECTS · PREMIERE · PS</span>
           </div>
 
-          <!-- Píldora flotante arrastrable derecha -->
+          <!-- Píldora flotante arrastrable derecha (Solo visible en PC; oculta en móvil para no tapar tu rostro) -->
           <div
             data-about-parallax="20"
             data-draggable-chip
             title="Arrástrame"
-            class="about-parallax orbit-chip cursor-grab active:cursor-grabbing absolute top-[54%] -translate-y-1/2 -right-1 sm:right-0 z-30 inline-flex items-center gap-2 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-full bg-[#0C1411]/95 border border-emeraldBrand/45 text-[11px] sm:text-xs font-semibold tracking-wide text-obsidian"
+            class="about-parallax orbit-chip mobile-hide-only inline-flex cursor-grab active:cursor-grabbing absolute top-[54%] -translate-y-1/2 -right-1 sm:right-0 z-30 items-center gap-2 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-full bg-[#0C1411]/95 border border-emeraldBrand/45 text-[11px] sm:text-xs font-semibold tracking-wide text-obsidian"
           >
             <span class="w-2 h-2 rounded-full bg-emeraldBrand shrink-0 shadow-[0_0_10px_#10B981] animate-dot-pulse"></span>
             <span>ENFOQUE COMERCIAL &amp; EDITORIAL</span>
@@ -804,12 +816,12 @@
             title="Arrástrame"
             class="about-parallax orbit-chip cursor-grab active:cursor-grabbing absolute bottom-1 left-1 sm:bottom-2 sm:left-4 z-30 flex items-center gap-2.5 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-2xl bg-surface/95 border border-white/15 text-left"
           >
-            <div class="w-8 h-8 aspect-square rounded-xl bg-black border border-hairline flex items-center justify-center shrink-0 overflow-hidden p-0">
+            <div style="background-color: #000000 !important;" class="w-9 h-9 aspect-square rounded-xl bg-black border border-hairline flex items-center justify-center shrink-0 overflow-hidden p-0">
               <img
                 src="icon_JD-banner.png"
                 alt="Isotipo Jhon Davis"
                 onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
-                class="w-full h-full object-cover pointer-events-none select-none"
+                class="w-full h-full object-cover scale-[1.06] pointer-events-none select-none"
               />
               <span style="display:none;" class="font-display font-bold text-[10px] tracking-tight text-ivory">JD</span>
             </div>
@@ -935,12 +947,12 @@
             <!-- Láminas inyectadas por JS -->
           </div>
 
-          <!-- Flechas de navegación para escritorio -->
-          <button id="prev-slide-btn" onclick="navigateModalSlide(-1)" aria-label="Anterior" class="hidden md:flex absolute left-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-black/65 hover:bg-black/90 text-white border border-white/15 items-center justify-center transition-all opacity-80 hover:opacity-100">
-            <i data-lucide="chevron-left" class="w-5 h-5"></i>
+          <!-- Flechas de navegación discretas (Anterior aparece desde la lámina 2) -->
+          <button id="prev-slide-btn" onclick="navigateModalSlide(-1)" aria-label="Anterior" class="hidden absolute left-3 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-black/45 hover:bg-black/75 backdrop-blur-sm text-white/90 hover:text-white border border-white/15 items-center justify-center transition-all cursor-pointer">
+            <i data-lucide="chevron-left" class="w-4 h-4"></i>
           </button>
-          <button id="next-slide-btn" onclick="navigateModalSlide(1)" aria-label="Siguiente" class="hidden md:flex absolute right-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-black/65 hover:bg-black/90 text-white border border-white/15 items-center justify-center transition-all opacity-80 hover:opacity-100">
-            <i data-lucide="chevron-right" class="w-5 h-5"></i>
+          <button id="next-slide-btn" onclick="navigateModalSlide(1)" aria-label="Siguiente" class="hidden absolute right-3 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-black/45 hover:bg-black/75 backdrop-blur-sm text-white/90 hover:text-white border border-white/15 items-center justify-center transition-all cursor-pointer">
+            <i data-lucide="chevron-right" class="w-4 h-4"></i>
           </button>
 
           <!-- Indicador de puntos inferior -->
@@ -2067,8 +2079,8 @@
             <div
               id="card-track-${item.id}"
               onscroll="syncCardCarousel('${item.id}', ${item.slides.length})"
-              onclick="openProjectModal('${item.id}', getCardCurrentIndex('${item.id}'))"
-              class="ig-carousel-track w-full h-full no-scrollbar cursor-pointer"
+              onclick="if (this.dataset.justDragged === 'true') { this.dataset.justDragged = 'false'; return; } openProjectModal('${item.id}', getCardCurrentIndex('${item.id}'))"
+              class="ig-carousel-track w-full h-full no-scrollbar"
             >
               ${slidesHtml}
             </div>
@@ -2078,27 +2090,20 @@
             </div>
 
             <button
-              type="button"
-              onclick="openProjectModal('${item.id}', getCardCurrentIndex('${item.id}'))"
-              aria-label="Ver en pantalla completa"
-              class="absolute top-3.5 left-3.5 z-10 w-8 h-8 rounded-full bg-black/65 hover:bg-black text-white border border-white/15 flex items-center justify-center opacity-90 transition-opacity"
-            >
-              <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
-            </button>
-
-            <button
+              id="card-prev-${item.id}"
               type="button"
               onclick="stepCardCarousel('${item.id}', -1, ${item.slides.length})"
               aria-label="Anterior"
-              class="hidden sm:flex absolute left-2.5 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-black/65 hover:bg-black text-white border border-white/15 items-center justify-center opacity-0 group-hover/carousel:opacity-100 transition-opacity"
+              class="hidden absolute left-2.5 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-black/45 hover:bg-black/75 backdrop-blur-sm text-white/90 hover:text-white border border-white/15 items-center justify-center transition-all cursor-pointer"
             >
               <i data-lucide="chevron-left" class="w-4 h-4"></i>
             </button>
             <button
+              id="card-next-${item.id}"
               type="button"
               onclick="stepCardCarousel('${item.id}', 1, ${item.slides.length})"
               aria-label="Siguiente"
-              class="hidden sm:flex absolute right-2.5 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-black/65 hover:bg-black text-white border border-white/15 items-center justify-center opacity-0 group-hover/carousel:opacity-100 transition-opacity"
+              class="flex absolute right-2.5 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-black/45 hover:bg-black/75 backdrop-blur-sm text-white/90 hover:text-white border border-white/15 items-center justify-center transition-all cursor-pointer"
             >
               <i data-lucide="chevron-right" class="w-4 h-4"></i>
             </button>
@@ -2191,6 +2196,17 @@
       const idx = getCardCurrentIndex(id);
       const badge = document.getElementById(`card-badge-${id}`);
       if (badge) badge.textContent = `${idx + 1}/${total}`;
+
+      const prevBtn = document.getElementById(`card-prev-${id}`);
+      const nextBtn = document.getElementById(`card-next-${id}`);
+      if (prevBtn) {
+        prevBtn.classList.toggle('hidden', idx === 0);
+        prevBtn.classList.toggle('flex', idx > 0);
+      }
+      if (nextBtn) {
+        nextBtn.classList.toggle('hidden', idx >= total - 1);
+        nextBtn.classList.toggle('flex', idx < total - 1);
+      }
 
       const dots = document.querySelectorAll(`.card-dot-${id}`);
       dots.forEach((dot, i) => {
@@ -2374,6 +2390,7 @@
             const innerGridClass = isWebGroup
               ? 'grid grid-cols-3 md:grid-cols-4 gap-2.5 sm:gap-4 md:gap-6'
               : 'grid grid-cols-3 md:grid-cols-2 gap-2.5 sm:gap-4 md:gap-x-8 md:gap-y-14';
+            const countLabel = String(items.length).padStart(2, '0') + (items.length === 1 ? ' PIEZA' : ' PIEZAS');
 
             return `
               <section class="w-full">
@@ -2386,9 +2403,11 @@
                     </h3>
                   </div>
                   <div class="h-[1px] flex-1 bg-hairline"></div>
-                  <span class="hidden sm:inline text-xs text-sageMuted shrink-0">
-                    ${group.subtitle}
-                  </span>
+                  <div class="flex items-center gap-2.5 shrink-0 text-xs">
+                    <span class="hidden md:inline text-sageMuted">${group.subtitle}</span>
+                    <span class="hidden md:inline text-hairline">·</span>
+                    <span class="font-mono text-[11px] font-semibold tracking-wider text-limeBrand/90">${countLabel}</span>
+                  </div>
                 </div>
 
                 <div class="${innerGridClass}">
@@ -2412,6 +2431,7 @@
         grid.style.opacity = '1';
         safeRenderIcons();
         bindInteractiveCards();
+        initCarouselMouseDrag();
         observeScrollReveals();
       }, 140);
     }
@@ -2744,8 +2764,6 @@
         dotsContainer.classList.remove('hidden');
         counterPill.classList.remove('hidden');
         mobileCounter.classList.remove('hidden');
-        prevBtn.classList.remove('md:hidden');
-        nextBtn.classList.remove('md:hidden');
 
         track.onscroll = () => {
           if (!track.clientWidth) return;
@@ -2763,8 +2781,10 @@
         dotsContainer.classList.add('hidden');
         counterPill.classList.add('hidden');
         mobileCounter.classList.add('hidden');
-        prevBtn.classList.add('md:hidden');
-        nextBtn.classList.add('md:hidden');
+        prevBtn.classList.add('hidden');
+        prevBtn.classList.remove('flex');
+        nextBtn.classList.add('hidden');
+        nextBtn.classList.remove('flex');
 
         if (item.type === 'local-video' && item.videoSrc) {
           track.innerHTML = `
@@ -2811,6 +2831,7 @@
       document.body.style.overflow = 'hidden';
       pushPreviewHistoryState('piece');
       safeRenderIcons();
+      initCarouselMouseDrag();
 
       if (activeModalSlides.length > 0) {
         updateModalIndicators();
@@ -2827,6 +2848,17 @@
       const label = `${currentModalIndex + 1}/${total}`;
       document.getElementById('modal-counter-pill').textContent = label;
       document.getElementById('modal-mobile-counter').textContent = label;
+
+      const prevBtn = document.getElementById('prev-slide-btn');
+      const nextBtn = document.getElementById('next-slide-btn');
+      if (prevBtn) {
+        prevBtn.classList.toggle('hidden', currentModalIndex === 0);
+        prevBtn.classList.toggle('flex', currentModalIndex > 0);
+      }
+      if (nextBtn) {
+        nextBtn.classList.toggle('hidden', currentModalIndex >= total - 1);
+        nextBtn.classList.toggle('flex', currentModalIndex < total - 1);
+      }
 
       document.querySelectorAll('.modal-dot').forEach((dot, idx) => {
         if (idx === currentModalIndex) {
@@ -3088,11 +3120,15 @@
         if (isDraggingCard) return;
         card.classList.remove('is-returning');
         const rect = card.getBoundingClientRect();
-        const x = (e.clientX - rect.left) / rect.width;
-        const y = (e.clientY - rect.top) / rect.height;
-        rotY = (x - 0.5) * 18;
-        rotX = (0.5 - y) * 18;
-        applyCardTransform(rotX, rotY, x * 100, y * 100, true);
+        const nx = (e.clientX - rect.left) / rect.width - 0.5;
+        const ny = (e.clientY - rect.top) / rect.height - 0.5;
+        rotX = -ny * 18;
+        rotY = nx * 18;
+        applyCardTransform(rotX, rotY, (nx + 0.5) * 100, (ny + 0.5) * 100, true);
+      });
+
+      card.addEventListener('mouseleave', () => {
+        if (!isDraggingCard) resetCard();
       });
 
       card.addEventListener('mousedown', (e) => {
@@ -3106,36 +3142,64 @@
         if (!isDraggingCard) return;
         const dx = e.clientX - dragStartX;
         const dy = e.clientY - dragStartY;
-        rotY = Math.max(-28, Math.min(28, dx * 0.18));
-        rotX = Math.max(-28, Math.min(28, -dy * 0.18));
+        rotY = Math.max(-28, Math.min(28, dx * 0.16));
+        rotX = Math.max(-28, Math.min(28, -dy * 0.16));
         applyCardTransform(rotX, rotY, 50 + rotY, 50 - rotX, true);
       });
 
       window.addEventListener('mouseup', () => {
         if (isDraggingCard) resetCard();
       });
+    }
 
-      card.addEventListener('mouseleave', () => {
-        if (!isDraggingCard) resetCard();
+    // Arrastre con mouse (drag-to-scroll) para carruseles en PC sin bloquear el clic de apertura
+    function initCarouselMouseDrag() {
+      document.querySelectorAll('.ig-carousel-track').forEach((track) => {
+        if (track.dataset.mouseDragReady === 'true') return;
+        track.dataset.mouseDragReady = 'true';
+
+        let isDown = false;
+        let startX = 0;
+        let startScrollLeft = 0;
+        let movedDistance = 0;
+
+        track.addEventListener('mousedown', (e) => {
+          if (e.button !== 0) return;
+          isDown = true;
+          movedDistance = 0;
+          startX = e.pageX;
+          startScrollLeft = track.scrollLeft;
+          track.classList.add('is-dragging');
+          e.preventDefault();
+        });
+
+        const finishDrag = () => {
+          if (!isDown) return;
+          isDown = false;
+          track.classList.remove('is-dragging');
+
+          if (movedDistance > 6) {
+            track.dataset.justDragged = 'true';
+            setTimeout(() => {
+              track.dataset.justDragged = 'false';
+            }, 120);
+          }
+
+          if (track.clientWidth > 0) {
+            const targetIdx = Math.round(track.scrollLeft / track.clientWidth);
+            track.scrollTo({ left: targetIdx * track.clientWidth, behavior: 'smooth' });
+          }
+        };
+
+        window.addEventListener('mousemove', (e) => {
+          if (!isDown) return;
+          const dx = e.pageX - startX;
+          movedDistance = Math.abs(dx);
+          track.scrollLeft = startScrollLeft - dx;
+        });
+
+        window.addEventListener('mouseup', finishDrag);
       });
-
-      card.addEventListener('touchstart', (e) => {
-        isDraggingCard = true;
-        card.classList.remove('is-returning');
-        dragStartX = e.touches[0].clientX;
-        dragStartY = e.touches[0].clientY;
-      }, { passive: true });
-
-      card.addEventListener('touchmove', (e) => {
-        if (!isDraggingCard) return;
-        const dx = e.touches[0].clientX - dragStartX;
-        const dy = e.touches[0].clientY - dragStartY;
-        rotY = Math.max(-25, Math.min(25, dx * 0.2));
-        rotX = Math.max(-25, Math.min(25, -dy * 0.2));
-        applyCardTransform(rotX, rotY, 50 + rotY, 50 - rotX, true);
-      }, { passive: true });
-
-      card.addEventListener('touchend', resetCard);
     }
 
     // Iluminación radial verde en los bordes de las tarjetas e inclinación sutil
