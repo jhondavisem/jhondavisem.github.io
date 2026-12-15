@@ -199,8 +199,12 @@
       animation: marqueeScroll 32s linear infinite;
       will-change: transform;
     }
-    .marquee-wrapper:hover .marquee-track {
-      animation-duration: 18s;
+
+    /* Fondo negro puro inmune a inversión de color en navegadores móviles para icon_JD-banner.png */
+    .jd-logo-black-box {
+      background: #000000 !important;
+      background-color: #000000 !important;
+      color-scheme: dark only;
     }
 
     /* Carrusel infinito de fondo para Logos Animados en #sobre-mi */
@@ -416,7 +420,7 @@
 
       <!-- Identidad de marca -->
       <a href="#" class="flex items-center gap-3.5 group">
-        <div style="background-color: #000000 !important;" class="magnetic-el w-10 h-10 aspect-square rounded-full bg-black border border-hairline group-hover:border-limeBrand/50 flex items-center justify-center overflow-hidden p-0 shadow-sm shrink-0">
+        <div style="background: #000000 !important; background-color: #000000 !important;" class="jd-logo-black-box magnetic-el w-10 h-10 aspect-square rounded-full bg-black border border-hairline group-hover:border-limeBrand/50 flex items-center justify-center overflow-hidden p-0 shadow-sm shrink-0">
           <img
             src="icon_JD-banner.png"
             alt="Isotipo Jhon Davis"
@@ -816,7 +820,7 @@
             title="Arrástrame"
             class="about-parallax orbit-chip cursor-grab active:cursor-grabbing absolute bottom-1 left-1 sm:bottom-2 sm:left-4 z-30 flex items-center gap-2.5 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-2xl bg-surface/95 border border-white/15 text-left"
           >
-            <div style="background-color: #000000 !important;" class="w-9 h-9 aspect-square rounded-xl bg-black border border-hairline flex items-center justify-center shrink-0 overflow-hidden p-0">
+            <div style="background: #000000 !important; background-color: #000000 !important;" class="jd-logo-black-box w-9 h-9 aspect-square rounded-xl bg-black border border-hairline flex items-center justify-center shrink-0 overflow-hidden p-0">
               <img
                 src="icon_JD-banner.png"
                 alt="Isotipo Jhon Davis"
@@ -2388,8 +2392,8 @@
 
             const isWebGroup = group.key === 'web';
             const innerGridClass = isWebGroup
-              ? 'grid grid-cols-3 md:grid-cols-4 gap-2.5 sm:gap-4 md:gap-6'
-              : 'grid grid-cols-3 md:grid-cols-2 gap-2.5 sm:gap-4 md:gap-x-8 md:gap-y-14';
+              ? 'grid grid-cols-2 md:grid-cols-4 gap-3.5 sm:gap-5 md:gap-6'
+              : 'grid grid-cols-2 md:grid-cols-2 gap-3.5 sm:gap-5 md:gap-x-8 md:gap-y-14';
             const countLabel = String(items.length).padStart(2, '0') + (items.length === 1 ? ' PIEZA' : ' PIEZAS');
 
             return `
