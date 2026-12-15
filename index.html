@@ -26,14 +26,15 @@
             display: ['Plus Jakarta Sans', 'sans-serif'],
           },
           colors: {
-            canvas: '#0F0E0F',        /* Fondo oscuro plomo solicitado */
-            surface: '#171618',       /* Elevación sutil para tarjetas y botones */
-            obsidian: '#F5F5F0',      /* Blanco hueso/marfil para textos principales */
+            canvas: '#0E0F0F',        /* Fondo oscuro principal */
+            surface: '#161615',       /* Elevación sutil para tarjetas y botones */
+            surfaceAlt: '#1B1A1A',    /* Superficie secundaria */
+            obsidian: '#FFFEFF',      /* Blanco puro para textos principales */
             ivory: '#F7F4C8',         /* Crema cálido del isotipo JD */
-            limeBrand: '#B4D916',     /* Verde lima vibrante del arte de firma */
-            emeraldBrand: '#10B981',  /* Verde esmeralda luminoso para modo oscuro */
-            sageMuted: '#9A9B96',     /* Gris cálido legible sobre fondo plomo */
-            hairline: '#262427',      /* Líneas divisoras ultra sutiles en modo oscuro */
+            limeBrand: '#B2D715',     /* Verde lima vibrante */
+            emeraldBrand: '#10B981',  /* Verde esmeralda luminoso */
+            sageMuted: '#9A9B96',     /* Gris cálido legible */
+            hairline: '#2E2F2E',      /* Líneas divisoras sutiles */
           },
         },
       },
@@ -42,18 +43,53 @@
 
   <style>
     body {
-      background-color: #0F0E0F;
-      color: #F5F5F0;
+      background-color: #0E0F0F;
+      color: #FFFEFF;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      margin: 0;
+      padding: 0;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
     }
 
-    /* Retícula sutil inspirada en el fondo geométrico del arte de firma */
+    /* Respaldo autónomo para apertura local (file:///) o sin conexión */
+    img, video {
+      max-width: 100%;
+      display: block;
+    }
+    .hidden {
+      display: none !important;
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border-width: 0;
+    }
+
+    /* Retícula geométrica sutil */
     .signature-grid {
-      background-size: 48px 48px;
+      background-size: 44px 44px;
       background-image:
-        linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+        linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    }
+
+    /* Protección estricta contra arrastre, selección y guardado de imágenes personales */
+    .protected-media {
+      -webkit-user-drag: none;
+      -khtml-user-drag: none;
+      -moz-user-drag: none;
+      -o-user-drag: none;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
     }
 
     /* Ocultar barras de desplazamiento manteniendo scroll táctil fluido */
@@ -81,81 +117,349 @@
       scroll-snap-stop: always;
     }
 
-    /* Transiciones limpias de tarjetas */
-    .work-card {
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .work-card:hover .work-media {
-      transform: scale(1.015);
-    }
-    .work-media {
-      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    /* Botones e isotipo magnéticos */
+    .magnetic-el {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, background-color 0.25s ease;
+      will-change: transform;
     }
 
-    /* Subrayado sutil para filtros activos */
+    /* Escena orbital del Hero */
+    @keyframes spinSlow {
+      from { transform: translate(-50%, -50%) rotate(0deg); }
+      to { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+    .orbit-ring-spin {
+      animation: spinSlow 46s linear infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.82); }
+    }
+    .animate-dot-pulse {
+      animation: pulseDot 2s ease-in-out infinite;
+    }
+
+    .orbit-sphere-dark {
+      background: radial-gradient(circle at 30% 28%, rgba(255, 255, 255, 0.24), rgba(22, 22, 21, 0.94) 58%, #090809 100%);
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.28), 0 14px 28px rgba(0, 0, 0, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .orbit-sphere-lime {
+      background: radial-gradient(circle at 32% 28%, #e4ff6b, #B2D715 62%, #688205 100%);
+      box-shadow: 0 0 22px rgba(178, 215, 21, 0.55), inset 0 1px 2px rgba(255, 255, 255, 0.65);
+    }
+
+    .orbit-chip {
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+      user-select: none;
+    }
+    .orbit-chip:hover {
+      border-color: rgba(178, 215, 21, 0.6);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.85), 0 0 26px rgba(178, 215, 21, 0.16);
+    }
+
+    /* Tarjeta 3D inclinable y arrastrable en el Hero */
+    .hero-tilt-wrapper {
+      perspective: 1100px;
+    }
+    .hero-tilt-card {
+      transform-style: preserve-3d;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+      will-change: transform;
+    }
+    .hero-tilt-card.is-returning {
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+    }
+
+    /* Cinta continua (Marquee) de especialidades */
+    @keyframes marqueeScroll {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 32s linear infinite;
+      will-change: transform;
+    }
+    .marquee-wrapper:hover .marquee-track {
+      animation-duration: 18s;
+    }
+
+    /* Carrusel infinito de fondo para Logos Animados en #sobre-mi */
+    @keyframes aboutLogosMarquee {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
+    }
+    .about-logos-track {
+      display: flex;
+      width: max-content;
+      animation: aboutLogosMarquee 44s linear infinite;
+      will-change: transform;
+    }
+    .about-logos-mask {
+      -webkit-mask-image: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(0, 0, 0, 0.92) 7%,
+        rgba(0, 0, 0, 0.75) 16%,
+        transparent 27%,
+        transparent 73%,
+        rgba(0, 0, 0, 0.75) 84%,
+        rgba(0, 0, 0, 0.92) 93%,
+        transparent 100%
+      );
+      mask-image: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(0, 0, 0, 0.92) 7%,
+        rgba(0, 0, 0, 0.75) 16%,
+        transparent 27%,
+        transparent 73%,
+        rgba(0, 0, 0, 0.75) 84%,
+        rgba(0, 0, 0, 0.92) 93%,
+        transparent 100%
+      );
+    }
+
+    /* Transición de cámara rápida hacia abajo + Apertura de Laptop 3D */
+    @keyframes cameraWarpDown {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, 68vh, 0) scale(0.94);
+        filter: blur(12px);
+      }
+      55% {
+        opacity: 1;
+        filter: blur(3px);
+      }
+      100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+        filter: blur(0px);
+      }
+    }
+    @keyframes cameraWarpUp {
+      0% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+        filter: blur(0px);
+      }
+      100% {
+        opacity: 0;
+        transform: translate3d(0, 68vh, 0) scale(0.94);
+        filter: blur(12px);
+      }
+    }
+    @keyframes speedStreaks {
+      0% { opacity: 0; transform: translateY(35%) scaleY(1.4); }
+      40% { opacity: 0.85; }
+      100% { opacity: 0; transform: translateY(-45%) scaleY(1); }
+    }
+
+    .web-stage-overlay {
+      perspective: 2200px;
+    }
+    .web-stage-camera.entering {
+      animation: cameraWarpDown 0.72s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .web-stage-camera.leaving {
+      animation: cameraWarpUp 0.52s cubic-bezier(0.55, 0, 0.85, 0.35) forwards;
+    }
+    .speed-lines-layer.active {
+      animation: speedStreaks 0.68s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Tapa de la laptop en perspectiva 3D */
+    .laptop-assembly {
+      transform-style: preserve-3d;
+    }
+    .laptop-lid {
+      transform-origin: bottom center;
+      transform: rotateX(-86deg);
+      transition: transform 0.95s cubic-bezier(0.19, 1, 0.22, 1) 0.32s;
+      will-change: transform;
+    }
+    .laptop-assembly.is-open .laptop-lid {
+      transform: rotateX(0deg);
+    }
+
+    /* Transiciones suaves entre dispositivos en Diseño Web (Laptop / Tablet / Teléfono) */
+    .device-frame-shell {
+      transition:
+        width 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+        max-width 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+        border-radius 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+        padding 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.55s ease;
+    }
+
+    .device-screen-box {
+      transition:
+        height 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+        border-radius 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .laptop-base-bar {
+      transition:
+        opacity 0.4s ease,
+        transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+        max-height 0.45s ease;
+    }
+
+    @keyframes deviceContentPulse {
+      0% { opacity: 0.45; transform: scale(0.985); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    .device-switch-anim {
+      animation: deviceContentPulse 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Tarjetas de proyectos con tilt 3D e iluminación radial verde en el borde */
+    .work-card {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+    .work-card:hover .work-media {
+      transform: scale(1.022);
+    }
+    .work-media {
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .card-glow-frame {
+      position: relative;
+      --mx: 50%;
+      --my: 50%;
+    }
+
+    .card-glow-frame::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1.5px;
+      background: radial-gradient(300px circle at var(--mx) var(--my), rgba(178, 215, 21, 0.72), rgba(16, 185, 129, 0.28) 45%, transparent 72%);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+      z-index: 25;
+    }
+
+    .work-card:hover .card-glow-frame::after {
+      opacity: 1;
+    }
+
+    /* Fondo blanco garantizado para tarjetas de clientes de Diseño Web (inmune a modo oscuro móvil) */
+    .web-client-card-box {
+      background: #FFFFFF !important;
+      background-color: #FFFFFF !important;
+      color-scheme: light only;
+    }
+
+    /* Enlaces de filtro limpios */
     .filter-link {
       position: relative;
+      padding-bottom: 6px;
     }
     .filter-link::after {
       content: '';
       position: absolute;
       left: 0;
-      bottom: -4px;
+      bottom: 0;
       width: 0%;
       height: 2px;
-      background-color: #B4D916;
-      transition: width 0.25s ease;
+      background-color: #B2D715;
+      transition: width 0.25s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .filter-link.active::after {
       width: 100%;
     }
+
+    /* Aparición suave al hacer scroll */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
   </style>
 </head>
+<body class="antialiased selection:bg-limeBrand/30 selection:text-obsidian">
 
-<body class="min-h-screen selection:bg-limeBrand selection:text-canvas">
+  <!-- HEADER MINIMALISTA -->
+  <header class="sticky top-0 z-40 bg-canvas/90 backdrop-blur-md border-b border-hairline">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
 
-  <!-- NAVEGACIÓN MINIMALISTA (Solo marca + identidad) -->
-  <header class="sticky top-0 z-40 bg-canvas/90 backdrop-blur-md border-b border-hairline w-full">
-    <div class="max-w-5xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
-      <!-- Isotipo JD oficial + Nombre y especialidad -->
-      <a href="#" class="flex items-center gap-3.5 group shrink-0">
-        <div class="w-10 h-10 rounded-full bg-surface border border-hairline flex items-center justify-center shadow-sm group-hover:border-limeBrand/50 transition-colors shrink-0 overflow-hidden">
+      <!-- Identidad de marca -->
+      <a href="#" class="flex items-center gap-3.5 group">
+        <div class="magnetic-el w-10 h-10 rounded-full bg-surface border border-hairline group-hover:border-limeBrand/50 flex items-center justify-center overflow-hidden p-1.5 shadow-sm">
           <img
             src="icon_JD-banner.png"
             alt="Isotipo Jhon Davis"
-            onerror="this.style.display='none'"
-            class="w-full h-full object-cover rounded-full"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+            class="w-full h-full object-contain"
           />
+          <span style="display:none;" class="font-display font-bold text-xs tracking-tight text-ivory">JD</span>
         </div>
         <div class="flex flex-col leading-tight">
-          <span class="font-display font-bold text-base tracking-tight text-obsidian whitespace-nowrap">Jhon Davis</span>
-          <span class="text-[11px] font-medium text-sageMuted whitespace-nowrap">Diseño Visual & Motion</span>
+          <span class="font-display font-bold text-base tracking-tight text-obsidian whitespace-nowrap group-hover:text-ivory transition-colors">Jhon Davis</span>
+          <span class="text-[11px] font-medium text-sageMuted whitespace-nowrap">Diseño Visual &amp; Motion</span>
         </div>
       </a>
+
+      <!-- Navegación rápida y botón de contacto -->
+      <div class="flex items-center gap-6">
+        <nav class="hidden md:flex items-center gap-6 text-xs font-medium text-sageMuted">
+          <a href="#proyectos" class="hover:text-obsidian transition-colors">Proyectos</a>
+          <a href="#sobre-mi" class="hover:text-obsidian transition-colors">Sobre mí</a>
+          <a href="#contacto" class="hover:text-obsidian transition-colors">Contacto</a>
+        </nav>
+
+        <a href="#contacto" class="magnetic-el inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface/90 border border-hairline hover:border-limeBrand/60 text-xs font-medium text-sageMuted hover:text-obsidian transition-colors">
+          <span class="w-2 h-2 rounded-full bg-limeBrand animate-dot-pulse"></span>
+          <span>Hablemos</span>
+        </a>
+      </div>
     </div>
   </header>
 
-  <!-- HERO MINIMALISTA CON BANNER PANORÁMICO INTEGRADO -->
-  <section class="relative overflow-hidden border-b border-hairline w-full bg-canvas">
-    <!-- Imagen panorámica de fondo posicionada a la derecha -->
-    <div class="absolute inset-0 pointer-events-none select-none overflow-hidden">
+  <!-- HERO MINIMALISTA CON BANNER PANORÁMICO Y ESCENA ORBITAL AMPLIADA -->
+  <section id="hero-section" class="relative overflow-hidden border-b border-hairline w-full bg-canvas">
+    <!-- Imagen panorámica de fondo posicionada a la derecha (protegida) -->
+    <div oncontextmenu="return false;" ondragstart="return false;" class="absolute inset-0 pointer-events-none select-none overflow-hidden">
       <img
+        id="hero-bg-banner"
         src="Banner web1.jpg"
         alt="Jhon Davis — Edición de video y diseño publicitario"
+        draggable="false"
+        oncontextmenu="return false;"
+        ondragstart="return false;"
         onerror="this.style.display='none'"
-        class="w-full h-full object-cover object-[78%_center] sm:object-right opacity-35 sm:opacity-65 transition-opacity duration-500"
+        class="protected-media w-full h-full object-cover object-[78%_center] sm:object-right opacity-35 sm:opacity-60 transition-transform duration-700 ease-out will-change-transform"
       />
-      <!-- Degradado lateral para lectura perfecta sobre la izquierda y fusión con #0F0E0F -->
-      <div class="absolute inset-0 bg-gradient-to-r from-[#0F0E0F] via-[#0F0E0F]/92 sm:via-[#0F0E0F]/80 to-[#0F0E0F]/35 sm:to-transparent"></div>
-      <div class="absolute inset-0 bg-gradient-to-t from-[#0F0E0F] via-transparent to-[#0F0E0F]/50"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-[#0E0F0F] via-[#0E0F0F]/92 sm:via-[#0E0F0F]/82 to-[#0E0F0F]/45 sm:to-[#0E0F0F]/20"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-[#0E0F0F] via-transparent to-[#0E0F0F]/55"></div>
     </div>
 
-    <div class="relative z-10 max-w-5xl mx-auto px-5 sm:px-8 py-16 sm:py-24">
-      <div class="flex flex-col md:flex-row items-center justify-between gap-10 lg:gap-12">
-        <div class="max-w-xl w-full">
-          <!-- Indicador orgánico sutil -->
+    <div class="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 py-14 sm:py-22 lg:py-24">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-12 lg:gap-14">
+
+        <!-- Columna Izquierda: Propuesta de valor y acciones -->
+        <div class="max-w-lg xl:max-w-xl w-full reveal-on-scroll is-visible">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface border border-hairline mb-6">
-            <span class="w-2 h-2 rounded-full bg-limeBrand"></span>
+            <span class="w-2 h-2 rounded-full bg-limeBrand animate-dot-pulse"></span>
             <span class="text-xs font-medium text-sageMuted">Disponible para proyectos freelance y remotos</span>
           </div>
 
@@ -167,30 +471,30 @@
             Identidad visual, sistemas para redes sociales y motion graphics pensados para destacar marcas y convertir.
           </p>
 
-          <!-- Acciones principales (Fila 1: Navegación interna | Fila 2: Contacto directo) -->
+          <!-- Acciones principales -->
           <div class="flex flex-col gap-3">
             <!-- Fila 1: Explorar piezas + Sobre mí -->
             <div class="flex flex-nowrap items-center gap-2.5 sm:gap-3">
-              <a href="#proyectos" class="inline-flex items-center gap-2 px-4 py-3 sm:px-5 rounded-full bg-ivory hover:bg-white text-canvas text-sm font-semibold whitespace-nowrap transition-colors">
+              <a href="#proyectos" class="magnetic-el inline-flex items-center gap-2 px-4 py-3 sm:px-5 rounded-full bg-ivory hover:bg-white text-canvas text-sm font-semibold whitespace-nowrap">
                 <span>Explorar piezas</span>
                 <i data-lucide="arrow-down" class="w-4 h-4 shrink-0"></i>
               </a>
 
-              <a href="#sobre-mi" class="inline-flex items-center gap-2 px-4 py-3 sm:px-5 rounded-full bg-ivory hover:bg-white text-canvas text-sm font-semibold whitespace-nowrap transition-colors">
+              <a href="#sobre-mi" class="magnetic-el inline-flex items-center gap-2 px-4 py-3 sm:px-5 rounded-full bg-ivory hover:bg-white text-canvas text-sm font-semibold whitespace-nowrap">
                 <span>Sobre mí</span>
                 <i data-lucide="arrow-down" class="w-4 h-4 shrink-0"></i>
               </a>
             </div>
 
-            <!-- Fila 2: Enviar Email (izquierda) + WhatsApp (derecha) -->
+            <!-- Fila 2: Enviar Email + WhatsApp -->
             <div class="flex flex-nowrap items-center gap-2.5 sm:gap-3">
-              <a href="https://mail.google.com/mail/?view=cm&fs=1&to=hola@jhondavis.site&su=Consulta%20de%20proyecto%20—%20Portafolio" target="_blank" rel="noopener noreferrer" onclick="copyEmail(true)" class="inline-flex items-center gap-2 px-4 py-3 sm:px-5 rounded-full bg-surface hover:bg-white/5 text-obsidian border border-hairline hover:border-limeBrand/60 text-sm font-medium whitespace-nowrap transition-all">
+              <a href="https://mail.google.com/mail/?view=cm&fs=1&to=hola@jhondavis.site&su=Consulta%20de%20proyecto%20—%20Portafolio" target="_blank" rel="noopener noreferrer" onclick="copyEmail(true)" class="magnetic-el inline-flex items-center gap-2 px-4 py-3 sm:px-5 rounded-full bg-surface hover:bg-white/5 text-obsidian border border-hairline hover:border-limeBrand/60 text-sm font-medium whitespace-nowrap">
                 <i data-lucide="mail" class="w-4 h-4 text-limeBrand shrink-0"></i>
                 <span>Enviar Email</span>
                 <i data-lucide="arrow-up-right" class="w-4 h-4 text-sageMuted shrink-0"></i>
               </a>
 
-              <a href="https://wa.me/584149231226?text=Hola%20Jhon,%20vi%20tu%20portafolio%20y%20me%20gustar%C3%ADa%20conversar%20sobre%20un%20proyecto." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-3 sm:px-5 rounded-full bg-surface hover:bg-white/5 text-obsidian border border-hairline hover:border-emeraldBrand/60 text-sm font-medium whitespace-nowrap transition-all">
+              <a href="https://wa.me/584149231226?text=Hola%20Jhon,%20vi%20tu%20portafolio%20y%20me%20gustar%C3%ADa%20conversar%20sobre%20un%20proyecto." target="_blank" rel="noopener noreferrer" class="magnetic-el inline-flex items-center gap-2 px-4 py-3 sm:px-5 rounded-full bg-surface hover:bg-white/5 text-obsidian border border-hairline hover:border-emeraldBrand/60 text-sm font-medium whitespace-nowrap">
                 <span class="w-2 h-2 rounded-full bg-emeraldBrand shrink-0"></span>
                 <span>WhatsApp</span>
                 <i data-lucide="arrow-up-right" class="w-4 h-4 text-sageMuted shrink-0"></i>
@@ -199,31 +503,174 @@
           </div>
         </div>
 
-        <!-- Tarjeta flotante 1:1 no cliqueable para mini video en bucle -->
-        <div class="w-64 sm:w-72 md:w-80 aspect-square shrink-0 rounded-2xl overflow-hidden bg-surface/90 backdrop-blur-md border border-white/15 shadow-[0_24px_60px_rgba(0,0,0,0.85)] pointer-events-none select-none relative">
-          <video
-            src="showreel-mini.mp4"
-            autoplay
-            loop
-            muted
-            playsinline
-            disablepictureinpicture
-            controlslist="nodownload nofullscreen noremoteplayback"
-            onerror="this.style.display='none'"
-            class="w-full h-full object-cover"
-          ></video>
-          <!-- Marco interior sutil para acabado premium -->
-          <div class="absolute inset-0 rounded-2xl ring-1 ring-inset ring-white/10"></div>
+        <!-- =================================================================
+             ESCENA ORBITAL INTERACTIVA DE POSTPRODUCCIÓN (AMPLIADA HASTA ~575PX)
+             ================================================================= -->
+        <div id="hero-orbit-stage" class="relative flex items-center justify-center shrink-0 w-[345px] h-[380px] sm:w-[460px] sm:h-[480px] md:w-[530px] md:h-[530px] lg:w-[575px] lg:h-[575px] reveal-on-scroll is-visible">
+
+          <!-- 1. Esquinas de encuadre estilo Viewfinder / Visor de Edición -->
+          <div class="pointer-events-none absolute inset-1 sm:inset-2 z-0">
+            <span class="absolute top-0 left-0 w-6 h-6 sm:w-7 sm:h-7 border-t-2 border-l-2 border-limeBrand/55 rounded-tl-sm"></span>
+            <span class="absolute top-0 right-0 w-6 h-6 sm:w-7 sm:h-7 border-t-2 border-r-2 border-white/30 rounded-tr-sm"></span>
+            <span class="absolute bottom-0 left-0 w-6 h-6 sm:w-7 sm:h-7 border-b-2 border-l-2 border-white/30 rounded-bl-sm"></span>
+            <span class="absolute bottom-0 right-0 w-6 h-6 sm:w-7 sm:h-7 border-b-2 border-r-2 border-limeBrand/55 rounded-br-sm"></span>
+
+            <div class="absolute top-2 left-8 sm:left-10 flex items-center gap-2 text-[11px] sm:text-xs font-mono tracking-widest text-sageMuted/90 uppercase">
+              <span class="w-2 h-2 rounded-full bg-limeBrand animate-dot-pulse"></span>
+              <span>COMP_01 · RENDER</span>
+            </div>
+          </div>
+
+          <!-- 2. Anillos orbitales amplios -->
+          <div class="pointer-events-none absolute top-1/2 left-1/2 w-[325px] h-[325px] sm:w-[445px] sm:h-[445px] lg:w-[500px] lg:h-[500px] rounded-full border border-dashed border-limeBrand/30 orbit-ring-spin z-0"></div>
+          <div class="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[360px] h-[360px] sm:w-[495px] sm:h-[495px] lg:w-[555px] lg:h-[555px] rounded-full border border-white/[0.07] z-0"></div>
+
+          <!-- 3. Nodos satélite en vidrio oscuro y verde lima con parallax -->
+          <div data-parallax="24" class="orbit-parallax pointer-events-none absolute top-6 right-8 sm:top-8 sm:right-12 w-8 h-8 sm:w-10 sm:h-10 rounded-full orbit-sphere-dark z-20"></div>
+          <div data-parallax="-30" class="orbit-parallax pointer-events-none absolute top-16 right-3 sm:top-20 sm:right-5 w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full orbit-sphere-lime z-20"></div>
+          <div data-parallax="32" class="orbit-parallax pointer-events-none absolute bottom-14 right-4 sm:bottom-16 sm:right-6 w-7 h-7 sm:w-9 sm:h-9 rounded-full orbit-sphere-dark z-20"></div>
+          <div data-parallax="-22" class="orbit-parallax pointer-events-none absolute bottom-24 left-2 sm:bottom-28 sm:left-3 w-3 h-3 rounded-full bg-emeraldBrand/85 shadow-[0_0_14px_#10B981] z-20"></div>
+
+          <!-- 4. Píldora flotante superior izquierda (Arrastrable en PC / Fija en Móvil): MOTION 2D · AE / PR -->
+          <div
+            data-parallax="-18"
+            data-draggable-chip
+            title="Arrástrame"
+            class="orbit-parallax orbit-chip md:cursor-grab md:active:cursor-grabbing absolute -top-1 left-0 sm:top-3 sm:-left-6 z-30 inline-flex items-center gap-2.5 px-4 py-2.5 sm:px-5 sm:py-3 rounded-full bg-surface/95 border border-limeBrand/40 text-xs sm:text-[13px] font-semibold tracking-wide text-obsidian"
+          >
+            <span class="w-2 h-2 rounded-full bg-limeBrand shrink-0 shadow-[0_0_10px_#B2D715]"></span>
+            <span>MOTION 2D · AE / PR</span>
+          </div>
+
+          <!-- 5. Píldora flotante derecha (Enlace directo a WhatsApp): DISPONIBLE · WHATSAPP -->
+          <a
+            href="https://wa.me/584149231226?text=Hola%20Jhon,%20vi%20tu%20portafolio%20y%20me%20gustar%C3%ADa%20conversar%20sobre%20un%20proyecto."
+            target="_blank"
+            rel="noopener noreferrer"
+            data-parallax="22"
+            title="Escribir por WhatsApp"
+            class="orbit-parallax orbit-chip group cursor-pointer absolute top-[54%] -translate-y-1/2 -right-1 sm:-right-7 z-30 inline-flex items-center gap-2.5 px-4 py-2.5 sm:px-5 sm:py-3 rounded-full bg-[#0C1411]/95 border border-emeraldBrand/45 hover:border-emeraldBrand text-xs sm:text-[13px] font-semibold tracking-wide text-obsidian transition-colors"
+          >
+            <span class="w-2.5 h-2.5 rounded-full bg-emeraldBrand shrink-0 shadow-[0_0_12px_#10B981] animate-dot-pulse"></span>
+            <span>DISPONIBLE · WHATSAPP</span>
+            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-emeraldBrand group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+          </a>
+
+          <!-- 6. Botón fijo inferior izquierdo: Lleva directo a Logos Animados (1:1 FORMAT · Logo & Loop) -->
+          <button
+            id="hero-ratio-toggle"
+            type="button"
+            onclick="jumpToAnimatedLogos()"
+            data-parallax="-20"
+            title="Ir a la sección de Logos Animados"
+            class="orbit-parallax orbit-chip group cursor-pointer absolute -bottom-2 left-0 sm:bottom-2 sm:-left-6 z-30 flex items-center gap-3 px-4 py-2.5 sm:px-5 sm:py-3 rounded-2xl bg-surface/95 border border-white/15 hover:border-limeBrand/65 text-left"
+          >
+            <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-canvas border border-hairline group-hover:border-limeBrand/50 flex items-center justify-center shrink-0 transition-colors">
+              <span id="hero-ratio-box" class="block w-5 h-5 border-2 border-limeBrand rounded-[3px] group-hover:scale-105 transition-transform duration-300"></span>
+            </div>
+            <div>
+              <div class="flex items-center gap-1.5">
+                <span id="hero-ratio-label" class="font-display text-xs sm:text-sm font-bold text-obsidian">1:1</span>
+                <span class="text-[10px] sm:text-[11px] font-mono text-limeBrand uppercase">FORMAT</span>
+              </div>
+              <p id="hero-ratio-desc" class="text-[11px] sm:text-xs text-sageMuted group-hover:text-obsidian transition-colors leading-tight mt-0.5">Logo &amp; Loop</p>
+            </div>
+          </button>
+
+          <!-- 7. Lectura de Timecode en vivo inferior derecha -->
+          <div class="pointer-events-none absolute bottom-1.5 right-7 sm:bottom-2.5 sm:right-9 z-20 flex items-center gap-2 text-[11px] sm:text-xs font-mono text-sageMuted/90">
+            <span id="hero-timecode" class="text-ivory/90 font-semibold">00:00:07:24</span>
+            <span>· 60 FPS</span>
+          </div>
+
+          <!-- 8. Tarjeta Central 1:1 Interactiva 3D (Inclinable y arrastrable) -->
+          <div class="hero-tilt-wrapper relative z-10 w-72 sm:w-84 md:w-[390px] lg:w-[410px] aspect-square shrink-0">
+            <div
+              id="hero-showreel-card"
+              class="hero-tilt-card cursor-grab active:cursor-grabbing w-full h-full rounded-3xl overflow-hidden bg-surface/95 backdrop-blur-md border border-white/15 shadow-[0_28px_75px_rgba(0,0,0,0.9)] select-none relative"
+            >
+              <!-- Video en bucle si el archivo local existe -->
+              <video
+                src="showreel-mini.mp4"
+                autoplay
+                loop
+                muted
+                playsinline
+                disablepictureinpicture
+                controlslist="nodownload nofullscreen noremoteplayback"
+                onerror="this.style.display='none'; document.getElementById('showreel-fallback').style.display='flex';"
+                class="w-full h-full object-cover pointer-events-none"
+              ></video>
+
+              <!-- Respaldo visual editorial interactivo -->
+              <div id="showreel-fallback" style="display:none;" class="w-full h-full signature-grid bg-gradient-to-br from-[#1B1A1A] via-[#161615] to-[#0E0F0F] p-6 sm:p-8 flex-col justify-between relative">
+                <div class="flex items-center justify-between">
+                  <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-canvas/85 border border-hairline text-[11px] font-semibold tracking-wider text-limeBrand uppercase">
+                    <span class="w-2 h-2 rounded-full bg-limeBrand animate-dot-pulse"></span>
+                    Showreel 2D
+                  </span>
+                  <span class="text-xs font-mono text-sageMuted">2026</span>
+                </div>
+
+                <div class="my-auto flex flex-col items-center text-center">
+                  <div class="relative w-24 h-24 sm:w-28 sm:h-28 rounded-full border border-limeBrand/45 flex items-center justify-center mb-4">
+                    <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-canvas border border-emeraldBrand/45 flex items-center justify-center shadow-lg">
+                      <span class="font-display font-bold text-xl sm:text-2xl text-ivory tracking-tight">JD</span>
+                    </div>
+                  </div>
+                  <p class="font-display font-bold text-lg sm:text-xl text-obsidian tracking-tight">Visual &amp; Motion</p>
+                  <p class="text-xs sm:text-sm text-sageMuted mt-1">Branding · Social · 2D</p>
+                </div>
+
+                <div class="flex items-center justify-between pt-3.5 border-t border-white/10 text-[11px] text-sageMuted">
+                  <span class="font-mono tracking-wider">JHONDAVIS.SITE</span>
+                  <span id="hero-card-format-badge" class="font-mono text-limeBrand/90">1:1 LOOP</span>
+                </div>
+              </div>
+
+              <!-- Brillo especular dinámico al mover el mouse sobre la tarjeta -->
+              <div id="hero-card-glare" class="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300" style="background: radial-gradient(circle at 50% 50%, rgba(178,215,21,0.22), transparent 65%);"></div>
+
+              <!-- Etiqueta táctil discreta -->
+              <div class="pointer-events-none absolute bottom-3.5 right-3.5 z-20 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-canvas/85 backdrop-blur-md border border-white/10 text-[11px] font-medium text-ivory/90">
+                <i data-lucide="move" class="w-3.5 h-3.5 text-limeBrand"></i>
+                <span>Arrastra / Mueve</span>
+              </div>
+
+              <!-- Marco interior sutil -->
+              <div class="pointer-events-none absolute inset-0 rounded-3xl ring-1 ring-inset ring-white/10"></div>
+            </div>
+          </div>
+
         </div>
       </div>
     </div>
   </section>
 
-  <!-- SECCIÓN DE PORTAFOLIO (PROTAGONISMO ABSOLUTO DE LAS PIEZAS) -->
+  <!-- CINTA CONTINUA (MARQUEE) DE ESPECIALIDADES -->
+  <div class="marquee-wrapper border-b border-hairline bg-surface/50 py-3.5 overflow-hidden select-none">
+    <div id="skills-marquee-track" class="marquee-track items-center gap-8 text-xs font-medium tracking-[0.18em] uppercase text-sageMuted">
+      <span class="inline-flex items-center gap-3 text-obsidian"><span class="w-1.5 h-1.5 rounded-full bg-limeBrand"></span>Diseño Gráfico Publicitario</span>
+      <span class="inline-flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-emeraldBrand"></span>Carruseles Editoriales 4:5</span>
+      <span class="inline-flex items-center gap-3 text-obsidian"><span class="w-1.5 h-1.5 rounded-full bg-limeBrand"></span>Edición de Video &amp; Reels 9:16</span>
+      <span class="inline-flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-emeraldBrand"></span>Animación 2D &amp; Logos</span>
+      <span class="inline-flex items-center gap-3 text-obsidian"><span class="w-1.5 h-1.5 rounded-full bg-limeBrand"></span>Dirección de Arte &amp; Retoque</span>
+      <span class="inline-flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-emeraldBrand"></span>Diseño Web &amp; Landing Pages</span>
+      <!-- Duplicado exacto para loop continuo -->
+      <span class="inline-flex items-center gap-3 text-obsidian"><span class="w-1.5 h-1.5 rounded-full bg-limeBrand"></span>Diseño Gráfico Publicitario</span>
+      <span class="inline-flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-emeraldBrand"></span>Carruseles Editoriales 4:5</span>
+      <span class="inline-flex items-center gap-3 text-obsidian"><span class="w-1.5 h-1.5 rounded-full bg-limeBrand"></span>Edición de Video &amp; Reels 9:16</span>
+      <span class="inline-flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-emeraldBrand"></span>Animación 2D &amp; Logos</span>
+      <span class="inline-flex items-center gap-3 text-obsidian"><span class="w-1.5 h-1.5 rounded-full bg-limeBrand"></span>Dirección de Arte &amp; Retoque</span>
+      <span class="inline-flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-emeraldBrand"></span>Diseño Web &amp; Landing Pages</span>
+    </div>
+  </div>
+
+  <!-- SECCIÓN DE PORTAFOLIO -->
   <main id="proyectos" class="max-w-5xl mx-auto px-5 sm:px-8 py-14 sm:py-20">
 
     <!-- Encabezado editorial de la galería -->
-    <div class="mb-7">
+    <div class="mb-7 reveal-on-scroll">
       <h2 class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-obsidian">
         Proyectos Seleccionados
       </h2>
@@ -232,8 +679,8 @@
       </p>
     </div>
 
-    <!-- Barra de filtros minimalista alineada a la izquierda (multilínea visible en móvil) -->
-    <div class="flex items-center justify-start pb-6 mb-10 border-b border-hairline">
+    <!-- Barra de filtros minimalista -->
+    <div class="flex items-center justify-start pb-6 mb-10 border-b border-hairline reveal-on-scroll">
       <div class="flex flex-wrap items-center gap-x-5 gap-y-3.5 sm:gap-x-6">
         <button onclick="filterProjects('all')" data-filter="all" class="filter-link active text-sm font-medium text-obsidian whitespace-nowrap transition-colors">
           Todos
@@ -245,30 +692,52 @@
           Carruseles
         </button>
         <button onclick="filterProjects('reels')" data-filter="reels" class="filter-link text-sm font-medium text-sageMuted hover:text-obsidian whitespace-nowrap transition-colors">
-          Reels & Vertical
+          Reels &amp; Vertical
         </button>
         <button onclick="filterProjects('logos')" data-filter="logos" class="filter-link text-sm font-medium text-sageMuted hover:text-obsidian whitespace-nowrap transition-colors">
           Logos Animados
         </button>
+        <button onclick="filterProjects('web')" data-filter="web" class="filter-link text-sm font-medium text-sageMuted hover:text-obsidian whitespace-nowrap transition-colors">
+          Diseño Web
+        </button>
       </div>
     </div>
 
-    <!-- Cuadrícula Editorial de 2 Columnas con proporción Instagram (4:5) -->
-    <div id="portfolio-grid" class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-14">
-      <!-- Se renderiza dinámicamente desde JS -->
+    <!-- Cuadrícula Editorial (con separadores por categoría en 'Todos' y cajas 1:1 compactas en 'Diseño Web') -->
+    <div id="portfolio-grid" class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-14 transition-opacity duration-300">
+      <!-- Renderizado dinámicamente desde JS -->
     </div>
 
   </main>
 
-  <!-- SECCIÓN BIOGRAFÍA (Fondo #000001 fundido con retrato Foto-bio.jpg) -->
-  <section id="sobre-mi" class="bg-[#000001] border-t border-hairline w-full overflow-hidden">
-    <div class="max-w-5xl mx-auto px-5 sm:px-8 pt-16 sm:pt-24 pb-0 md:py-20">
-      <div class="grid grid-cols-1 md:grid-cols-12 items-center gap-10 md:gap-12">
-        
-        <!-- Columna Izquierda: Biografía breve -->
-        <div class="md:col-span-7">
+  <!-- SECCIÓN BIOGRAFÍA (Carrusel 1:1 gigante de fondo difuminado + Elementos flotantes interactivos + Foto protegida) -->
+  <!-- SECCIÓN BIOGRAFÍA (Carrusel 1:1 de fondo difuminado hacia negro total en el centro + Foto protegida) -->
+  <section id="sobre-mi" class="relative bg-[#000001] border-t border-hairline w-full overflow-hidden">
+
+    <!-- Carrusel infinito de fondo (Derecha a Izquierda) con cajas 1:1 redondeadas que desaparecen en el centro -->
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden select-none z-0">
+      <div class="about-logos-mask w-full h-full flex items-center overflow-hidden opacity-50">
+        <div id="about-logos-marquee-row-1" class="about-logos-track flex items-center gap-6 sm:gap-8" style="animation-duration: 46s;">
+          <!-- Inyectado dinámicamente por JS con los 8 videos de Logos Animados -->
+        </div>
+      </div>
+
+      <!-- Difuminado hacia negro total (#000001) en la zona central donde están biografía, foto y píldoras -->
+      <div
+        class="absolute inset-0"
+        style="background:
+          radial-gradient(ellipse 56% 88% at 50% 50%, #000001 0%, #000001 58%, rgba(0, 0, 1, 0.85) 74%, transparent 94%),
+          linear-gradient(180deg, #000001 0%, transparent 14%, transparent 86%, #000001 100%);"
+      ></div>
+    </div>
+
+    <div class="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 pt-16 sm:pt-24 pb-10 md:py-24">
+      <div class="grid grid-cols-1 md:grid-cols-12 items-center gap-12 md:gap-10">
+
+        <!-- Columna Izquierda: Biografía breve + Badges interactivos -->
+        <div class="md:col-span-6 lg:col-span-6 reveal-on-scroll relative">
           <div class="inline-flex items-center gap-2 text-xs font-medium text-limeBrand mb-3">
-            <span class="w-1.5 h-1.5 rounded-full bg-limeBrand"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-limeBrand animate-dot-pulse"></span>
             <span>Sobre mí</span>
           </div>
 
@@ -287,24 +756,97 @@
 
           <!-- Especialidades clave -->
           <div class="mt-7 pt-6 border-t border-white/10 flex flex-wrap gap-2">
-            <span class="px-3 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-xs font-medium text-obsidian">Diseño Publicitario</span>
-            <span class="px-3 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-xs font-medium text-obsidian">Carruseles & Social Media</span>
-            <span class="px-3 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-xs font-medium text-obsidian">Edición de Video</span>
-            <span class="px-3 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-xs font-medium text-obsidian">Animación 2D & Logos</span>
+            <span class="px-3 py-1.5 rounded-full bg-white/[0.05] backdrop-blur-sm border border-white/10 hover:border-limeBrand/50 hover:text-ivory transition-colors text-xs font-medium text-obsidian">Diseño Publicitario</span>
+            <span class="px-3 py-1.5 rounded-full bg-white/[0.05] backdrop-blur-sm border border-white/10 hover:border-limeBrand/50 hover:text-ivory transition-colors text-xs font-medium text-obsidian">Carruseles &amp; Social Media</span>
+            <span class="px-3 py-1.5 rounded-full bg-white/[0.05] backdrop-blur-sm border border-white/10 hover:border-limeBrand/50 hover:text-ivory transition-colors text-xs font-medium text-obsidian">Edición de Video</span>
+            <span class="px-3 py-1.5 rounded-full bg-white/[0.05] backdrop-blur-sm border border-white/10 hover:border-limeBrand/50 hover:text-ivory transition-colors text-xs font-medium text-obsidian">Animación 2D &amp; Logos</span>
+            <span class="px-3 py-1.5 rounded-full bg-white/[0.05] backdrop-blur-sm border border-white/10 hover:border-emeraldBrand/50 hover:text-ivory transition-colors text-xs font-medium text-obsidian">Diseño Web &amp; Landing Pages</span>
           </div>
         </div>
 
-        <!-- Columna Derecha: Retrato fundido sobre #000001 -->
-        <div class="md:col-span-5 flex justify-center md:justify-end">
-          <div class="relative w-full max-w-xs sm:max-w-sm aspect-square overflow-hidden bg-[#000001]">
+        <!-- Columna Derecha: Retrato fundido sobre #000001 + Elementos flotantes interactivos y arrastrables -->
+        <div id="about-orbit-stage" class="md:col-span-6 lg:col-span-6 relative flex justify-center items-center py-6 sm:py-8 reveal-on-scroll">
+
+          <!-- Anillo orbital técnico sutil detrás del retrato -->
+          <div class="pointer-events-none absolute w-[300px] h-[300px] sm:w-[390px] sm:h-[390px] rounded-full border border-dashed border-limeBrand/20 orbit-ring-spin"></div>
+
+          <!-- Esferas satélite en vidrio oscuro y verde lima con parallax -->
+          <div data-about-parallax="22" class="about-parallax pointer-events-none absolute top-4 right-6 sm:right-10 w-8 h-8 rounded-full orbit-sphere-dark z-20"></div>
+          <div data-about-parallax="-26" class="about-parallax pointer-events-none absolute top-14 right-2 sm:right-5 w-3.5 h-3.5 rounded-full orbit-sphere-lime z-20"></div>
+          <div data-about-parallax="24" class="about-parallax pointer-events-none absolute bottom-10 right-6 sm:right-10 w-3 h-3 rounded-full bg-emeraldBrand/85 shadow-[0_0_12px_#10B981] z-20"></div>
+
+          <!-- Píldora flotante arrastrable superior izquierda -->
+          <div
+            data-about-parallax="-18"
+            data-draggable-chip
+            title="Arrástrame"
+            class="about-parallax orbit-chip cursor-grab active:cursor-grabbing absolute top-1 left-0 sm:top-2 sm:left-2 z-30 inline-flex items-center gap-2 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-full bg-surface/95 border border-limeBrand/40 text-[11px] sm:text-xs font-semibold tracking-wide text-obsidian"
+          >
+            <span class="w-2 h-2 rounded-full bg-limeBrand shrink-0 shadow-[0_0_10px_#B2D715]"></span>
+            <span>AFTER EFFECTS · PREMIERE · PS</span>
+          </div>
+
+          <!-- Píldora flotante arrastrable derecha -->
+          <div
+            data-about-parallax="20"
+            data-draggable-chip
+            title="Arrástrame"
+            class="about-parallax orbit-chip cursor-grab active:cursor-grabbing absolute top-[54%] -translate-y-1/2 -right-1 sm:right-0 z-30 inline-flex items-center gap-2 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-full bg-[#0C1411]/95 border border-emeraldBrand/45 text-[11px] sm:text-xs font-semibold tracking-wide text-obsidian"
+          >
+            <span class="w-2 h-2 rounded-full bg-emeraldBrand shrink-0 shadow-[0_0_10px_#10B981] animate-dot-pulse"></span>
+            <span>ENFOQUE COMERCIAL &amp; EDITORIAL</span>
+          </div>
+
+          <!-- Badge técnico flotante arrastrable inferior izquierdo -->
+          <div
+            data-about-parallax="-16"
+            data-draggable-chip
+            title="Arrástrame"
+            class="about-parallax orbit-chip cursor-grab active:cursor-grabbing absolute bottom-1 left-1 sm:bottom-2 sm:left-4 z-30 flex items-center gap-2.5 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-2xl bg-surface/95 border border-white/15 text-left"
+          >
+            <div class="w-8 h-8 aspect-square rounded-xl bg-black border border-hairline flex items-center justify-center shrink-0 overflow-hidden p-0">
+              <img
+                src="icon_JD-banner.png"
+                alt="Isotipo Jhon Davis"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+                class="w-full h-full object-cover pointer-events-none select-none"
+              />
+              <span style="display:none;" class="font-display font-bold text-[10px] tracking-tight text-ivory">JD</span>
+            </div>
+            <div>
+              <span class="block font-display text-xs font-bold text-obsidian leading-tight">VISUAL &amp; MOTION</span>
+              <span class="block text-[10px] font-mono text-limeBrand tracking-wider uppercase mt-0.5">BRANDING · VIDEO · WEB</span>
+            </div>
+          </div>
+
+          <!-- Retrato protegido contra arrastre y clic derecho -->
+          <div
+            oncontextmenu="return false;"
+            ondragstart="return false;"
+            class="relative w-64 sm:w-80 md:w-[340px] aspect-square overflow-hidden bg-[#000001] rounded-3xl select-none z-10"
+          >
             <img
               src="Foto-bio.jpg"
               alt="Retrato de Jhon Davis"
-              onerror="this.style.display='none'"
-              class="w-full h-full object-cover object-top select-none"
+              draggable="false"
+              oncontextmenu="return false;"
+              ondragstart="return false;"
+              onerror="this.style.display='none'; document.getElementById('bio-photo-fallback').style.display='flex';"
+              class="protected-media w-full h-full object-cover object-top pointer-events-none"
             />
-            <!-- Viñeta sutil en bordes para integración orgánica con #000001 -->
-            <div class="pointer-events-none absolute inset-0 shadow-[inset_0_0_32px_14px_#000001]"></div>
+            <div id="bio-photo-fallback" style="display:none;" class="w-full h-full signature-grid bg-[#080809] border border-white/10 rounded-3xl flex-col items-center justify-center p-6 text-center pointer-events-none">
+              <div class="w-20 h-20 rounded-full bg-surface border border-limeBrand/40 flex items-center justify-center mb-3">
+                <span class="font-display font-bold text-2xl text-ivory">JD</span>
+              </div>
+              <p class="font-display font-semibold text-sm text-obsidian">Jhon Davis</p>
+              <p class="text-xs text-sageMuted mt-1">Diseño Gráfico · Video · 2D</p>
+            </div>
+            <!-- Capa transparente protectora + viñeta sutil -->
+            <div
+              oncontextmenu="return false;"
+              ondragstart="return false;"
+              class="absolute inset-0 z-10 shadow-[inset_0_0_36px_16px_#000001]"
+            ></div>
           </div>
         </div>
 
@@ -315,11 +857,11 @@
   <!-- CONTACTO MINIMALISTA -->
   <footer id="contacto" class="border-t border-hairline bg-surface/40">
     <div class="max-w-5xl mx-auto px-5 sm:px-8 py-16 sm:py-20">
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-10">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-10 reveal-on-scroll">
 
         <div class="max-w-md">
           <div class="inline-flex items-center gap-2 text-xs font-medium text-emeraldBrand mb-3">
-            <span class="w-1.5 h-1.5 rounded-full bg-emeraldBrand"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-emeraldBrand animate-dot-pulse"></span>
             <span>Contacto directo</span>
           </div>
           <h2 class="font-display text-2xl sm:text-3xl font-bold text-obsidian tracking-tight mb-3">
@@ -330,15 +872,15 @@
           </p>
         </div>
 
-        <!-- Botones de contacto directo (WhatsApp y Enviar Email) -->
+        <!-- Botones de contacto directo -->
         <div class="flex flex-nowrap items-center gap-2.5 sm:gap-3.5 md:justify-end">
-          <a href="https://wa.me/584149231226?text=Hola%20Jhon,%20vi%20tu%20portafolio%20y%20me%20gustar%C3%ADa%20conversar%20sobre%20un%20proyecto." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-4 py-3 sm:px-6 sm:py-3.5 rounded-full bg-surface hover:bg-white/5 text-obsidian border border-hairline hover:border-emeraldBrand/60 text-sm sm:text-base font-medium whitespace-nowrap transition-all">
+          <a href="https://wa.me/584149231226?text=Hola%20Jhon,%20vi%20tu%20portafolio%20y%20me%20gustar%C3%ADa%20conversar%20sobre%20un%20proyecto." target="_blank" rel="noopener noreferrer" class="magnetic-el inline-flex items-center justify-center gap-2 px-4 py-3 sm:px-6 sm:py-3.5 rounded-full bg-surface hover:bg-white/5 text-obsidian border border-hairline hover:border-emeraldBrand/60 text-sm sm:text-base font-medium whitespace-nowrap">
             <span class="w-2.5 h-2.5 rounded-full bg-emeraldBrand shrink-0"></span>
             <span>WhatsApp</span>
             <i data-lucide="arrow-up-right" class="w-4 h-4 text-sageMuted shrink-0"></i>
           </a>
 
-          <a href="https://mail.google.com/mail/?view=cm&fs=1&to=hola@jhondavis.site&su=Consulta%20de%20proyecto%20—%20Portafolio" target="_blank" rel="noopener noreferrer" onclick="copyEmail(true)" class="inline-flex items-center justify-center gap-2 px-4 py-3 sm:px-6 sm:py-3.5 rounded-full bg-surface hover:bg-white/5 text-obsidian border border-hairline hover:border-limeBrand/60 text-sm sm:text-base font-medium whitespace-nowrap transition-all">
+          <a href="https://mail.google.com/mail/?view=cm&fs=1&to=hola@jhondavis.site&su=Consulta%20de%20proyecto%20—%20Portafolio" target="_blank" rel="noopener noreferrer" onclick="copyEmail(true)" class="magnetic-el inline-flex items-center justify-center gap-2 px-4 py-3 sm:px-6 sm:py-3.5 rounded-full bg-surface hover:bg-white/5 text-obsidian border border-hairline hover:border-limeBrand/60 text-sm sm:text-base font-medium whitespace-nowrap">
             <i data-lucide="mail" class="w-4 h-4 text-limeBrand shrink-0"></i>
             <span>Enviar Email</span>
             <i data-lucide="arrow-up-right" class="w-4 h-4 text-sageMuted shrink-0"></i>
@@ -348,20 +890,19 @@
       </div>
 
       <div class="mt-14 pt-6 border-t border-hairline flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-sageMuted">
-        <p>© 2026 Jhon Davis — Diseño Gráfico, Video & Animación 2D</p>
+        <p>© 2026 Jhon Davis — Diseño Gráfico, Video &amp; Animación 2D</p>
         <p class="font-medium text-obsidian">jhondavis.site</p>
       </div>
     </div>
   </footer>
 
-  <!-- MODAL / VISOR ESTILO INSTAGRAM (Pantalla completa con deslizamiento táctil en móvil) -->
-  <div id="project-modal" class="fixed inset-0 z-50 hidden bg-black/95 backdrop-blur-md">
-    <div class="w-full h-[100dvh] md:p-6 flex items-center justify-center">
+  <!-- MODAL / VISOR ESTILO INSTAGRAM (Cierra al hacer clic fuera del cuadro) -->
+  <div id="project-modal" onclick="if (event.target === this || event.target.id === 'project-modal-backdrop') closeProjectModal()" class="fixed inset-0 z-50 hidden bg-black/95 backdrop-blur-md">
+    <div id="project-modal-backdrop" class="w-full h-[100dvh] md:p-6 flex items-center justify-center">
 
-      <!-- Contenedor principal: Pantalla completa 100% en móvil, tarjeta dividida estilo IG Web en escritorio -->
-      <div class="relative w-full h-full md:w-auto md:max-w-[95vw] md:h-[86vh] md:max-h-[760px] bg-canvas md:bg-surface md:border md:border-hairline md:rounded-2xl overflow-hidden flex flex-col md:flex-row shadow-2xl">
+      <div onclick="event.stopPropagation()" class="relative w-full h-full md:w-auto md:max-w-[95vw] md:h-[86vh] md:max-h-[760px] bg-canvas md:bg-surface md:border md:border-hairline md:rounded-2xl overflow-hidden flex flex-col md:flex-row shadow-2xl">
 
-        <!-- Cabecera móvil estilo Instagram (Usuario + Contador + Cerrar) -->
+        <!-- Cabecera móvil estilo Instagram -->
         <div class="flex md:hidden items-center justify-between px-4 py-3 bg-canvas border-b border-hairline shrink-0 z-20">
           <div class="flex items-center gap-2.5 min-w-0">
             <div class="w-7 h-7 rounded-full bg-surface border border-hairline flex items-center justify-center shrink-0">
@@ -381,20 +922,20 @@
           </div>
         </div>
 
-        <!-- ZONA DE IMAGEN / CARRUSEL TÁCTIL (Estilo Instagram continuo 4:5 sin franjas) -->
+        <!-- ZONA DE IMAGEN / CARRUSEL TÁCTIL -->
         <div id="modal-media-container" class="relative flex-1 md:flex-none md:aspect-[4/5] md:h-full bg-black flex items-center justify-center overflow-hidden min-h-0">
 
-          <!-- Píldora contadora superior derecha (Estilo Instagram 1/8) -->
+          <!-- Píldora contadora superior derecha -->
           <div id="modal-counter-pill" class="hidden md:flex items-center px-3 py-1 rounded-full bg-black/75 backdrop-blur-md border border-white/10 text-xs font-semibold text-white absolute top-4 right-4 z-20 pointer-events-none">
             1/8
           </div>
 
-          <!-- Pista deslizable con dedo (Touch Swipe + Scroll Snap) -->
+          <!-- Pista deslizable -->
           <div id="modal-carousel-track" class="ig-carousel-track w-full h-full no-scrollbar">
             <!-- Láminas inyectadas por JS -->
           </div>
 
-          <!-- Flechas de navegación discretas para escritorio -->
+          <!-- Flechas de navegación para escritorio -->
           <button id="prev-slide-btn" onclick="navigateModalSlide(-1)" aria-label="Anterior" class="hidden md:flex absolute left-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-black/65 hover:bg-black/90 text-white border border-white/15 items-center justify-center transition-all opacity-80 hover:opacity-100">
             <i data-lucide="chevron-left" class="w-5 h-5"></i>
           </button>
@@ -402,16 +943,15 @@
             <i data-lucide="chevron-right" class="w-5 h-5"></i>
           </button>
 
-          <!-- Indicador de puntos inferior estilo Instagram -->
+          <!-- Indicador de puntos inferior -->
           <div id="modal-dots" class="hidden absolute bottom-3 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/50 backdrop-blur-sm">
-            <!-- Puntos generados dinámicamente -->
           </div>
         </div>
 
-        <!-- PANEL DE INFORMACIÓN (Compacto abajo en móvil, columna lateral estilo IG en escritorio) -->
+        <!-- PANEL DE INFORMACIÓN -->
         <aside class="w-full md:w-[340px] lg:w-[360px] bg-surface border-t md:border-t-0 md:border-l border-hairline flex flex-col shrink-0">
 
-          <!-- Cabecera escritorio estilo Instagram -->
+          <!-- Cabecera escritorio -->
           <div class="hidden md:flex items-center justify-between px-5 py-4 border-b border-hairline">
             <div class="flex items-center gap-2.5">
               <div class="w-8 h-8 rounded-full bg-canvas border border-hairline flex items-center justify-center">
@@ -419,7 +959,7 @@
               </div>
               <div>
                 <p class="text-xs font-semibold text-obsidian leading-tight">jhondavis</p>
-                <p id="modal-category" class="text-[11px] text-emeraldBrand font-medium">Redes & Carruseles</p>
+                <p id="modal-category" class="text-[11px] text-emeraldBrand font-medium">Redes &amp; Carruseles</p>
               </div>
             </div>
             <button onclick="closeProjectModal()" aria-label="Cerrar" class="w-8 h-8 rounded-full hover:bg-white/5 text-sageMuted hover:text-obsidian flex items-center justify-center transition-colors">
@@ -461,9 +1001,527 @@
     <span id="toast-text">Correo copiado: hola@jhondavis.site</span>
   </div>
 
+  <!-- =====================================================================
+       ESCENARIO DEDICADO DE DISEÑO WEB (Cámara rápida hacia abajo + Laptop 3D)
+       Al hacer clic fuera de la laptop 3D se cierra y vuelve al portafolio.
+  ====================================================================== -->
+  <div id="web-laptop-stage" onclick="if (event.target === this || event.target.id === 'web-stage-camera' || event.target.id === 'web-laptop-center-zone') closeWebLaptopStage()" class="web-stage-overlay fixed inset-0 z-50 hidden bg-[#09080A]/96 backdrop-blur-xl overflow-hidden">
+
+    <!-- Estelas verticales de cámara rápida -->
+    <div id="web-speed-lines" class="speed-lines-layer pointer-events-none absolute inset-0 opacity-0 z-10" style="background-image: repeating-linear-gradient(90deg, transparent 0, transparent 7%, rgba(178,215,21,0.08) 7.2%, transparent 7.5%, transparent 19%, rgba(255,255,255,0.06) 19.2%, transparent 19.5%);"></div>
+
+    <div id="web-stage-camera" class="web-stage-camera relative z-20 w-full h-[100dvh] flex flex-col justify-between px-4 sm:px-8 py-4 sm:py-6">
+
+      <!-- Barra superior con título del cliente y botón de volver -->
+      <div onclick="event.stopPropagation()" class="max-w-5xl w-full mx-auto flex items-center justify-between gap-4 shrink-0">
+        <div class="flex items-center gap-3 min-w-0">
+          <span class="w-2.5 h-2.5 rounded-full bg-limeBrand animate-dot-pulse shrink-0"></span>
+          <div class="min-w-0">
+            <h3 id="web-stage-client-name" class="font-display text-sm sm:text-base font-bold text-obsidian truncate">
+              CEL — Center of Education and Leadership
+            </h3>
+            <p id="web-stage-client-sub" class="text-[11px] sm:text-xs text-sageMuted truncate">
+              Landing Page Institucional · Vista PC en Laptop (1440px)
+            </p>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          onclick="closeWebLaptopStage()"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-surface hover:bg-white/10 border border-hairline hover:border-limeBrand/60 text-xs font-semibold text-obsidian transition-colors shrink-0 cursor-pointer"
+        >
+          <i data-lucide="arrow-up" class="w-3.5 h-3.5 text-limeBrand"></i>
+          <span>Volver al portafolio</span>
+        </button>
+      </div>
+
+      <!-- Contenedor Central de la Laptop / Tablet / Teléfono 3D -->
+      <div id="web-laptop-center-zone" class="flex-1 flex flex-col md:flex-row items-center justify-center gap-4 sm:gap-6 min-h-0 my-2 sm:my-4">
+        <div id="laptop-assembly" onclick="event.stopPropagation()" class="laptop-assembly w-full max-w-[1060px] flex flex-col items-center">
+
+          <!-- Carcasa del dispositivo (Laptop en PC / Tablet en Móvil / Teléfono en modo móvil) -->
+          <div id="device-lid-shell" class="laptop-lid device-frame-shell w-[94%] sm:w-[88%] md:w-[82%] bg-[#161615] rounded-t-2xl sm:rounded-t-3xl p-2 sm:p-3.5 border-2 border-[#2E2F2E] shadow-[0_30px_90px_rgba(0,0,0,0.92)]">
+            <!-- Bisel superior con cámara web decorativa centrada -->
+            <div id="device-top-bezel" class="relative flex items-center justify-between px-3 py-1.5 sm:py-2 bg-[#1B1A1A] rounded-t-xl border-b border-white/10 mb-1.5">
+              <div id="device-traffic-dots" class="flex items-center gap-1.5 opacity-45">
+                <span class="w-2 h-2 rounded-full bg-white/30"></span>
+                <span class="w-2 h-2 rounded-full bg-white/20"></span>
+                <span class="w-2 h-2 rounded-full bg-white/20"></span>
+              </div>
+
+              <!-- Módulo decorativo de cámara web / sensor dinámico -->
+              <div aria-hidden="true" class="mx-auto flex items-center gap-2 px-3 py-1 rounded-full bg-[#0E0F0F] border border-white/10 shadow-inner">
+                <span class="relative w-2.5 h-2.5 rounded-full bg-[#1C2430] ring-1 ring-white/15 flex items-center justify-center">
+                  <span class="w-1 h-1 rounded-full bg-[#3B82F6]/80"></span>
+                </span>
+                <span class="w-1.5 h-1.5 rounded-full bg-emeraldBrand/80 shadow-[0_0_6px_#10B981]"></span>
+              </div>
+
+              <span id="device-scroll-hint" class="text-[10px] font-mono text-limeBrand/80 hidden sm:inline">SCROLL ↓</span>
+            </div>
+
+            <!-- Viewport interactivo escalado según dispositivo activo (1440px PC / 390px Móvil) -->
+            <div id="web-laptop-screen" class="device-screen-box relative w-full h-[52vh] sm:h-[60vh] md:h-[63vh] bg-white rounded-b-xl overflow-hidden">
+              <iframe
+                id="web-laptop-iframe"
+                title="Vista previa del sitio web del cliente"
+                sandbox="allow-scripts allow-same-origin"
+                style="width: 1440px; transform-origin: top left;"
+                class="border-0 block bg-white"
+              ></iframe>
+            </div>
+
+            <!-- Barra inferior táctil visible en modo Teléfono / Tablet -->
+            <div id="device-home-bar" class="hidden pt-2 pb-0.5 flex justify-center">
+              <span class="w-24 h-1 rounded-full bg-white/25"></span>
+            </div>
+          </div>
+
+          <!-- Base metálica / Teclado inferior de la Laptop (solo visible en modo Laptop) -->
+          <div id="laptop-base-bar" class="laptop-base-bar relative w-full max-w-[1020px] h-4 sm:h-5 bg-gradient-to-b from-[#343238] via-[#222025] to-[#121114] rounded-b-2xl sm:rounded-b-3xl border-t border-white/20 shadow-[0_24px_50px_rgba(0,0,0,0.95)] flex justify-center overflow-hidden">
+            <div class="w-24 sm:w-32 h-1.5 bg-[#151417] rounded-b-lg border-x border-b border-white/10"></div>
+          </div>
+
+        </div>
+
+        <!-- Selector flotante lateral / inferior para alternar entre Vista PC (Laptop/Tablet) y Vista Móvil (Teléfono) -->
+        <div onclick="event.stopPropagation()" class="flex md:flex-col items-center gap-2 p-1.5 rounded-2xl bg-surface/95 backdrop-blur-md border border-hairline shadow-2xl shrink-0">
+          <button
+            id="btn-preview-desktop"
+            type="button"
+            onclick="switchWebPreviewDevice('desktop')"
+            class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-all cursor-pointer bg-limeBrand text-canvas shadow-md"
+          >
+            <i id="icon-preview-desktop" data-lucide="laptop" class="w-4 h-4 shrink-0"></i>
+            <span id="label-preview-desktop">Laptop · PC</span>
+          </button>
+
+          <button
+            id="btn-preview-mobile"
+            type="button"
+            onclick="switchWebPreviewDevice('mobile')"
+            class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-all cursor-pointer text-sageMuted hover:text-obsidian hover:bg-white/5"
+          >
+            <i data-lucide="smartphone" class="w-4 h-4 shrink-0"></i>
+            <span>Teléfono · Móvil</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Indicador inferior discreto -->
+      <div onclick="event.stopPropagation()" class="text-center text-[11px] text-sageMuted shrink-0">
+        Desliza dentro de la pantalla para recorrer el sitio web · Haz clic fuera para volver
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Plantilla aislada con el HTML completo de CEL — Center of Education and Leadership -->
+  <template id="cel-client-website-template"><!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1440, initial-scale=1.0" />
+  <meta name="color-scheme" content="light only" />
+  <title>Landing Page Institucional CEL - FGU</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Mukta', 'sans-serif'] },
+          colors: {
+            celPrimary: '#0018C0',
+            celNavy: '#0C1226',
+            fguCrimson: '#840B36',
+            celAccent: '#F2B705',
+            celSurface: '#F4F6FB',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      font-family: 'Mukta', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #FFFFFF;
+      color: #0C1226;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+    header, section, footer, main { width: 100%; max-width: 100%; overflow-x: clip; }
+    .bg-pure-white { background-color: #FFFFFF !important; }
+    .bg-light-surface { background-color: #F4F6FB !important; }
+    .hero-section-bg {
+      background-color: #0C1226;
+      background-image:
+        linear-gradient(135deg, rgba(12, 18, 38, 0.90) 0%, rgba(0, 24, 192, 0.84) 55%, rgba(12, 18, 38, 0.92) 100%),
+        url('UNIVERSIDAD (2).jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+    .grid-overlay {
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 44px 44px;
+    }
+    .oportunidad-bg {
+      background-color: #E8ECF6;
+      background-image:
+        linear-gradient(180deg, rgba(244, 246, 251, 0.14) 0%, rgba(12, 18, 38, 0.18) 100%),
+        url('abc 46548e.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+    .banner-plazas-bg {
+      min-height: 460px;
+      background-color: #0018C0;
+      background-image:
+        linear-gradient(180deg, rgba(12, 18, 38, 0.22) 0%, rgba(12, 18, 38, 0.28) 100%),
+        url('banner-plazas.jpg'),
+        linear-gradient(90deg, #0018C0 0%, #840B36 100%);
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+    .diploma-shadow {
+      box-shadow:
+        0 26px 56px -12px rgba(12, 18, 38, 0.25),
+        0 10px 24px -6px rgba(0, 24, 192, 0.14),
+        0 0 0 1px rgba(0, 24, 192, 0.10);
+    }
+    /* Deshabilitar clics en enlaces/inputs para que la experiencia dentro de la laptop sea exclusivamente de exploración/scroll */
+    a, button, input, form { pointer-events: none !important; }
+  </style>
+</head>
+<body class="bg-pure-white text-celNavy relative">
+
+  <header id="inicio" class="bg-pure-white border-b border-slate-200/90 shadow-sm relative z-30">
+    <div class="max-w-[1440px] mx-auto px-14 py-4 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-6 min-w-0">
+        <div class="flex items-center">
+          <img
+            src="CEL_Leadership_color_horizontal.png"
+            alt="CEL - Center of Education and Leadership"
+            class="h-11 w-auto object-contain"
+            onerror="this.classList.add('hidden'); document.getElementById('fb-cel-color').classList.remove('hidden');"
+          />
+          <div id="fb-cel-color" class="hidden flex items-center gap-2.5">
+            <span class="w-9 h-9 rounded-lg bg-gradient-to-br from-[#E11D48] to-[#881337] text-white font-extrabold text-base flex items-center justify-center">C</span>
+            <div class="leading-none">
+              <span class="block font-extrabold text-[#0018C0] text-lg tracking-tight">CEL</span>
+              <span class="block text-[10px] font-semibold text-[#0018C0]">Center of Education and Leadership</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="h-9 w-[1px] bg-slate-200 shrink-0"></div>
+
+        <div class="flex items-center">
+          <img
+            src="FGU_kit de marca_RGB_Mesa de trabajo 1 copia 2.png"
+            alt="Florida Global University"
+            class="h-11 w-auto object-contain"
+            onerror="this.classList.add('hidden'); document.getElementById('fb-fgu-header').classList.remove('hidden');"
+          />
+          <div id="fb-fgu-header" class="hidden flex items-center gap-2">
+            <span class="w-8 h-8 rounded-lg bg-fguCrimson text-white font-extrabold text-xs flex items-center justify-center">FGU</span>
+            <span class="font-extrabold text-fguCrimson text-sm uppercase leading-tight">Florida Global University</span>
+          </div>
+        </div>
+      </div>
+
+      <span class="inline-flex items-center justify-center px-7 py-2.5 rounded-xl bg-celAccent text-celNavy font-extrabold text-[15px] uppercase tracking-wider shadow-md shrink-0">
+        APLICA AHORA
+      </span>
+    </div>
+  </header>
+
+  <section class="hero-section-bg relative w-full text-white overflow-hidden">
+    <div class="absolute inset-0 grid-overlay pointer-events-none"></div>
+    <div class="relative z-10 max-w-[1440px] mx-auto px-14 py-24">
+      <div class="grid grid-cols-12 gap-12 items-center">
+        <div class="col-span-7 text-left">
+          <h1 class="text-[46px] leading-[1.14] font-extrabold text-white mb-5">
+            Elevamos tu infoproducto con una certificación oficial y aval universitario de reconocimiento internacional.
+          </h1>
+          <p class="text-[22px] leading-[1.35] font-bold text-celAccent mb-5">
+            ¿Eres infoproductor, experto o academia y quieres aumentar el valor percibido de tus cursos digitales?
+          </p>
+          <p class="text-[18px] leading-[1.65] font-normal text-white/95 mb-7 max-w-[680px]">
+            Imagina poder vender tu programa con la confianza de ofrecer no solo resultados, sino también una certificación universitaria internacional emitida por el Center of Education and Leadership y avalada por Florida Global University of the United States.
+          </p>
+          <ul class="space-y-3 text-[18px] font-semibold text-white">
+            <li class="flex items-center gap-3"><span class="shrink-0">▶️</span><span>Aumenta tus precios sin objeciones.</span></li>
+            <li class="flex items-center gap-3"><span class="shrink-0">▶️</span><span>Destácate en un mercado competitivo.</span></li>
+            <li class="flex items-center gap-3"><span class="shrink-0">▶️</span><span>Eleva tu autoridad y credibilidad.</span></li>
+          </ul>
+        </div>
+
+        <div class="col-span-5">
+          <div class="bg-pure-white rounded-3xl p-9 shadow-2xl border border-slate-200 text-celNavy">
+            <div class="w-12 h-1.5 rounded-full bg-celPrimary mb-4"></div>
+            <h2 class="text-[24px] leading-[1.25] font-extrabold text-celNavy mb-5">
+              Ingresa a continuación tu correo para ver el video informativo
+            </h2>
+            <div class="space-y-4">
+              <div class="w-full px-4 py-3.5 rounded-xl bg-light-surface border border-slate-300 text-slate-500 text-[15px]">
+                Ingresa tu correo aquí
+              </div>
+              <div class="w-full py-4 px-6 rounded-xl bg-celAccent text-celNavy font-extrabold text-[15px] uppercase tracking-wider shadow-lg text-center">
+                VER VIDEO INFORMATIVO
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-pure-white py-20 border-b border-slate-100">
+    <div class="max-w-[1440px] mx-auto px-14">
+      <div class="max-w-[820px] mx-auto text-center mb-12">
+        <h2 class="text-[40px] leading-[1.18] font-extrabold text-celNavy">
+          Aliados que certifican sus cursos con nuestro respaldo académico
+        </h2>
+      </div>
+      <div class="grid grid-cols-5 gap-6">
+        <div class="bg-pure-white h-[128px] rounded-2xl border border-slate-200 shadow-sm p-4 flex items-center justify-center">
+          <img src="LOGOS DE ALIADOS_ (1).png" alt="Aliado 1" class="max-h-[76px] w-auto object-contain" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');" />
+          <span class="hidden text-sm font-bold text-slate-500">Aliado Académico 1</span>
+        </div>
+        <div class="bg-pure-white h-[128px] rounded-2xl border border-slate-200 shadow-sm p-4 flex items-center justify-center">
+          <img src="LOGOS DE ALIADOS_ (2).png" alt="Aliado 2" class="max-h-[76px] w-auto object-contain" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');" />
+          <span class="hidden text-sm font-bold text-slate-500">Aliado Académico 2</span>
+        </div>
+        <div class="bg-pure-white h-[128px] rounded-2xl border border-slate-200 shadow-sm p-4 flex items-center justify-center">
+          <img src="LOGOS DE ALIADOS_ (3).png" alt="Aliado 3" class="max-h-[76px] w-auto object-contain" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');" />
+          <span class="hidden text-sm font-bold text-slate-500">Aliado Académico 3</span>
+        </div>
+        <div class="bg-pure-white h-[128px] rounded-2xl border border-slate-200 shadow-sm p-4 flex items-center justify-center">
+          <img src="LOGOS DE ALIADOS_ (4).png" alt="Aliado 4" class="max-h-[76px] w-auto object-contain" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');" />
+          <span class="hidden text-sm font-bold text-slate-500">Aliado Académico 4</span>
+        </div>
+        <div class="bg-pure-white h-[128px] rounded-2xl border border-slate-200 shadow-sm p-4 flex items-center justify-center">
+          <img src="LOGOS DE ALIADOS_ (5).png" alt="Aliado 5" class="max-h-[76px] w-auto object-contain" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');" />
+          <span class="hidden text-sm font-bold text-slate-500">Aliado Académico 5</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="oportunidad-bg py-24 border-b border-slate-200/80">
+    <div class="max-w-[1440px] mx-auto px-14">
+      <div class="bg-pure-white max-w-[880px] mx-auto rounded-3xl p-14 shadow-2xl border border-white/80 text-center">
+        <div class="w-14 h-1.5 rounded-full bg-fguCrimson mx-auto mb-5"></div>
+        <h2 class="text-[40px] leading-[1.18] font-extrabold text-celNavy mb-6">
+          Esta oportunidad es solo para infoproductores o expertos que buscan diferenciarse
+        </h2>
+        <p class="text-[19px] leading-[1.68] font-normal text-slate-700 mb-5">
+          Estamos seleccionando un grupo limitado de programas para evaluar si cumplen con los estándares académicos requeridos para recibir nuestra certificación.
+        </p>
+        <p class="text-[19px] leading-[1.68] font-semibold text-celNavy">
+          Si tu curso califica, podrás integrarle una credencial de reconocimiento internacional que eleva automáticamente su posicionamiento en el mercado, justifica un mayor ticket y te permite acceder a nuevos públicos.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-pure-white py-24 border-b border-slate-100">
+    <div class="max-w-[1440px] mx-auto px-14">
+      <div class="max-w-[820px] mx-auto text-center mb-14">
+        <h2 class="text-[42px] leading-[1.16] font-extrabold text-celNavy">
+          ¿Por qué certificar tus formaciones?
+        </h2>
+      </div>
+      <div class="max-w-[960px] mx-auto space-y-5 mb-12">
+        <div class="bg-light-surface rounded-2xl p-7 border border-slate-200/80 flex items-start gap-4">
+          <span class="text-[22px] shrink-0">✅</span>
+          <p class="text-[18.5px] leading-[1.55] font-medium text-celNavy">
+            <strong class="font-extrabold">Porque tus alumnos no solo quieren aprender:</strong> Quieren una credencial seria, profesional y con respaldo universitario.
+          </p>
+        </div>
+        <div class="bg-light-surface rounded-2xl p-7 border border-slate-200/80 flex items-start gap-4">
+          <span class="text-[22px] shrink-0">✅</span>
+          <p class="text-[18.5px] leading-[1.55] font-medium text-celNavy">
+            Porque una certificación aumenta la percepción de valor y te permite cobrar más, sin afectar conversiones.
+          </p>
+        </div>
+        <div class="bg-light-surface rounded-2xl p-7 border border-slate-200/80 flex items-start gap-4">
+          <span class="text-[22px] shrink-0">✅</span>
+          <p class="text-[18.5px] leading-[1.55] font-medium text-celNavy">
+            Porque te diferencia automáticamente de cientos de cursos similares que compiten solo por precio.
+          </p>
+        </div>
+        <div class="bg-light-surface rounded-2xl p-7 border border-slate-200/80 flex items-start gap-4">
+          <span class="text-[22px] shrink-0">✅</span>
+          <p class="text-[18.5px] leading-[1.55] font-bold text-celNavy">
+            Porque los programas certificados por CEL avalados por la FGU reportan:
+          </p>
+        </div>
+      </div>
+      <div class="max-w-[960px] mx-auto grid grid-cols-3 gap-6">
+        <div class="bg-pure-white rounded-2xl p-8 border border-slate-200 shadow-sm text-center">
+          <span class="block text-[34px] font-extrabold text-celPrimary leading-tight mb-1.5">Hasta un 300%</span>
+          <span class="block text-[17px] font-bold text-celNavy">de aumento en precios</span>
+        </div>
+        <div class="bg-pure-white rounded-2xl p-8 border border-slate-200 shadow-sm text-center">
+          <span class="block text-[36px] font-extrabold text-fguCrimson leading-tight mb-1.5">+78%</span>
+          <span class="block text-[17px] font-bold text-celNavy">de finalización</span>
+        </div>
+        <div class="bg-pure-white rounded-2xl p-8 border border-slate-200 shadow-sm text-center">
+          <span class="block text-[36px] font-extrabold text-celPrimary leading-tight mb-1.5">+63%</span>
+          <span class="block text-[17px] font-bold text-celNavy">de recomendaciones orgánicas</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-light-surface py-24 border-b border-slate-200/80">
+    <div class="max-w-[1440px] mx-auto px-14">
+      <div class="max-w-[820px] mx-auto text-center mb-14">
+        <h2 class="text-[42px] leading-[1.16] font-extrabold text-celNavy">
+          ¿Qué incluye nuestra certificación?
+        </h2>
+      </div>
+      <div class="grid grid-cols-12 gap-12 items-center">
+        <div class="col-span-6">
+          <div class="bg-pure-white rounded-3xl p-6 diploma-shadow border border-slate-200">
+            <img
+              src="MODELO DE CERTIFICADO.png"
+              alt="Modelo de Certificado Oficial CEL - Florida Global University"
+              class="w-full h-auto rounded-2xl object-contain mx-auto"
+              onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+            />
+            <div class="hidden bg-pure-white rounded-2xl border-4 border-double border-celPrimary p-8 text-center">
+              <p class="text-xs font-bold tracking-widest text-fguCrimson uppercase mb-2">Florida Global University · CEL</p>
+              <p class="font-extrabold text-celPrimary text-xl mb-2">Certificado Académico Internacional</p>
+              <p class="text-sm text-slate-600">Validación digital QR &amp; Insignia Blockchain verificable.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-span-6">
+          <div class="bg-pure-white rounded-3xl p-9 border border-slate-200/90 shadow-lg">
+            <ul class="space-y-3.5 text-[18px] leading-[1.5] font-medium text-celNavy mb-7">
+              <li class="flex items-start gap-3"><span>🔹</span><span>Certificación oficial de CEL - Center of Education and Leadership.</span></li>
+              <li class="flex items-start gap-3"><span>🔹</span><span>El aval de FGU - Florida Global University of the United States.</span></li>
+              <li class="flex items-start gap-3"><span>🔹</span><span>Certificación personalizada con tu marca.</span></li>
+              <li class="flex items-start gap-3"><span>🔹</span><span>Plataforma de gestión de certificados para tus alumnos.</span></li>
+              <li class="flex items-start gap-3"><span>🔹</span><span>Verificación digital mediante código QR.</span></li>
+              <li class="flex items-start gap-3"><span>🔹</span><span>Insignias digitales con tecnología Blockchain.</span></li>
+              <li class="flex items-start gap-3"><span>🔹</span><span>Asesoría y acompañamiento personalizado con un Success Manager.</span></li>
+              <li class="flex items-start gap-3"><span>🔹</span><span>Acceso a la comunidad de Partners certificados.</span></li>
+            </ul>
+            <span class="inline-flex items-center justify-center px-10 py-4 rounded-xl bg-celAccent text-celNavy font-extrabold text-[16px] uppercase tracking-wider shadow-lg">
+              APLICA AHORA
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-pure-white py-24">
+    <div class="max-w-[1440px] mx-auto px-14">
+      <div class="max-w-[860px] mx-auto text-center mb-14">
+        <h2 class="text-[42px] leading-[1.16] font-extrabold text-celNavy">
+          Certifica tus programas con aval universitario en menos de 10 días
+        </h2>
+      </div>
+      <div class="grid grid-cols-4 gap-6">
+        <div class="bg-light-surface rounded-3xl p-8 border border-slate-200/90">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="w-10 h-10 rounded-xl bg-celPrimary text-white font-extrabold text-[18px] flex items-center justify-center">1</span>
+            <h3 class="text-[20px] font-extrabold text-celNavy">Registro</h3>
+          </div>
+          <p class="text-[15.5px] leading-[1.6] text-slate-700">Completa el formulario y accede al video informativo con los requisitos y beneficios de la certificación.</p>
+        </div>
+        <div class="bg-light-surface rounded-3xl p-8 border border-slate-200/90">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="w-10 h-10 rounded-xl bg-celPrimary text-white font-extrabold text-[18px] flex items-center justify-center">2</span>
+            <h3 class="text-[20px] font-extrabold text-celNavy">Aplicación</h3>
+          </div>
+          <p class="text-[15.5px] leading-[1.6] text-slate-700">Envía tu solicitud formal y completa el syllabus académico dentro del portal. Este paso activa la evaluación de tu programa.</p>
+        </div>
+        <div class="bg-light-surface rounded-3xl p-8 border border-slate-200/90">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="w-10 h-10 rounded-xl bg-fguCrimson text-white font-extrabold text-[18px] flex items-center justify-center">3</span>
+            <h3 class="text-[20px] font-extrabold text-celNavy">Evaluación</h3>
+          </div>
+          <p class="text-[15.5px] leading-[1.6] text-slate-700">El Comité Académico revisa tu contenido según los estándares CEL–FGU. Si no se aprueba, se devuelve el 100% de la inversión realizada en la aplicación.</p>
+        </div>
+        <div class="bg-light-surface rounded-3xl p-8 border border-slate-200/90">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="w-10 h-10 rounded-xl bg-celNavy text-celAccent font-extrabold text-[18px] flex items-center justify-center">4</span>
+            <h3 class="text-[20px] font-extrabold text-celNavy">Implementación</h3>
+          </div>
+          <p class="text-[15.5px] leading-[1.6] text-slate-700">Tu Success Manager te acompañará para integrar logos, manual institucional y sistema de certificación en tu ecosistema digital para que puedas emitir certificados oficiales de inmediato.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="banner-plazas-bg relative w-full text-white py-[84px] flex items-center justify-center">
+    <div class="relative z-10 w-full max-w-[820px] mx-auto px-8 text-center">
+      <h2 class="text-[42px] leading-[1.18] font-extrabold text-white mb-5">
+        Las plazas de evaluación son limitadas
+      </h2>
+      <p class="text-[19px] leading-[1.62] text-white/95 mb-4">
+        Debido a la alta demanda, solo estamos certificando un número reducido de programas por cuatrimestre.
+      </p>
+      <p class="text-[19px] leading-[1.62] text-white/95 mb-4">
+        Anualmente, seleccionamos un número limitado de programas para evaluar si cumplen con los estándares necesarios para recibir nuestra certificación académica internacional.
+      </p>
+      <p class="text-[19px] leading-[1.62] font-bold text-white mb-8">
+        No todos los aplicantes son aceptados, lo cual garantiza el prestigio y exclusividad de esta credencial.
+      </p>
+      <span class="inline-flex items-center justify-center px-12 py-4 rounded-2xl bg-celAccent text-celNavy font-extrabold text-[18px] uppercase tracking-wider shadow-xl">
+        REGÍSTRATE
+      </span>
+    </div>
+  </section>
+
+  <footer class="w-full bg-celNavy text-white py-16">
+    <div class="max-w-[1440px] mx-auto px-14">
+      <div class="text-center pb-8 border-b border-white/15">
+        <p class="text-[24px] leading-[1.35] font-extrabold text-white">
+          Eleva tu autoridad. Multiplica tu valor. Certifica tu curso con respaldo universitario internacional.
+        </p>
+      </div>
+      <div class="pt-8 flex items-center justify-between gap-6">
+        <div class="flex items-center gap-4">
+          <img src="CEL_Leadership_blanco_horizontal.png" alt="CEL" class="h-11 w-auto object-contain" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');" />
+          <span class="hidden font-extrabold text-white text-lg">CEL · Center of Education and Leadership</span>
+          <div class="bg-pure-white rounded-xl px-4 py-2 flex items-center justify-center shadow-md">
+            <img src="FGU_kit de marca_RGB_Mesa de trabajo 1 copia 2.png" alt="Florida Global University" class="h-10 w-auto object-contain" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');" />
+            <span class="hidden font-extrabold text-fguCrimson text-xs uppercase">Florida Global University</span>
+          </div>
+        </div>
+        <p class="text-[13.5px] text-slate-300 text-right">
+          © Center of Education and Leadership (CEL) &amp; Florida Global University. Todos los derechos reservados.
+        </p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html></template>
+
   <script>
     // =========================================================================
-    // DATOS DEL PORTAFOLIO (Piezas Gráficas + Carruseles Reales + Video)
+    // DATOS DEL PORTAFOLIO (Piezas Gráficas + Carruseles + Reels + Logos 2D + Web)
     // =========================================================================
     const portfolioItems = [
       // --- PIEZAS GRÁFICAS (SINGLE) ---
@@ -621,7 +1679,7 @@
         ]
       },
 
-      // --- REELS & VERTICAL (8 Videos locales en 3. Reels & Vertical/) ---
+      // --- REELS & VERTICAL ---
       {
         id: 'reel-arte-barroco',
         title: 'Arte Barroco — Techos & Arquitectura',
@@ -719,7 +1777,7 @@
         videoSrc: '3. Reels & Vertical/SMK Priority Club-nueva imagen-reels.mp4'
       },
 
-      // --- LOGOS ANIMADOS (8 Videos 1:1 en bucle continuo sin clic/expansión) ---
+      // --- LOGOS ANIMADOS ---
       {
         id: 'logo-almacen-parrales',
         title: 'Almacén Parrales — Logo Reveal',
@@ -791,31 +1849,180 @@
         categoryLabel: 'Logos Animados',
         type: 'logo-loop',
         videoSrc: '4. Logos Animados/Spigen-logoanimado-logos.mp4'
+      },
+
+      // --- DISEÑO WEB (Tarjetas 1:1 compactas con logo del cliente + Escenario Laptop 3D) ---
+      {
+        id: 'web-cel-fgu',
+        title: 'CEL — Center of Education and Leadership',
+        client: 'Landing Page Institucional · Alianza CEL & Florida Global University',
+        category: 'web',
+        categoryLabel: 'Diseño Web',
+        type: 'web-showcase',
+        logoSrc: '5. Diseño Web/Landing page - Apréndika/CEL_Leadership_color_horizontal.png',
+        webUrl: '5. Diseño Web/Landing page - Apréndika/landing_page_institucional_cel_fgu.html'
       }
+    ];
+
+    const CATEGORY_GROUPS = [
+      { key: 'single', label: 'Piezas Gráficas', subtitle: 'Fotomontaje comercial & Key Visuals' },
+      { key: 'carousel', label: 'Carruseles', subtitle: 'Series editoriales 4:5 para redes sociales' },
+      { key: 'reels', label: 'Reels & Vertical', subtitle: 'Edición dinámica 9:16 de alto impacto' },
+      { key: 'logos', label: 'Logos Animados', subtitle: 'Identidad en movimiento 2D · Bucle 1:1' },
+      { key: 'web', label: 'Diseño Web', subtitle: 'Landing pages institucionales y comerciales' }
     ];
 
     let activeModalSlides = [];
     let currentModalIndex = 0;
+    let isClosingViaHistoryBack = false;
 
-    // Genera un respaldo SVG limpio en caso de que aún no subas una imagen local
+    function pushPreviewHistoryState(modalType) {
+      try {
+        if (!window.history.state || !window.history.state.jdPreviewModal) {
+          window.history.pushState({ jdPreviewModal: modalType }, '');
+        }
+      } catch (e) {}
+    }
+
+    function clearPreviewHistoryState() {
+      if (isClosingViaHistoryBack) return;
+      try {
+        if (window.history.state && window.history.state.jdPreviewModal) {
+          window.history.back();
+        }
+      } catch (e) {}
+    }
+
+    // Interceptar el gesto nativo de "Atrás" en móvil (deslizar de izquierda a derecha o botón atrás)
+    window.addEventListener('popstate', () => {
+      const webStage = document.getElementById('web-laptop-stage');
+      const projectModal = document.getElementById('project-modal');
+
+      if (webStage && !webStage.classList.contains('hidden')) {
+        isClosingViaHistoryBack = true;
+        closeWebLaptopStage();
+        setTimeout(() => { isClosingViaHistoryBack = false; }, 100);
+        return;
+      }
+
+      if (projectModal && !projectModal.classList.contains('hidden')) {
+        isClosingViaHistoryBack = true;
+        closeProjectModal();
+        setTimeout(() => { isClosingViaHistoryBack = false; }, 100);
+      }
+    });
+
+    // Acción del botón '1:1 FORMAT · Logo & Loop' del Hero: filtra Logos Animados y baja suavemente
+    function jumpToAnimatedLogos() {
+      filterProjects('logos');
+      const section = document.getElementById('proyectos');
+      if (section) {
+        section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    // Genera el carrusel infinito gigante de fondo en #sobre-mi con los 8 videos de Logos Animados
+    function initAboutLogosBackground() {
+      const row1 = document.getElementById('about-logos-marquee-row-1');
+      if (!row1) return;
+
+      const logoItems = portfolioItems.filter((item) => item.category === 'logos');
+      const doubled = [...logoItems, ...logoItems];
+
+      row1.innerHTML = doubled.map((logo) => `
+        <div class="w-[230px] h-[230px] sm:w-[275px] sm:h-[275px] lg:w-[310px] lg:h-[310px] aspect-square shrink-0 rounded-[28px] overflow-hidden border border-white/15 bg-surface/75 shadow-[0_18px_45px_rgba(0,0,0,0.85)] relative">
+          <video
+            src="${logo.videoSrc}"
+            autoplay
+            loop
+            muted
+            playsinline
+            disablepictureinpicture
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            class="w-full h-full object-cover rounded-[28px] pointer-events-none select-none"
+          ></video>
+          <div style="display:none;" class="signature-grid w-full h-full rounded-[28px] flex-col items-center justify-center p-6 text-center">
+            <span class="font-display font-bold text-lg sm:text-xl text-ivory/85">${logo.title.split('—')[0].trim()}</span>
+            <span class="text-[11px] font-mono text-limeBrand/80 mt-2 tracking-widest">2D LOOP 1:1</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Respaldo SVG elegante en caso de que no exista un archivo multimedia local
     function createFallbackDataUri(title, sub, index = 1) {
+      const safeTitle = (title || 'Proyecto').substring(0, 32);
+      const safeSub = (sub || 'LÁMINA ' + index).substring(0, 42);
       const svg = `
         <svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350">
-          <rect width="1080" height="1350" fill="#141315"/>
-          <rect x="60" y="60" width="960" height="1230" rx="24" fill="none" stroke="#2A282C" stroke-width="2"/>
-          <circle cx="540" cy="590" r="140" fill="none" stroke="#B4D916" stroke-width="2" opacity="0.4"/>
-          <text x="540" y="585" fill="#F7F4C8" font-family="sans-serif" font-size="42" font-weight="700" text-anchor="middle">${title}</text>
-          <text x="540" y="640" fill="#9A9B96" font-family="sans-serif" font-size="22" letter-spacing="4" text-anchor="middle">${sub || 'LÁMINA ' + index}</text>
+          <defs>
+            <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#1B1A1A"/>
+              <stop offset="100%" stop-color="#0E0F0F"/>
+            </linearGradient>
+          </defs>
+          <rect width="1080" height="1350" fill="url(#bgGrad)"/>
+          <rect x="64" y="64" width="952" height="1222" rx="28" fill="none" stroke="#2E2F2E" stroke-width="2"/>
+          <circle cx="540" cy="570" r="150" fill="none" stroke="#B2D715" stroke-width="2" opacity="0.45"/>
+          <circle cx="540" cy="570" r="95" fill="none" stroke="#10B981" stroke-width="1.5" opacity="0.35"/>
+          <text x="540" y="582" fill="#F7F4C8" font-family="sans-serif" font-size="38" font-weight="700" text-anchor="middle">${safeTitle}</text>
+          <text x="540" y="638" fill="#9A9B96" font-family="sans-serif" font-size="21" letter-spacing="3" text-anchor="middle">${safeSub}</text>
+          <text x="540" y="1210" fill="#B2D715" font-family="monospace" font-size="18" letter-spacing="4" text-anchor="middle">JHONDAVIS.SITE</text>
         </svg>`;
       return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
     }
 
-    // Genera la vista previa visual para proyectos sin archivo externo todavía
+    // Genera la vista previa visual para cada proyecto
     function renderVisualPreview(item) {
+      if (item.type === 'web-showcase') {
+        return `
+          <div oncontextmenu="return false;" ondragstart="return false;" style="background: #FFFFFF !important; background-color: #FFFFFF !important;" class="web-client-card-box relative w-full h-full p-4 sm:p-5 flex flex-col items-center justify-between select-none">
+            <div class="w-full flex items-center justify-between text-[10px] font-mono text-slate-500 shrink-0">
+              <span class="inline-flex items-center gap-1.5 text-[#0018C0] font-bold">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#0018C0]"></span> WEB
+              </span>
+              <span>1:1</span>
+            </div>
+
+            <!-- Logotipo oficial del cliente centrado y de mayor tamaño sobre fondo blanco puro -->
+            <div class="flex-1 w-full flex items-center justify-center px-1 py-2">
+              <img
+                src="${item.logoSrc}"
+                alt="${item.title}"
+                draggable="false"
+                oncontextmenu="return false;"
+                ondragstart="return false;"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                class="protected-media work-media w-[92%] max-h-24 sm:max-h-28 object-contain mx-auto pointer-events-none"
+              />
+              <div style="display:none;" class="work-media w-full flex-col items-center justify-center text-center pointer-events-none">
+                <svg width="230" height="72" viewBox="0 0 280 88" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-[92%] max-w-[230px] h-auto mx-auto">
+                  <defs>
+                    <linearGradient id="celArc" x1="0" y1="0" x2="40" y2="88" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#E11D48"/>
+                      <stop offset="100%" stop-color="#881337"/>
+                    </linearGradient>
+                  </defs>
+                  <path d="M52 16C34 16 20 29 20 44C20 59 34 72 52 72" stroke="url(#celArc)" stroke-width="15" stroke-linecap="round"/>
+                  <text x="72" y="54" fill="#0018C0" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="44" letter-spacing="-1">CEL</text>
+                  <text x="73" y="71" fill="#0018C0" font-family="Inter, sans-serif" font-weight="600" font-size="11.5">Center of Education</text>
+                  <text x="73" y="83" fill="#0018C0" font-family="Inter, sans-serif" font-weight="600" font-size="11.5">and Leadership</text>
+                </svg>
+              </div>
+            </div>
+
+            <div class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#0C1226] text-white text-[10.5px] font-semibold tracking-wide shadow-sm group-hover:bg-[#0018C0] transition-colors">
+              <span>Ver sitio web</span>
+              <i data-lucide="laptop" class="w-3 h-3 text-[#F2B705]"></i>
+            </div>
+          </div>
+        `;
+      }
+
       if (item.type === 'carousel' && item.slides && item.slides.length > 0) {
         const slidesHtml = item.slides.map((slide, idx) => {
-          // Soporte para lámina de video local (.mp4/.webm) dentro de un carrusel mixto
           if (slide.videoSrc) {
+            const fallback = createFallbackDataUri(item.title, slide.caption, idx + 1);
             return `
               <div class="ig-carousel-slide relative w-full h-full bg-black flex items-center justify-center">
                 <video
@@ -824,8 +2031,10 @@
                   loop
                   muted
                   playsinline
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
                   class="w-full h-full object-cover select-none pointer-events-none"
                 ></video>
+                <img src="${fallback}" alt="${slide.caption}" draggable="false" oncontextmenu="return false;" style="display:none;" class="protected-media w-full h-full object-cover" />
                 <span class="absolute bottom-3 right-3 z-10 px-2 py-0.5 rounded-full bg-black/70 border border-white/15 text-[10px] font-semibold text-limeBrand uppercase tracking-wider pointer-events-none">
                   Video
                 </span>
@@ -833,35 +2042,17 @@
             `;
           }
 
-          // Soporte para lámina de YouTube dentro de un carrusel mixto
-          if (slide.youtubeId) {
-            return `
-              <div class="ig-carousel-slide relative w-full h-full bg-black flex items-center justify-center">
-                <img
-                  src="https://img.youtube.com/vi/${slide.youtubeId}/hqdefault.jpg"
-                  alt="${slide.caption || 'Video Slide'}"
-                  loading="lazy"
-                  class="w-full h-full object-cover opacity-80 select-none pointer-events-none"
-                />
-                <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
-                  <div class="w-12 h-12 rounded-full bg-ivory/95 text-canvas flex items-center justify-center shadow-lg">
-                    <i data-lucide="play" class="w-4 h-4 fill-current ml-0.5"></i>
-                  </div>
-                </div>
-              </div>
-            `;
-          }
-
-          // Lámina estándar de imagen
-          // Lámina de imagen dentro del modal (edge-to-edge continuo sin bordes negros)
           const fallback = createFallbackDataUri(item.title, slide.caption, idx + 1);
           return `
-            <div class="ig-carousel-slide relative w-full h-full flex items-center justify-center bg-black overflow-hidden">
+            <div oncontextmenu="return false;" ondragstart="return false;" class="ig-carousel-slide relative w-full h-full flex items-center justify-center bg-black overflow-hidden">
               <img
                 src="${slide.src}"
                 alt="${slide.caption}"
+                draggable="false"
+                oncontextmenu="return false;"
+                ondragstart="return false;"
                 onerror="this.onerror=null;this.src='${fallback}';"
-                class="w-full h-full object-contain md:object-cover select-none"
+                class="protected-media w-full h-full object-contain md:object-cover select-none pointer-events-none"
               />
             </div>
           `;
@@ -873,7 +2064,6 @@
 
         return `
           <div class="relative w-full h-full group/carousel" onclick="event.stopPropagation()">
-            <!-- Pista deslizable directamente en la tarjeta -->
             <div
               id="card-track-${item.id}"
               onscroll="syncCardCarousel('${item.id}', ${item.slides.length})"
@@ -883,12 +2073,10 @@
               ${slidesHtml}
             </div>
 
-            <!-- Contador estilo Instagram arriba a la derecha (1/8) -->
             <div id="card-badge-${item.id}" class="absolute top-3.5 right-3.5 z-10 px-2.5 py-1 rounded-full bg-black/75 backdrop-blur-md border border-white/10 text-[11px] font-semibold text-white pointer-events-none">
               1/${item.slides.length}
             </div>
 
-            <!-- Botón expandir a pantalla completa -->
             <button
               type="button"
               onclick="openProjectModal('${item.id}', getCardCurrentIndex('${item.id}'))"
@@ -898,7 +2086,6 @@
               <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
             </button>
 
-            <!-- Flechas rápidas en escritorio -->
             <button
               type="button"
               onclick="stepCardCarousel('${item.id}', -1, ${item.slides.length})"
@@ -916,7 +2103,6 @@
               <i data-lucide="chevron-right" class="w-4 h-4"></i>
             </button>
 
-            <!-- Puntos indicadores estilo Instagram abajo -->
             <div class="absolute bottom-3 left-1/2 -translate-x-1/2 z-10 flex items-center gap-1 px-2.5 py-1 rounded-full bg-black/55 backdrop-blur-sm pointer-events-none">
               ${dotsHtml}
             </div>
@@ -925,39 +2111,63 @@
       }
 
       if (item.imageUrl) {
-        return `<img src="${item.imageUrl}" alt="${item.title}" class="work-media w-full h-full object-cover" />`;
+        const fallback = createFallbackDataUri(item.title, item.client, 1);
+        return `
+          <div oncontextmenu="return false;" ondragstart="return false;" class="relative w-full h-full">
+            <img src="${item.imageUrl}" alt="${item.title}" draggable="false" oncontextmenu="return false;" ondragstart="return false;" onerror="this.onerror=null;this.src='${fallback}';" class="protected-media work-media w-full h-full object-cover pointer-events-none" />
+          </div>
+        `;
       }
 
       if (item.type === 'logo-loop' && item.videoSrc) {
         return `
-          <video
-            src="${item.videoSrc}"
-            autoplay
-            loop
-            muted
-            playsinline
-            disablepictureinpicture
-            controlslist="nodownload nofullscreen noremoteplayback"
-            class="w-full h-full object-cover pointer-events-none select-none"
-          ></video>
+          <div class="relative w-full h-full bg-[#161615] flex items-center justify-center">
+            <video
+              src="${item.videoSrc}"
+              autoplay
+              loop
+              muted
+              playsinline
+              disablepictureinpicture
+              controlslist="nodownload nofullscreen noremoteplayback"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              class="w-full h-full object-cover pointer-events-none select-none"
+            ></video>
+            <div style="display:none;" class="signature-grid w-full h-full flex-col items-center justify-center p-6 text-center">
+              <div class="w-16 h-16 rounded-2xl bg-canvas border border-limeBrand/40 flex items-center justify-center mb-3 shadow-md">
+                <span class="font-display font-bold text-lg text-ivory">2D</span>
+              </div>
+              <p class="font-display font-bold text-base text-obsidian">${item.title}</p>
+              <p class="text-[11px] font-mono text-limeBrand mt-1 tracking-wider">LOOP 1:1</p>
+            </div>
+          </div>
         `;
       }
 
       if (item.type === 'local-video' && item.videoSrc) {
         return `
-          <div class="relative w-full h-full bg-black">
+          <div class="relative w-full h-full bg-[#161615]">
             <video
               src="${item.videoSrc}"
               muted
               loop
               playsinline
               preload="metadata"
-              onmouseenter="this.play()"
+              onmouseenter="this.play().catch(()=>{})"
               onmouseleave="this.pause()"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
               class="work-media w-full h-full object-cover"
             ></video>
+            <div style="display:none;" class="signature-grid w-full h-full flex-col justify-between p-7">
+              <span class="text-[11px] font-mono text-emeraldBrand">REEL 9:16</span>
+              <div>
+                <p class="font-display text-2xl font-bold text-obsidian">${item.title}</p>
+                <p class="text-xs text-sageMuted mt-1">${item.client}</p>
+              </div>
+              <span class="text-[11px] font-mono text-sageMuted">JHONDAVIS.SITE</span>
+            </div>
             <div class="absolute inset-0 flex items-center justify-center bg-black/20 group-hover:bg-black/10 transition-colors pointer-events-none">
-              <div class="w-12 h-12 rounded-full bg-ivory/95 text-canvas flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform">
+              <div class="w-12 h-12 rounded-full bg-ivory/95 text-canvas flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
                 <i data-lucide="play" class="w-4 h-4 fill-current ml-0.5"></i>
               </div>
             </div>
@@ -968,80 +2178,15 @@
         `;
       }
 
-      if (item.previewTheme === 'obsidian-lime') {
-        return `
-          <div class="work-media w-full h-full bg-[#141315] flex flex-col justify-between p-7 sm:p-9 relative overflow-hidden">
-            <div class="flex items-center justify-between">
-              <span class="w-2.5 h-2.5 rounded-full bg-limeBrand"></span>
-              <span class="text-[11px] font-mono tracking-widest text-white/40">02 / BRAND</span>
-            </div>
-            <div class="my-auto">
-              <div class="w-12 h-1 bg-limeBrand mb-4"></div>
-              <p class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-ivory">${item.previewLabel}</p>
-              <p class="text-[11px] tracking-[0.2em] text-white/55 mt-1.5">${item.previewSub}</p>
-            </div>
-            <div class="grid grid-cols-4 gap-2 pt-4 border-t border-white/10">
-              <div class="h-1.5 rounded-full bg-ivory"></div>
-              <div class="h-1.5 rounded-full bg-limeBrand"></div>
-              <div class="h-1.5 rounded-full bg-emeraldBrand"></div>
-              <div class="h-1.5 rounded-full bg-white/20"></div>
-            </div>
-          </div>
-        `;
-      }
-
-      if (item.previewTheme === 'emerald-clean') {
-        return `
-          <div class="work-media w-full h-full bg-[#131716] flex flex-col justify-between p-7 sm:p-9 relative overflow-hidden">
-            <div class="flex items-center justify-between">
-              <span class="inline-flex items-center gap-1.5 text-[11px] font-medium text-emeraldBrand">
-                <span class="w-2 h-2 rounded-full bg-emeraldBrand"></span> REEL / 2D
-              </span>
-              <span class="text-[11px] font-mono text-white/40">03 / MOTION</span>
-            </div>
-            <div class="my-auto flex items-center justify-center">
-              <div class="relative w-36 h-36 rounded-full border border-emeraldBrand/35 flex items-center justify-center">
-                <div class="w-24 h-24 rounded-full border border-limeBrand/50 flex items-center justify-center">
-                  <div class="w-12 h-12 rounded-full bg-ivory text-canvas flex items-center justify-center shadow-md">
-                    <i data-lucide="play" class="w-4 h-4 fill-current ml-0.5"></i>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div>
-              <p class="font-display text-xl font-bold text-obsidian">${item.previewLabel}</p>
-              <p class="text-[11px] tracking-[0.18em] text-sageMuted mt-1">${item.previewSub}</p>
-            </div>
-          </div>
-        `;
-      }
-
-      return `
-        <div class="work-media w-full h-full bg-[#171618] flex flex-col justify-between p-7 sm:p-9 relative overflow-hidden">
-          <div class="flex items-center justify-between">
-            <span class="text-[11px] font-mono tracking-widest text-sageMuted">CAPSULE 01</span>
-            <span class="w-2.5 h-2.5 rounded-full bg-emeraldBrand"></span>
-          </div>
-          <div class="my-auto border-y border-hairline py-6">
-            <p class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-ivory">${item.previewLabel}</p>
-            <p class="text-[11px] tracking-[0.2em] text-limeBrand mt-2 font-medium">${item.previewSub}</p>
-          </div>
-          <div class="flex items-center justify-between text-[11px] text-sageMuted">
-            <span>STUDIO GRAPHICS</span>
-            <span>4:5</span>
-          </div>
-        </div>
-      `;
+      return '';
     }
 
-    // Obtener índice actual de un carrusel en tarjeta
     function getCardCurrentIndex(id) {
       const track = document.getElementById(`card-track-${id}`);
       if (!track || !track.clientWidth) return 0;
       return Math.round(track.scrollLeft / track.clientWidth);
     }
 
-    // Sincronizar badge (1/8) y puntos al deslizar con el dedo en la tarjeta
     function syncCardCarousel(id, total) {
       const idx = getCardCurrentIndex(id);
       const badge = document.getElementById(`card-badge-${id}`);
@@ -1059,7 +2204,6 @@
       });
     }
 
-    // Avanzar/retroceder con flechas en la tarjeta (escritorio)
     function stepCardCarousel(id, dir, total) {
       const track = document.getElementById(`card-track-${id}`);
       if (!track) return;
@@ -1068,62 +2212,471 @@
       track.scrollTo({ left: next * track.clientWidth, behavior: 'smooth' });
     }
 
-    // Renderizar cuadrícula filtrada
-    function renderGallery(filter = 'all') {
-      const grid = document.getElementById('portfolio-grid');
-      const filtered = filter === 'all'
-        ? portfolioItems
-        : portfolioItems.filter(item => item.category === filter);
+    // Genera el HTML de una tarjeta individual del portafolio
+    function buildProjectCardHtml(item, idx, isCompactAllMobile = false) {
+      const isLogoLoop = item.type === 'logo-loop';
+      const isWebShowcase = item.type === 'web-showcase';
+      const isSquareCard = isLogoLoop || isWebShowcase;
+      const aspectClass = isCompactAllMobile
+        ? (isSquareCard ? 'aspect-square' : 'aspect-[4/5]')
+        : (isSquareCard ? 'aspect-square' : 'aspect-[4/5]');
+      const interactiveClass = isLogoLoop
+        ? 'work-card group cursor-pointer md:cursor-default'
+        : 'work-card group cursor-pointer';
+      const clickAttr = isWebShowcase
+        ? `onclick="openWebLaptopStage('${item.id}')"`
+        : isLogoLoop
+          ? `onclick="if (window.innerWidth < 768) openProjectModal('${item.id}', 0)"`
+          : `onclick="openProjectModal('${item.id}', 0)"`;
+      const titleHoverClass = isLogoLoop ? 'group-hover:text-emeraldBrand transition-colors' : 'group-hover:text-limeBrand transition-colors';
 
-      grid.innerHTML = filtered.map(item => {
-        const isLogoLoop = item.type === 'logo-loop';
-        const aspectClass = isLogoLoop ? 'aspect-square' : 'aspect-[4/5]';
-        const interactiveClass = isLogoLoop ? 'cursor-default' : 'work-card group cursor-pointer';
-        const clickAttr = isLogoLoop ? '' : `onclick="openProjectModal('${item.id}', 0)"`;
-        const titleHoverClass = isLogoLoop ? '' : 'group-hover:text-limeBrand transition-colors';
+      // Modo compacto de 3 columnas en móvil dentro de la pestaña "Todos"
+      if (isCompactAllMobile) {
+        if (isWebShowcase) {
+          return `
+            <article
+              ${clickAttr}
+              style="transition-delay: ${Math.min(idx * 35, 280)}ms;"
+              class="${interactiveClass} reveal-on-scroll flex flex-col w-full"
+            >
+              <div style="background: #FFFFFF !important; background-color: #FFFFFF !important;" class="web-client-card-box card-glow-frame relative aspect-square w-full rounded-xl md:rounded-2xl overflow-hidden border border-slate-200 mb-1.5 md:mb-3.5 shadow-sm flex items-center justify-center p-2 md:p-5">
+                <img
+                  src="${item.logoSrc}"
+                  alt="${item.title}"
+                  draggable="false"
+                  oncontextmenu="return false;"
+                  ondragstart="return false;"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                  class="protected-media work-media w-[92%] max-h-14 sm:max-h-20 md:max-h-28 object-contain mx-auto pointer-events-none"
+                />
+                <div style="display:none;" class="work-media w-full flex-col items-center justify-center text-center pointer-events-none">
+                  <span class="font-display font-extrabold text-[#0018C0] text-sm md:text-xl">CEL</span>
+                </div>
+                <span class="hidden md:inline-flex absolute bottom-3 left-1/2 -translate-x-1/2 items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#0C1226] text-white text-[10.5px] font-semibold tracking-wide shadow-sm group-hover:bg-[#0018C0] transition-colors whitespace-nowrap">
+                  <span>Ver sitio web</span>
+                  <i data-lucide="laptop" class="w-3 h-3 text-[#F2B705]"></i>
+                </span>
+              </div>
 
-        return `
-          <article ${clickAttr} class="${interactiveClass} flex flex-col">
-            <!-- Contenedor (1:1 para Logos Animados, 4:5 para el resto) -->
-            <div class="relative ${aspectClass} w-full rounded-2xl overflow-hidden border border-hairline bg-surface mb-4">
-              ${renderVisualPreview(item)}
-            </div>
-
-            <!-- Pie editorial limpio -->
-            <div class="flex items-start justify-between gap-4 px-0.5">
-              <div>
-                <h3 class="font-display text-lg font-bold text-obsidian ${titleHoverClass}">
+              <div class="px-0.5">
+                <h3 class="font-display text-[11px] sm:text-xs md:text-base font-bold text-obsidian leading-tight line-clamp-1 md:line-clamp-none ${titleHoverClass}">
                   ${item.title}
                 </h3>
-                <p class="text-xs text-sageMuted mt-0.5">${item.client}</p>
+                <p class="hidden md:block text-[11px] text-sageMuted mt-0.5 line-clamp-2">${item.client}</p>
               </div>
-              <span class="text-xs font-medium text-sageMuted shrink-0 pt-1">
+            </article>
+          `;
+        }
+
+        const compactPreviewHtml = item.type === 'carousel'
+          ? `
+            <div oncontextmenu="return false;" ondragstart="return false;" class="relative w-full h-full bg-black">
+              <img
+                src="${item.slides[0].src || ''}"
+                alt="${item.title}"
+                draggable="false"
+                oncontextmenu="return false;"
+                ondragstart="return false;"
+                onerror="this.onerror=null;this.src='${createFallbackDataUri(item.title, item.client, 1)}';"
+                class="protected-media work-media w-full h-full object-cover pointer-events-none"
+              />
+              <span class="absolute top-1.5 right-1.5 md:top-3 md:right-3 px-1.5 py-0.5 md:px-2.5 md:py-1 rounded-full bg-black/75 backdrop-blur-md border border-white/10 text-[9px] md:text-[11px] font-semibold text-white pointer-events-none">
+                1/${item.slides.length}
+              </span>
+            </div>
+          `
+          : renderVisualPreview(item);
+
+        return `
+          <article
+            ${clickAttr}
+            style="transition-delay: ${Math.min(idx * 35, 280)}ms;"
+            class="${interactiveClass} reveal-on-scroll flex flex-col w-full"
+          >
+            <div class="card-glow-frame relative ${aspectClass} w-full rounded-xl md:rounded-2xl overflow-hidden border border-hairline bg-surface mb-1.5 md:mb-4">
+              ${compactPreviewHtml}
+            </div>
+
+            <div class="flex items-start justify-between gap-2 md:gap-4 px-0.5">
+              <div class="min-w-0">
+                <h3 class="font-display text-[11px] sm:text-xs md:text-lg font-bold text-obsidian leading-tight line-clamp-1 md:line-clamp-none ${titleHoverClass}">
+                  ${item.title}
+                </h3>
+                <p class="hidden md:block text-xs text-sageMuted mt-0.5">${item.client}</p>
+              </div>
+              <span class="hidden md:inline text-xs font-medium text-sageMuted shrink-0 pt-1">
                 ${item.categoryLabel}
               </span>
             </div>
           </article>
         `;
-      }).join('');
+      }
 
-      lucide.createIcons();
+      if (isWebShowcase) {
+        return `
+          <article
+            ${clickAttr}
+            style="transition-delay: ${Math.min(idx * 45, 320)}ms;"
+            class="${interactiveClass} reveal-on-scroll flex flex-col w-full max-w-[240px]"
+          >
+            <div style="background: #FFFFFF !important; background-color: #FFFFFF !important;" class="web-client-card-box card-glow-frame relative aspect-square w-full rounded-2xl overflow-hidden border border-slate-200 mb-3.5 shadow-sm">
+              ${renderVisualPreview(item)}
+            </div>
+
+            <div class="px-0.5">
+              <h3 class="font-display text-sm sm:text-base font-bold text-obsidian leading-snug ${titleHoverClass}">
+                ${item.title}
+              </h3>
+              <p class="text-[11px] text-sageMuted mt-0.5 line-clamp-2">${item.client}</p>
+            </div>
+          </article>
+        `;
+      }
+
+      return `
+        <article
+          ${clickAttr}
+          style="transition-delay: ${Math.min(idx * 45, 320)}ms;"
+          class="${interactiveClass} reveal-on-scroll flex flex-col"
+        >
+          <div class="card-glow-frame relative ${aspectClass} w-full rounded-2xl overflow-hidden border border-hairline bg-surface mb-4">
+            ${renderVisualPreview(item)}
+          </div>
+
+          <div class="flex items-start justify-between gap-4 px-0.5">
+            <div>
+              <h3 class="font-display text-lg font-bold text-obsidian ${titleHoverClass}">
+                ${item.title}
+              </h3>
+              <p class="text-xs text-sageMuted mt-0.5">${item.client}</p>
+            </div>
+            <span class="text-xs font-medium text-sageMuted shrink-0 pt-1">
+              ${item.categoryLabel}
+            </span>
+          </div>
+        </article>
+      `;
     }
 
-    // Cambiar categoría activa
-    function filterProjects(category) {
-      document.querySelectorAll('.filter-link').forEach(btn => {
-        if (btn.dataset.filter === category) {
-          btn.classList.add('active', 'text-obsidian');
-          btn.classList.remove('text-sageMuted');
+    // Renderizar cuadrícula filtrada (en 'Todos', hileras compactas de 3 en 3 en móvil con apertura táctil directa)
+    function renderGallery(filter = 'all') {
+      const grid = document.getElementById('portfolio-grid');
+      grid.style.opacity = '0';
+
+      setTimeout(() => {
+        if (filter === 'all') {
+          grid.className = 'flex flex-col gap-10 md:gap-16 transition-opacity duration-300';
+          grid.innerHTML = CATEGORY_GROUPS.map((group) => {
+            const items = portfolioItems.filter((item) => item.category === group.key);
+            if (!items.length) return '';
+
+            const isWebGroup = group.key === 'web';
+            const innerGridClass = isWebGroup
+              ? 'grid grid-cols-3 md:grid-cols-4 gap-2.5 sm:gap-4 md:gap-6'
+              : 'grid grid-cols-3 md:grid-cols-2 gap-2.5 sm:gap-4 md:gap-x-8 md:gap-y-14';
+
+            return `
+              <section class="w-full">
+                <!-- Separador editorial de categoría -->
+                <div class="flex items-center gap-3 md:gap-4 mb-4 md:mb-8">
+                  <div class="flex items-center gap-2 md:gap-2.5 shrink-0">
+                    <span class="w-2 h-2 rounded-full bg-limeBrand"></span>
+                    <h3 class="font-display text-sm sm:text-base md:text-lg font-bold tracking-tight text-obsidian">
+                      ${group.label}
+                    </h3>
+                  </div>
+                  <div class="h-[1px] flex-1 bg-hairline"></div>
+                  <span class="hidden sm:inline text-xs text-sageMuted shrink-0">
+                    ${group.subtitle}
+                  </span>
+                </div>
+
+                <div class="${innerGridClass}">
+                  ${items.map((item, idx) => buildProjectCardHtml(item, idx, true)).join('')}
+                </div>
+              </section>
+            `;
+          }).join('');
         } else {
-          btn.classList.remove('active', 'text-obsidian');
-          btn.classList.add('text-sageMuted');
+          const filtered = portfolioItems.filter((item) => item.category === filter);
+          const isWebFilter = filter === 'web';
+          grid.className = isWebFilter
+            ? 'grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-5 sm:gap-6 transition-opacity duration-300'
+            : 'grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-14 transition-opacity duration-300';
+
+          grid.innerHTML = filtered
+            .map((item, idx) => buildProjectCardHtml(item, idx, false))
+            .join('');
         }
+
+        grid.style.opacity = '1';
+        safeRenderIcons();
+        bindInteractiveCards();
+        observeScrollReveals();
+      }, 140);
+    }
+
+    // Cambiar filtro activo en la barra de navegación del portafolio
+    function filterProjects(category) {
+      document.querySelectorAll('.filter-link').forEach((btn) => {
+        const isTarget = btn.getAttribute('data-filter') === category;
+        btn.classList.toggle('active', isTarget);
+        btn.classList.toggle('text-obsidian', isTarget);
+        btn.classList.toggle('text-sageMuted', !isTarget);
       });
       renderGallery(category);
     }
 
     // =========================================================================
-    // VISOR MODAL ESTILO INSTAGRAM (Pantalla completa + Swipe táctil en móvil)
+    // ESCENARIO DE DISEÑO WEB: ALTERNADOR DE DISPOSITIVO (LAPTOP/TABLET VS TELÉFONO)
+    // =========================================================================
+    let currentWebPreviewMode = 'desktop'; // 'desktop' | 'mobile'
+    let activeWebClientItem = null;
+
+    function isPortfolioMobileViewport() {
+      return window.innerWidth < 768;
+    }
+
+    function applyWebDeviceFrameLayout() {
+      const lid = document.getElementById('device-lid-shell');
+      const screen = document.getElementById('web-laptop-screen');
+      const baseBar = document.getElementById('laptop-base-bar');
+      const topBezel = document.getElementById('device-top-bezel');
+      const trafficDots = document.getElementById('device-traffic-dots');
+      const scrollHint = document.getElementById('device-scroll-hint');
+      const homeBar = document.getElementById('device-home-bar');
+      const btnDesktop = document.getElementById('btn-preview-desktop');
+      const btnMobile = document.getElementById('btn-preview-mobile');
+      const labelDesktop = document.getElementById('label-preview-desktop');
+      const iconDesktop = document.getElementById('icon-preview-desktop');
+      const subEl = document.getElementById('web-stage-client-sub');
+
+      if (!lid || !screen) return;
+
+      const isMobilePortfolio = isPortfolioMobileViewport();
+
+      // Actualizar etiqueta e ícono del botón de vista PC según si el usuario está en PC (Laptop) o Móvil (Tablet)
+      if (labelDesktop) {
+        labelDesktop.textContent = isMobilePortfolio ? 'Tablet · PC' : 'Laptop · PC';
+      }
+      if (iconDesktop) {
+        iconDesktop.setAttribute('data-lucide', isMobilePortfolio ? 'tablet' : 'laptop');
+      }
+
+      // Estilos activos de botones
+      if (btnDesktop && btnMobile) {
+        if (currentWebPreviewMode === 'desktop') {
+          btnDesktop.className = 'inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-all cursor-pointer bg-limeBrand text-canvas shadow-md';
+          btnMobile.className = 'inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-all cursor-pointer text-sageMuted hover:text-obsidian hover:bg-white/5';
+        } else {
+          btnMobile.className = 'inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-all cursor-pointer bg-limeBrand text-canvas shadow-md';
+          btnDesktop.className = 'inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-all cursor-pointer text-sageMuted hover:text-obsidian hover:bg-white/5';
+        }
+      }
+
+      if (currentWebPreviewMode === 'mobile') {
+        // MODO TELÉFONO (aplica tanto si el portafolio se ve en PC como en Móvil)
+        lid.className = 'laptop-lid device-frame-shell w-[290px] sm:w-[325px] bg-[#161615] rounded-[36px] p-2.5 border-2 border-[#2E2F2E] shadow-[0_30px_90px_rgba(0,0,0,0.92)]';
+        screen.className = 'device-screen-box relative w-full h-[54vh] sm:h-[62vh] max-h-[620px] bg-white rounded-[24px] overflow-hidden';
+        if (topBezel) topBezel.className = 'relative flex items-center justify-center px-3 py-1.5 bg-[#161615] mb-1';
+        if (trafficDots) trafficDots.classList.add('hidden');
+        if (scrollHint) scrollHint.classList.add('hidden');
+        if (homeBar) homeBar.classList.remove('hidden');
+        if (baseBar) {
+          baseBar.style.opacity = '0';
+          baseBar.style.maxHeight = '0px';
+          baseBar.style.transform = 'scaleX(0.6)';
+        }
+        if (subEl && activeWebClientItem) {
+          subEl.textContent = `${activeWebClientItem.client} · Vista Móvil (Teléfono 390px)`;
+        }
+      } else if (isMobilePortfolio) {
+        // MODO TABLET CON VISTA PC (cuando el portafolio se abre desde un teléfono)
+        lid.className = 'laptop-lid device-frame-shell w-[94%] bg-[#161615] rounded-[26px] p-2.5 border-2 border-[#2E2F2E] shadow-[0_30px_90px_rgba(0,0,0,0.92)]';
+        screen.className = 'device-screen-box relative w-full h-[54vh] bg-white rounded-[18px] overflow-hidden';
+        if (topBezel) topBezel.className = 'relative flex items-center justify-between px-3 py-1.5 bg-[#1B1A1A] rounded-t-xl border-b border-white/10 mb-1.5';
+        if (trafficDots) trafficDots.classList.remove('hidden');
+        if (scrollHint) scrollHint.classList.remove('hidden');
+        if (homeBar) homeBar.classList.remove('hidden');
+        if (baseBar) {
+          baseBar.style.opacity = '0';
+          baseBar.style.maxHeight = '0px';
+          baseBar.style.transform = 'scaleX(0.6)';
+        }
+        if (subEl && activeWebClientItem) {
+          subEl.textContent = `${activeWebClientItem.client} · Vista PC en Tablet (1440px)`;
+        }
+      } else {
+        // MODO LAPTOP CON VISTA PC (cuando el portafolio se abre desde PC)
+        lid.className = 'laptop-lid device-frame-shell w-[94%] sm:w-[88%] md:w-[82%] bg-[#161615] rounded-t-2xl sm:rounded-t-3xl p-2 sm:p-3.5 border-2 border-[#2E2F2E] shadow-[0_30px_90px_rgba(0,0,0,0.92)]';
+        screen.className = 'device-screen-box relative w-full h-[54vh] sm:h-[60vh] md:h-[63vh] bg-white rounded-b-xl overflow-hidden';
+        if (topBezel) topBezel.className = 'relative flex items-center justify-between px-3 py-1.5 sm:py-2 bg-[#1B1A1A] rounded-t-xl border-b border-white/10 mb-1.5';
+        if (trafficDots) trafficDots.classList.remove('hidden');
+        if (scrollHint) scrollHint.classList.remove('hidden');
+        if (homeBar) homeBar.classList.add('hidden');
+        if (baseBar) {
+          baseBar.style.opacity = '1';
+          baseBar.style.maxHeight = '24px';
+          baseBar.style.transform = 'scaleX(1)';
+        }
+        if (subEl && activeWebClientItem) {
+          subEl.textContent = `${activeWebClientItem.client} · Vista PC en Laptop (1440px)`;
+        }
+      }
+
+      safeRenderIcons();
+      updateLaptopDesktopScale();
+    }
+
+    function switchWebPreviewDevice(mode) {
+      if (currentWebPreviewMode === mode) return;
+      currentWebPreviewMode = mode;
+
+      const screen = document.getElementById('web-laptop-screen');
+      if (screen) {
+        screen.classList.remove('device-switch-anim');
+        void screen.offsetWidth;
+        screen.classList.add('device-switch-anim');
+      }
+
+      applyWebDeviceFrameLayout();
+      // Recalcular escala tras completar la transición CSS del contenedor
+      setTimeout(updateLaptopDesktopScale, 280);
+      setTimeout(updateLaptopDesktopScale, 560);
+    }
+
+    function updateLaptopDesktopScale() {
+      const stage = document.getElementById('web-laptop-stage');
+      const screen = document.getElementById('web-laptop-screen');
+      const iframe = document.getElementById('web-laptop-iframe');
+      if (!stage || stage.classList.contains('hidden') || !screen || !iframe) return;
+
+      const screenWidth = screen.clientWidth;
+      const screenHeight = screen.clientHeight;
+      if (!screenWidth || !screenHeight) return;
+
+      const targetViewportWidth = currentWebPreviewMode === 'mobile' ? 390 : 1440;
+      const scale = screenWidth / targetViewportWidth;
+      iframe.style.width = `${targetViewportWidth}px`;
+      iframe.style.height = `${Math.ceil(screenHeight / scale)}px`;
+      iframe.style.transform = `scale(${scale})`;
+    }
+
+    function openWebLaptopStage(id) {
+      const item = portfolioItems.find((p) => p.id === id);
+      if (!item) return;
+
+      activeWebClientItem = item;
+      currentWebPreviewMode = 'desktop';
+
+      const stage = document.getElementById('web-laptop-stage');
+      const camera = document.getElementById('web-stage-camera');
+      const laptop = document.getElementById('laptop-assembly');
+      const speedLines = document.getElementById('web-speed-lines');
+      const iframe = document.getElementById('laptop-web-iframe') || document.getElementById('web-laptop-iframe');
+      const nameEl = document.getElementById('web-stage-client-name');
+
+      if (!stage || !camera || !laptop || !iframe) return;
+
+      if (nameEl) nameEl.textContent = item.title;
+
+      // Ocultar automáticamente cualquier barra de herramientas/recursos ("RECURSOS", "MODO CAPTURA") dentro de la web del cliente al cargar
+      iframe.onload = function () {
+        try {
+          const doc = iframe.contentDocument || (iframe.contentWindow && iframe.contentWindow.document);
+          if (!doc) return;
+
+          const hideStyle = doc.createElement('style');
+          hideStyle.textContent = `
+            #toolbar, #resource-bar, #resources-bar, #admin-bar, .resource-toolbar, .capture-toolbar, [data-capture-toolbar] {
+              display: none !important;
+            }
+          `;
+          doc.head.appendChild(hideStyle);
+
+          // Detectar y ocultar cualquier barra superior que contenga los botones de "RECURSOS" o "MODO CAPTURA"
+          const candidates = doc.querySelectorAll('div, nav, section, aside, header');
+          candidates.forEach((el) => {
+            if (el.id === 'inicio') return;
+            const txt = (el.textContent || '').toUpperCase();
+            if ((txt.includes('MODO CAPTURA') || (txt.includes('RECURSOS') && txt.includes('LOGO CEL'))) && el.offsetHeight > 0 && el.offsetHeight < 260) {
+              el.style.setProperty('display', 'none', 'important');
+            }
+          });
+        } catch (err) {
+          // Ignorar silenciosamente si el navegador restringe acceso cross-origin en vistas externas
+        }
+      };
+
+      // Cargar directamente el archivo HTML real de tu carpeta 5. Diseño Web/Landing page - Apréndika
+      iframe.removeAttribute('srcdoc');
+      iframe.src = item.webUrl;
+
+      // Reiniciar estados de animación
+      laptop.classList.remove('is-open');
+      camera.classList.remove('leaving', 'entering');
+      if (speedLines) {
+        speedLines.classList.remove('active');
+        void speedLines.offsetWidth;
+        speedLines.classList.add('active');
+      }
+
+      stage.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      pushPreviewHistoryState('web');
+
+      applyWebDeviceFrameLayout();
+
+      requestAnimationFrame(() => {
+        updateLaptopDesktopScale();
+        camera.classList.add('entering');
+        setTimeout(() => {
+          laptop.classList.add('is-open');
+          updateLaptopDesktopScale();
+        }, 180);
+      });
+
+      safeRenderIcons();
+    }
+
+    function closeWebLaptopStage() {
+      const stage = document.getElementById('web-laptop-stage');
+      const camera = document.getElementById('web-stage-camera');
+      const laptop = document.getElementById('laptop-assembly');
+      const speedLines = document.getElementById('web-speed-lines');
+      const iframe = document.getElementById('laptop-web-iframe') || document.getElementById('web-laptop-iframe');
+
+      if (!stage || stage.classList.contains('hidden')) return;
+
+      clearPreviewHistoryState();
+      laptop.classList.remove('is-open');
+      if (speedLines) {
+        speedLines.classList.remove('active');
+        void speedLines.offsetWidth;
+        speedLines.classList.add('active');
+      }
+
+      setTimeout(() => {
+        camera.classList.remove('entering');
+        camera.classList.add('leaving');
+        setTimeout(() => {
+          stage.classList.add('hidden');
+          camera.classList.remove('leaving');
+          if (iframe) iframe.src = 'about:blank';
+          document.body.style.overflow = '';
+        }, 480);
+      }, 220);
+    }
+
+    window.addEventListener('resize', () => {
+      const stage = document.getElementById('web-laptop-stage');
+      if (stage && !stage.classList.contains('hidden')) {
+        applyWebDeviceFrameLayout();
+      }
+    });
+
+    // =========================================================================
+    // VISOR MODAL ESTILO INSTAGRAM (Cierra al hacer clic fuera del contenedor)
     // =========================================================================
     function openProjectModal(id, startSlide = 0) {
       const item = portfolioItems.find(p => p.id === id);
@@ -1147,7 +2700,6 @@
         currentModalIndex = startSlide;
 
         track.innerHTML = item.slides.map((slide, idx) => {
-          // Lámina de video MP4 dentro del modal
           if (slide.videoSrc) {
             return `
               <div class="ig-carousel-slide relative w-full h-full flex items-center justify-center bg-black">
@@ -1164,33 +2716,17 @@
             `;
           }
 
-          // Lámina de YouTube dentro del modal
-          if (slide.youtubeId) {
-            return `
-              <div class="ig-carousel-slide relative w-full h-full flex items-center justify-center bg-black px-2 sm:px-6">
-                <div class="w-full aspect-[4/5] max-h-full rounded-xl overflow-hidden bg-black">
-                  <iframe
-                    class="w-full h-full"
-                    src="https://www.youtube.com/embed/${slide.youtubeId}?rel=0"
-                    title="${slide.caption || item.title}"
-                    frameborder="0"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowfullscreen
-                  ></iframe>
-                </div>
-              </div>
-            `;
-          }
-
-          // Lámina de imagen dentro del modal
           const fallback = createFallbackDataUri(item.title, slide.caption, idx + 1);
           return `
-            <div class="ig-carousel-slide relative w-full h-full flex items-center justify-center bg-black">
+            <div oncontextmenu="return false;" ondragstart="return false;" class="ig-carousel-slide relative w-full h-full flex items-center justify-center bg-black">
               <img
                 src="${slide.src}"
                 alt="${slide.caption}"
+                draggable="false"
+                oncontextmenu="return false;"
+                ondragstart="return false;"
                 onerror="this.onerror=null;this.src='${fallback}';"
-                class="w-full h-full object-contain select-none"
+                class="protected-media w-full h-full object-contain select-none"
               />
             </div>
           `;
@@ -1230,13 +2766,7 @@
         prevBtn.classList.add('md:hidden');
         nextBtn.classList.add('md:hidden');
 
-        if (item.type === 'video' && item.youtubeId) {
-          track.innerHTML = `
-            <div class="w-full aspect-video max-h-full">
-              <iframe class="w-full h-full" src="https://www.youtube.com/embed/${item.youtubeId}?autoplay=1&rel=0" title="${item.title}" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
-            </div>
-          `;
-        } else if (item.type === 'local-video' && item.videoSrc) {
+        if (item.type === 'local-video' && item.videoSrc) {
           track.innerHTML = `
             <div class="w-full h-full flex items-center justify-center bg-black">
               <video
@@ -1247,6 +2777,22 @@
                 playsinline
                 class="w-full h-full object-contain"
               ></video>
+            </div>
+          `;
+        } else if (item.type === 'logo-loop' && item.videoSrc) {
+          track.innerHTML = `
+            <div class="w-full h-full flex items-center justify-center bg-black p-4">
+              <div class="w-full max-w-md aspect-square rounded-2xl overflow-hidden border border-hairline bg-surface">
+                <video
+                  src="${item.videoSrc}"
+                  autoplay
+                  loop
+                  muted
+                  playsinline
+                  controls
+                  class="w-full h-full object-cover"
+                ></video>
+              </div>
             </div>
           `;
         } else {
@@ -1263,7 +2809,8 @@
       const modal = document.getElementById('project-modal');
       modal.classList.remove('hidden');
       document.body.style.overflow = 'hidden';
-      lucide.createIcons();
+      pushPreviewHistoryState('piece');
+      safeRenderIcons();
 
       if (activeModalSlides.length > 0) {
         updateModalIndicators();
@@ -1308,12 +2855,21 @@
     }
 
     function closeProjectModal() {
-      document.getElementById('project-modal').classList.add('hidden');
+      const modal = document.getElementById('project-modal');
+      if (modal.classList.contains('hidden')) return;
+      clearPreviewHistoryState();
+      modal.classList.add('hidden');
       document.getElementById('modal-carousel-track').innerHTML = '';
       document.body.style.overflow = '';
     }
 
     document.addEventListener('keydown', (e) => {
+      const webOpen = !document.getElementById('web-laptop-stage').classList.contains('hidden');
+      if (webOpen && e.key === 'Escape') {
+        closeWebLaptopStage();
+        return;
+      }
+
       const modalOpen = !document.getElementById('project-modal').classList.contains('hidden');
       if (!modalOpen) return;
       if (e.key === 'Escape') closeProjectModal();
@@ -1321,7 +2877,6 @@
       if (e.key === 'ArrowLeft') navigateModalSlide(-1);
     });
 
-    // Copiar correo con feedback inmediato en toast (y soporte híbrido al abrir Gmail)
     function copyEmail(openedGmail = false) {
       const email = 'hola@jhondavis.site';
       const input = document.createElement('input');
@@ -1345,8 +2900,299 @@
       }, 3000);
     }
 
+    // =========================================================================
+    // MICROINTERACCIONES & ESCENA ORBITAL DEL HERO Y SOBRE MÍ
+    // =========================================================================
+
+    function initMagneticElements() {
+      if (!window.matchMedia('(pointer: fine)').matches) return;
+      document.querySelectorAll('.magnetic-el').forEach((el) => {
+        el.addEventListener('mousemove', (e) => {
+          const rect = el.getBoundingClientRect();
+          const relX = e.clientX - rect.left - rect.width / 2;
+          const relY = e.clientY - rect.top - rect.height / 2;
+          el.style.transform = `translate3d(${relX * 0.18}px, ${relY * 0.22}px, 0)`;
+        });
+        el.addEventListener('mouseleave', () => {
+          el.style.transform = 'translate3d(0, 0, 0)';
+        });
+      });
+    }
+
+    // Parallax para elementos flotantes de la sección #sobre-mi
+    function initAboutOrbitParallax() {
+      const stage = document.getElementById('about-orbit-stage');
+      const items = document.querySelectorAll('.about-parallax');
+      if (!stage || !items.length || !window.matchMedia('(pointer: fine)').matches) return;
+
+      stage.addEventListener('mousemove', (e) => {
+        const rect = stage.getBoundingClientRect();
+        const nx = (e.clientX - rect.left) / rect.width - 0.5;
+        const ny = (e.clientY - rect.top) / rect.height - 0.5;
+
+        items.forEach((item) => {
+          if (item.dataset.dragging === 'true') return;
+          const depth = parseFloat(item.dataset.aboutParallax || '16');
+          const baseX = parseFloat(item.dataset.offsetX || '0');
+          const baseY = parseFloat(item.dataset.offsetY || '0');
+          item.style.transform = `translate3d(${baseX + nx * depth}px, ${baseY + ny * depth}px, 0)`;
+        });
+      });
+
+      stage.addEventListener('mouseleave', () => {
+        items.forEach((item) => {
+          if (item.dataset.dragging === 'true') return;
+          const baseX = parseFloat(item.dataset.offsetX || '0');
+          const baseY = parseFloat(item.dataset.offsetY || '0');
+          item.style.transform = `translate3d(${baseX}px, ${baseY}px, 0)`;
+        });
+      });
+    }
+
+    // Escena orbital: parallax, píldoras arrastrables, timecode y tarjeta 3D
+    function initHeroOrbitScene() {
+      const stage = document.getElementById('hero-orbit-stage');
+      const card = document.getElementById('hero-showreel-card');
+      const glare = document.getElementById('hero-card-glare');
+      const banner = document.getElementById('hero-bg-banner');
+      const timecodeEl = document.getElementById('hero-timecode');
+
+      // A) Parallax en capas dentro del Hero
+      const parallaxItems = document.querySelectorAll('.orbit-parallax');
+      if (stage && window.matchMedia('(pointer: fine)').matches) {
+        stage.addEventListener('mousemove', (e) => {
+          const rect = stage.getBoundingClientRect();
+          const nx = (e.clientX - rect.left) / rect.width - 0.5;
+          const ny = (e.clientY - rect.top) / rect.height - 0.5;
+
+          parallaxItems.forEach((item) => {
+            if (item.dataset.dragging === 'true') return;
+            const depth = parseFloat(item.dataset.parallax || '15');
+            const baseX = parseFloat(item.dataset.offsetX || '0');
+            const baseY = parseFloat(item.dataset.offsetY || '0');
+            item.style.transform = `translate3d(${baseX + nx * depth}px, ${baseY + ny * depth}px, 0)`;
+          });
+
+          if (banner) {
+            banner.style.transform = `scale(1.03) translate3d(${nx * -12}px, ${ny * -8}px, 0)`;
+          }
+        });
+
+        stage.addEventListener('mouseleave', () => {
+          parallaxItems.forEach((item) => {
+            if (item.dataset.dragging === 'true') return;
+            const baseX = parseFloat(item.dataset.offsetX || '0');
+            const baseY = parseFloat(item.dataset.offsetY || '0');
+            item.style.transform = `translate3d(${baseX}px, ${baseY}px, 0)`;
+          });
+          if (banner) {
+            banner.style.transform = 'scale(1) translate3d(0, 0, 0)';
+          }
+        });
+      }
+
+      // B) Píldoras arrastrables (Solo en PC / pantallas >= 768px; fijas en versión Móvil)
+      document.querySelectorAll('[data-draggable-chip]').forEach((chip) => {
+        let isDragging = false;
+        let startX = 0;
+        let startY = 0;
+        let currentX = 0;
+        let currentY = 0;
+
+        const isMobileScreen = () => window.innerWidth < 768 || !window.matchMedia('(pointer: fine)').matches;
+
+        const onStart = (clientX, clientY) => {
+          if (isMobileScreen()) return;
+          isDragging = true;
+          chip.dataset.dragging = 'true';
+          startX = clientX - currentX;
+          startY = clientY - currentY;
+        };
+
+        const onMove = (clientX, clientY) => {
+          if (!isDragging || isMobileScreen()) return;
+          currentX = Math.max(-90, Math.min(90, clientX - startX));
+          currentY = Math.max(-70, Math.min(70, clientY - startY));
+          chip.dataset.offsetX = String(currentX);
+          chip.dataset.offsetY = String(currentY);
+          chip.style.transform = `translate3d(${currentX}px, ${currentY}px, 0)`;
+        };
+
+        const onEnd = () => {
+          if (!isDragging) return;
+          isDragging = false;
+          chip.dataset.dragging = 'false';
+        };
+
+        chip.addEventListener('mousedown', (e) => {
+          if (isMobileScreen()) return;
+          e.preventDefault();
+          onStart(e.clientX, e.clientY);
+        });
+        window.addEventListener('mousemove', (e) => onMove(e.clientX, e.clientY));
+        window.addEventListener('mouseup', onEnd);
+
+        // Resetear posición si se cambia a tamaño móvil
+        window.addEventListener('resize', () => {
+          if (isMobileScreen()) {
+            currentX = 0;
+            currentY = 0;
+            chip.dataset.offsetX = '0';
+            chip.dataset.offsetY = '0';
+            chip.style.transform = '';
+          }
+        });
+      });
+
+      // C) Timecode en vivo a 60 FPS
+      if (timecodeEl) {
+        let frames = 24;
+        let seconds = 7;
+        setInterval(() => {
+          frames++;
+          if (frames >= 60) {
+            frames = 0;
+            seconds = (seconds + 1) % 60;
+          }
+          const ss = String(seconds).padStart(2, '0');
+          const ff = String(frames).padStart(2, '0');
+          timecodeEl.textContent = `00:00:${ss}:${ff}`;
+        }, 100);
+      }
+
+      // D) Tarjeta central 1:1 inclinable y arrastrable en 3D
+      if (!card) return;
+      let isDraggingCard = false;
+      let dragStartX = 0;
+      let dragStartY = 0;
+      let rotX = 0;
+      let rotY = 0;
+
+      const applyCardTransform = (rx, ry, glareX = 50, glareY = 50, showGlare = true) => {
+        card.style.transform = `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) scale3d(1.02, 1.02, 1.02)`;
+        if (glare) {
+          glare.style.opacity = showGlare ? '1' : '0';
+          glare.style.background = `radial-gradient(circle at ${glareX}% ${glareY}%, rgba(178,215,21,0.25), transparent 65%)`;
+        }
+      };
+
+      const resetCard = () => {
+        isDraggingCard = false;
+        card.classList.add('is-returning');
+        card.style.transform = 'rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+        if (glare) glare.style.opacity = '0';
+        setTimeout(() => card.classList.remove('is-returning'), 650);
+      };
+
+      card.addEventListener('mousemove', (e) => {
+        if (isDraggingCard) return;
+        card.classList.remove('is-returning');
+        const rect = card.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width;
+        const y = (e.clientY - rect.top) / rect.height;
+        rotY = (x - 0.5) * 18;
+        rotX = (0.5 - y) * 18;
+        applyCardTransform(rotX, rotY, x * 100, y * 100, true);
+      });
+
+      card.addEventListener('mousedown', (e) => {
+        isDraggingCard = true;
+        card.classList.remove('is-returning');
+        dragStartX = e.clientX;
+        dragStartY = e.clientY;
+      });
+
+      window.addEventListener('mousemove', (e) => {
+        if (!isDraggingCard) return;
+        const dx = e.clientX - dragStartX;
+        const dy = e.clientY - dragStartY;
+        rotY = Math.max(-28, Math.min(28, dx * 0.18));
+        rotX = Math.max(-28, Math.min(28, -dy * 0.18));
+        applyCardTransform(rotX, rotY, 50 + rotY, 50 - rotX, true);
+      });
+
+      window.addEventListener('mouseup', () => {
+        if (isDraggingCard) resetCard();
+      });
+
+      card.addEventListener('mouseleave', () => {
+        if (!isDraggingCard) resetCard();
+      });
+
+      card.addEventListener('touchstart', (e) => {
+        isDraggingCard = true;
+        card.classList.remove('is-returning');
+        dragStartX = e.touches[0].clientX;
+        dragStartY = e.touches[0].clientY;
+      }, { passive: true });
+
+      card.addEventListener('touchmove', (e) => {
+        if (!isDraggingCard) return;
+        const dx = e.touches[0].clientX - dragStartX;
+        const dy = e.touches[0].clientY - dragStartY;
+        rotY = Math.max(-25, Math.min(25, dx * 0.2));
+        rotX = Math.max(-25, Math.min(25, -dy * 0.2));
+        applyCardTransform(rotX, rotY, 50 + rotY, 50 - rotX, true);
+      }, { passive: true });
+
+      card.addEventListener('touchend', resetCard);
+    }
+
+    // Iluminación radial verde en los bordes de las tarjetas e inclinación sutil
+    function bindInteractiveCards() {
+      const finePointer = window.matchMedia('(pointer: fine)').matches;
+      document.querySelectorAll('.work-card').forEach((card) => {
+        const frame = card.querySelector('.card-glow-frame');
+        if (!frame || !finePointer) return;
+
+        card.addEventListener('mousemove', (e) => {
+          const rect = frame.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          frame.style.setProperty('--mx', `${x}px`);
+          frame.style.setProperty('--my', `${y}px`);
+
+          const normX = x / rect.width - 0.5;
+          const normY = y / rect.height - 0.5;
+          card.style.transform = `perspective(1100px) rotateX(${(-normY * 4).toFixed(2)}deg) rotateY(${(normX * 4).toFixed(2)}deg) translateY(-3px)`;
+        });
+
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = 'perspective(1100px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+        });
+      });
+    }
+
+    // Aparición suave al hacer scroll
+    function observeScrollReveals() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+
+      document.querySelectorAll('.reveal-on-scroll:not(.is-visible)').forEach((el) => {
+        observer.observe(el);
+      });
+    }
+
+    function safeRenderIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
     window.addEventListener('DOMContentLoaded', () => {
       renderGallery('all');
+      initAboutLogosBackground();
+      initMagneticElements();
+      initHeroOrbitScene();
+      initAboutOrbitParallax();
+      observeScrollReveals();
+      safeRenderIcons();
     });
   </script>
 </body>
