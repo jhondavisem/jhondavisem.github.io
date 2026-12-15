@@ -1,0 +1,420 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="5420" viewBox="0 0 390 5420">
+  <defs>
+    <style>
+      .font-main { font-family: 'Mukta', 'Segoe UI', Arial, sans-serif; }
+      .bold { font-weight: 700; }
+      .extrabold { font-weight: 800; }
+      .semibold { font-weight: 600; }
+      .regular { font-weight: 400; }
+      .text-navy { fill: #0A1138; }
+      .text-blue { fill: #0018C0; }
+      .text-crimson { fill: #840B36; }
+      .text-body { fill: #334155; }
+      .text-muted { fill: #64748B; }
+      .text-white { fill: #FFFFFF; }
+    </style>
+
+    
+    <linearGradient id="heroGradMobile" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050B2E" stop-opacity="0.96" />
+      <stop offset="55%" stop-color="#0A176E" stop-opacity="0.93" />
+      <stop offset="100%" stop-color="#840B36" stop-opacity="0.91" />
+    </linearGradient>
+
+    
+    <linearGradient id="bannerPlazasGradMobile" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0018C0" />
+      <stop offset="50%" stop-color="#3B1078" />
+      <stop offset="100%" stop-color="#840B36" />
+    </linearGradient>
+
+    
+    <pattern id="subtleGridMobile" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1" />
+    </pattern>
+
+    
+    <pattern id="watermarkPatternMobile" width="360" height="190" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)">
+      <text x="12" y="70" class="font-main bold" font-size="13" fill="#0A1138" fill-opacity="0.085" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="0.5">Jhon Davis - Evaluación Técnica Apréndika</text>
+      <text x="140" y="155" class="font-main bold" font-size="13" fill="#0A1138" fill-opacity="0.085" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="0.5">Jhon Davis - Evaluación Técnica Apréndika</text>
+    </pattern>
+
+    
+    <filter id="cardShadowMobile" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#0A1138" flood-opacity="0.07" />
+    </filter>
+  </defs>
+
+  
+  <rect id="Fondo_Base_Mobile" x="0" y="0" width="390" height="5420" fill="#FFFFFF" />
+
+  
+  
+  
+  <g id="01_Header_Institucional_Mobile">
+    <rect x="0" y="0" width="390" height="58" fill="#FFFFFF" />
+    <line x1="0" y1="58" x2="390" y2="58" stroke="#E2E8F0" stroke-width="1" />
+
+    
+    <rect x="16" y="13" width="96" height="32" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-dasharray="3 3" />
+    <text x="64" y="28" text-anchor="middle" class="font-main bold text-navy" font-size="9">LOGO CEL</text>
+    <text x="64" y="39" text-anchor="middle" class="font-main regular text-muted" font-size="7">CEL_color.png</text>
+
+    <line x1="120" y1="17" x2="120" y2="41" stroke="#CBD5E1" stroke-width="1" />
+
+    
+    <rect x="128" y="13" width="112" height="32" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-dasharray="3 3" />
+    <text x="184" y="28" text-anchor="middle" class="font-main bold text-crimson" font-size="9">LOGO FGU</text>
+    <text x="184" y="39" text-anchor="middle" class="font-main regular text-muted" font-size="7">FGU_kit_marca.png</text>
+
+    
+    <rect x="276" y="13" width="98" height="32" rx="8" fill="#FACC15" />
+    <text x="325" y="33" text-anchor="middle" class="font-main extrabold text-navy" font-size="10" letter-spacing="0.5">APLICA AHORA</text>
+  </g>
+
+  
+  
+  
+  <g id="02_Hero_Principal_Mobile">
+    <rect x="0" y="58" width="390" height="940" fill="url(#heroGradMobile)" />
+    <rect x="0" y="58" width="390" height="940" fill="url(#subtleGridMobile)" />
+
+    
+    <rect x="20" y="86" width="264" height="26" rx="13" fill="#FFFFFF" fill-opacity="0.12" stroke="#FFFFFF" stroke-opacity="0.25" />
+    <text x="152" y="103" text-anchor="middle" class="font-main bold text-white" font-size="9.5" letter-spacing="0.8">CERTIFICACIÓN INTERNACIONAL CEL – FGU</text>
+
+    
+    <text x="20" y="144" class="font-main extrabold text-white" font-size="24">Elevamos tu infoproducto con</text>
+    <text x="20" y="173" class="font-main extrabold text-white" font-size="24">una certificación oficial y aval</text>
+    <text x="20" y="202" class="font-main extrabold text-white" font-size="24">universitario de reconocimiento</text>
+    <text x="20" y="231" class="font-main extrabold text-white" font-size="24">internacional.</text>
+
+    
+    <text x="20" y="268" class="font-main bold" fill="#FACC15" font-size="14.5">¿Eres infoproductor, experto o academia y quieres</text>
+    <text x="20" y="288" class="font-main bold" fill="#FACC15" font-size="14.5">aumentar el valor percibido de tus cursos digitales?</text>
+
+    
+    <text x="20" y="324" class="font-main regular text-white" fill-opacity="0.92" font-size="13">Imagina poder vender tu programa con la confianza de</text>
+    <text x="20" y="343" class="font-main regular text-white" fill-opacity="0.92" font-size="13">ofrecer no solo resultados, sino también una certificación</text>
+    <text x="20" y="362" class="font-main regular text-white" fill-opacity="0.92" font-size="13">universitaria internacional emitida por el Center of</text>
+    <text x="20" y="381" class="font-main regular text-white" fill-opacity="0.92" font-size="13">Education and Leadership y avalada por Florida Global</text>
+    <text x="20" y="400" class="font-main regular text-white" fill-opacity="0.92" font-size="13">University of the United States.</text>
+
+    
+    <g transform="translate(20, 428)">
+      <rect x="0" y="0" width="20" height="20" rx="5" fill="#FACC15" />
+      <polygon points="7,5 7,15 15,10" fill="#0A1138" />
+      <text x="28" y="15" class="font-main semibold text-white" font-size="13.5">Aumenta tus precios sin objeciones.</text>
+
+      <rect x="0" y="32" width="20" height="20" rx="5" fill="#FACC15" />
+      <polygon points="7,37 7,47 15,42" fill="#0A1138" />
+      <text x="28" y="47" class="font-main semibold text-white" font-size="13.5">Destácate en un mercado competitivo.</text>
+
+      <rect x="0" y="64" width="20" height="20" rx="5" fill="#FACC15" />
+      <polygon points="7,69 7,79 15,74" fill="#0A1138" />
+      <text x="28" y="79" class="font-main semibold text-white" font-size="13.5">Eleva tu autoridad y credibilidad.</text>
+    </g>
+
+    
+    <g id="Hero_Formulario_Mobile" transform="translate(20, 544)" filter="url(#cardShadowMobile)">
+      <rect x="0" y="0" width="350" height="316" rx="16" fill="#FFFFFF" />
+      <rect x="20" y="22" width="134" height="24" rx="12" fill="#EEF2FF" />
+      <text x="87" y="38" text-anchor="middle" class="font-main bold text-blue" font-size="9.5" letter-spacing="0.8">ACCESO INMEDIATO</text>
+
+      <text x="20" y="72" class="font-main extrabold text-navy" font-size="17">Ingresa a continuación tu correo</text>
+      <text x="20" y="94" class="font-main extrabold text-navy" font-size="17">para ver el video informativo</text>
+
+      <text x="20" y="124" class="font-main bold text-muted" font-size="10.5" letter-spacing="0.6">FORMULARIO</text>
+
+      <rect x="20" y="134" width="310" height="44" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2" />
+      <text x="34" y="161" class="font-main regular text-muted" font-size="13">Ingresa tu correo aquí</text>
+
+      <rect x="20" y="192" width="310" height="46" rx="10" fill="#FACC15" />
+      <text x="175" y="220" text-anchor="middle" class="font-main extrabold text-navy" font-size="13" letter-spacing="0.6">VER VIDEO INFORMATIVO</text>
+
+      <text x="175" y="266" text-anchor="middle" class="font-main regular text-muted" font-size="10.5">Evaluación académica oficial • Sin compromiso</text>
+      <text x="175" y="282" text-anchor="middle" class="font-main regular text-muted" font-size="10.5">inicial</text>
+    </g>
+  </g>
+
+  
+  
+  
+  <g id="03_Aliados_Academicos_Mobile">
+    <rect x="0" y="998" width="390" height="360" fill="#F8FAFC" />
+    <text x="195" y="1044" text-anchor="middle" class="font-main extrabold text-navy" font-size="19">Aliados que certifican sus cursos</text>
+    <text x="195" y="1068" text-anchor="middle" class="font-main extrabold text-navy" font-size="19">con nuestro respaldo académico</text>
+
+    
+    <g transform="translate(20, 1092)">
+      <rect x="0" y="0" width="169" height="68" rx="11" fill="#FFFFFF" stroke="#E2E8F0" filter="url(#cardShadowMobile)" />
+      <text x="84" y="32" text-anchor="middle" class="font-main bold text-navy" font-size="11">ALIADO 1</text>
+      <text x="84" y="47" text-anchor="middle" class="font-main regular text-muted" font-size="8">LOGOS DE ALIADOS_ (1).png</text>
+
+      <rect x="181" y="0" width="169" height="68" rx="11" fill="#FFFFFF" stroke="#E2E8F0" filter="url(#cardShadowMobile)" />
+      <text x="265" y="32" text-anchor="middle" class="font-main bold text-navy" font-size="11">ALIADO 2</text>
+      <text x="265" y="47" text-anchor="middle" class="font-main regular text-muted" font-size="8">LOGOS DE ALIADOS_ (2).png</text>
+
+      
+      <rect x="0" y="80" width="169" height="68" rx="11" fill="#FFFFFF" stroke="#E2E8F0" filter="url(#cardShadowMobile)" />
+      <text x="84" y="112" text-anchor="middle" class="font-main bold text-navy" font-size="11">ALIADO 3</text>
+      <text x="84" y="127" text-anchor="middle" class="font-main regular text-muted" font-size="8">LOGOS DE ALIADOS_ (3).png</text>
+
+      <rect x="181" y="80" width="169" height="68" rx="11" fill="#FFFFFF" stroke="#E2E8F0" filter="url(#cardShadowMobile)" />
+      <text x="265" y="112" text-anchor="middle" class="font-main bold text-navy" font-size="11">ALIADO 4</text>
+      <text x="265" y="127" text-anchor="middle" class="font-main regular text-muted" font-size="8">LOGOS DE ALIADOS_ (4).png</text>
+
+      
+      <rect x="90" y="160" width="170" height="68" rx="11" fill="#FFFFFF" stroke="#E2E8F0" filter="url(#cardShadowMobile)" />
+      <text x="175" y="192" text-anchor="middle" class="font-main bold text-navy" font-size="11">ALIADO 5</text>
+      <text x="175" y="207" text-anchor="middle" class="font-main regular text-muted" font-size="8">LOGOS DE ALIADOS_ (5).png</text>
+    </g>
+  </g>
+
+  
+  
+  
+  <g id="04_Oportunidad_Exclusiva_Mobile">
+    <rect x="0" y="1358" width="390" height="400" fill="#FFFFFF" />
+    <rect x="20" y="1386" width="350" height="344" rx="16" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.2" />
+    <rect x="173" y="1410" width="44" height="4" rx="2" fill="#840B36" />
+
+    <text x="195" y="1444" text-anchor="middle" class="font-main extrabold text-navy" font-size="19">Esta oportunidad es solo para</text>
+    <text x="195" y="1468" text-anchor="middle" class="font-main extrabold text-navy" font-size="19">infoproductores o expertos que</text>
+    <text x="195" y="1492" text-anchor="middle" class="font-main extrabold text-navy" font-size="19">buscan diferenciarse</text>
+
+    <text x="195" y="1530" text-anchor="middle" class="font-main regular text-body" font-size="13">Estamos seleccionando un grupo limitado de</text>
+    <text x="195" y="1549" text-anchor="middle" class="font-main regular text-body" font-size="13">programas para evaluar si cumplen con los</text>
+    <text x="195" y="1568" text-anchor="middle" class="font-main regular text-body" font-size="13">estándares académicos requeridos para recibir</text>
+    <text x="195" y="1587" text-anchor="middle" class="font-main regular text-body" font-size="13">nuestra certificación.</text>
+
+    <text x="195" y="1622" text-anchor="middle" class="font-main semibold text-navy" font-size="13">Si tu curso califica, podrás integrarle una</text>
+    <text x="195" y="1641" text-anchor="middle" class="font-main semibold text-navy" font-size="13">credencial de reconocimiento internacional que</text>
+    <text x="195" y="1660" text-anchor="middle" class="font-main semibold text-navy" font-size="13">eleva automáticamente su posicionamiento en el</text>
+    <text x="195" y="1679" text-anchor="middle" class="font-main semibold text-navy" font-size="13">mercado, justifica un mayor ticket y te permite</text>
+    <text x="195" y="1698" text-anchor="middle" class="font-main semibold text-navy" font-size="13">acceder a nuevos públicos.</text>
+  </g>
+
+  
+  
+  
+  <g id="05_Por_Que_Certificar_Mobile">
+    <rect x="0" y="1758" width="390" height="900" fill="#F8FAFC" />
+    <text x="195" y="1808" text-anchor="middle" class="font-main extrabold text-navy" font-size="21">¿Por qué certificar tus</text>
+    <text x="195" y="1834" text-anchor="middle" class="font-main extrabold text-navy" font-size="21">formaciones?</text>
+
+    
+    <g transform="translate(20, 1860)">
+      
+      <rect x="0" y="0" width="350" height="106" rx="13" fill="#FFFFFF" stroke="#E2E8F0" filter="url(#cardShadowMobile)" />
+      <rect x="16" y="18" width="22" height="22" rx="6" fill="#10B981" />
+      <path d="M 21 29 L 25 33 L 33 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" />
+      <text x="48" y="33" class="font-main bold text-navy" font-size="13.5">Porque tus alumnos no solo quieren aprender:</text>
+      <text x="48" y="54" class="font-main regular text-body" font-size="12.5">Quieren una credencial seria, profesional y con</text>
+      <text x="48" y="72" class="font-main regular text-body" font-size="12.5">respaldo universitario.</text>
+
+      
+      <rect x="0" y="118" width="350" height="92" rx="13" fill="#FFFFFF" stroke="#E2E8F0" filter="url(#cardShadowMobile)" />
+      <rect x="16" y="136" width="22" height="22" rx="6" fill="#10B981" />
+      <path d="M 21 147 L 25 151 L 33 142" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" />
+      <text x="48" y="151" class="font-main bold text-navy" font-size="13.5">Porque una certificación aumenta la percepción</text>
+      <text x="48" y="170" class="font-main bold text-navy" font-size="13.5">de valor y te permite cobrar más, sin afectar</text>
+      <text x="48" y="189" class="font-main bold text-navy" font-size="13.5">conversiones.</text>
+
+      
+      <rect x="0" y="222" width="350" height="92" rx="13" fill="#FFFFFF" stroke="#E2E8F0" filter="url(#cardShadowMobile)" />
+      <rect x="16" y="240" width="22" height="22" rx="6" fill="#10B981" />
+      <path d="M 21 251 L 25 255 L 33 246" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" />
+      <text x="48" y="255" class="font-main bold text-navy" font-size="13.5">Porque te diferencia automáticamente de cientos</text>
+      <text x="48" y="274" class="font-main bold text-navy" font-size="13.5">de cursos similares que compiten solo por</text>
+      <text x="48" y="293" class="font-main bold text-navy" font-size="13.5">precio.</text>
+
+      
+      <rect x="0" y="326" width="350" height="76" rx="13" fill="#FFFFFF" stroke="#E2E8F0" filter="url(#cardShadowMobile)" />
+      <rect x="16" y="344" width="22" height="22" rx="6" fill="#10B981" />
+      <path d="M 21 355 L 25 359 L 33 350" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" />
+      <text x="48" y="359" class="font-main bold text-navy" font-size="13.5">Porque los programas certificados por CEL</text>
+      <text x="48" y="378" class="font-main bold text-navy" font-size="13.5">avalados por la FGU reportan:</text>
+    </g>
+
+    
+    <g transform="translate(20, 2282)">
+      <rect x="0" y="0" width="350" height="104" rx="14" fill="#FFFFFF" stroke="#E2E8F0" filter="url(#cardShadowMobile)" />
+      <text x="175" y="46" text-anchor="middle" class="font-main extrabold text-blue" font-size="24">Hasta un 300%</text>
+      <text x="175" y="74" text-anchor="middle" class="font-main semibold text-navy" font-size="14">de aumento en precios</text>
+
+      <rect x="0" y="116" width="350" height="104" rx="14" fill="#FFFFFF" stroke="#E2E8F0" filter="url(#cardShadowMobile)" />
+      <text x="175" y="164" text-anchor="middle" class="font-main extrabold text-crimson" font-size="30">+78%</text>
+      <text x="175" y="190" text-anchor="middle" class="font-main semibold text-navy" font-size="14">de finalización</text>
+
+      <rect x="0" y="232" width="350" height="104" rx="14" fill="#FFFFFF" stroke="#E2E8F0" filter="url(#cardShadowMobile)" />
+      <text x="175" y="280" text-anchor="middle" class="font-main extrabold text-blue" font-size="30">+63%</text>
+      <text x="175" y="306" text-anchor="middle" class="font-main semibold text-navy" font-size="14">de recomendaciones orgánicas</text>
+    </g>
+  </g>
+
+  
+  
+  
+  <g id="06_Que_Incluye_Certificacion_Mobile">
+    <rect x="0" y="2658" width="390" height="900" fill="#FFFFFF" />
+    <text x="195" y="2708" text-anchor="middle" class="font-main extrabold text-navy" font-size="21">¿Qué incluye nuestra</text>
+    <text x="195" y="2734" text-anchor="middle" class="font-main extrabold text-navy" font-size="21">certificación?</text>
+
+    
+    <g transform="translate(20, 2758)">
+      <rect x="0" y="0" width="350" height="236" rx="15" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="6 4" />
+      <text x="175" y="112" text-anchor="middle" class="font-main extrabold text-navy" font-size="13.5">MOCKUP CERTIFICADO OFICIAL CEL – FGU</text>
+      <text x="175" y="134" text-anchor="middle" class="font-main regular text-muted" font-size="10.5">Colocar aquí: MODELO DE CERTIFICADO.png</text>
+    </g>
+
+    
+    <g transform="translate(20, 3014)">
+      <rect x="0" y="0" width="350" height="504" rx="16" fill="#F8FAFC" stroke="#E2E8F0" />
+
+      <g transform="translate(20, 24)" class="font-main semibold text-navy" font-size="13">
+        <rect x="0" y="0" width="10" height="10" rx="2" transform="rotate(45 5 5)" fill="#0018C0" />
+        <text x="20" y="9">Certificación oficial de CEL - Center of</text>
+        <text x="20" y="26">Education and Leadership.</text>
+
+        <rect x="0" y="48" width="10" height="10" rx="2" transform="rotate(45 5 53)" fill="#0018C0" />
+        <text x="20" y="57">El aval de FGU - Florida Global University</text>
+        <text x="20" y="74">of the United States.</text>
+
+        <rect x="0" y="96" width="10" height="10" rx="2" transform="rotate(45 5 101)" fill="#0018C0" />
+        <text x="20" y="105">Certificación personalizada con tu marca.</text>
+
+        <rect x="0" y="134" width="10" height="10" rx="2" transform="rotate(45 5 139)" fill="#0018C0" />
+        <text x="20" y="143">Plataforma de gestión de certificados para</text>
+        <text x="20" y="160">tus alumnos.</text>
+
+        <rect x="0" y="182" width="10" height="10" rx="2" transform="rotate(45 5 187)" fill="#0018C0" />
+        <text x="20" y="191">Verificación digital mediante código QR.</text>
+
+        <rect x="0" y="220" width="10" height="10" rx="2" transform="rotate(45 5 225)" fill="#0018C0" />
+        <text x="20" y="229">Insignias digitales con tecnología</text>
+        <text x="20" y="246">Blockchain.</text>
+
+        <rect x="0" y="268" width="10" height="10" rx="2" transform="rotate(45 5 273)" fill="#0018C0" />
+        <text x="20" y="277">Asesoría y acompañamiento personalizado</text>
+        <text x="20" y="294">con un Success Manager.</text>
+
+        <rect x="0" y="316" width="10" height="10" rx="2" transform="rotate(45 5 321)" fill="#0018C0" />
+        <text x="20" y="325">Acceso a la comunidad de Partners</text>
+        <text x="20" y="342">certificados.</text>
+      </g>
+
+      <rect x="20" y="424" width="310" height="48" rx="10" fill="#FACC15" />
+      <text x="175" y="453" text-anchor="middle" class="font-main extrabold text-navy" font-size="13.5" letter-spacing="0.8">APLICA AHORA</text>
+    </g>
+  </g>
+
+  
+  
+  
+  <g id="07_Proceso_10_Dias_Mobile">
+    <rect x="0" y="3558" width="390" height="900" fill="#F8FAFC" />
+    <text x="195" y="3608" text-anchor="middle" class="font-main extrabold text-navy" font-size="21">Certifica tus programas con aval</text>
+    <text x="195" y="3634" text-anchor="middle" class="font-main extrabold text-navy" font-size="21">universitario en menos de 10 días</text>
+
+    <g transform="translate(20, 3662)">
+      
+      <rect x="0" y="0" width="350" height="164" rx="14" fill="#FFFFFF" stroke="#E2E8F0" filter="url(#cardShadowMobile)" />
+      <rect x="18" y="18" width="34" height="34" rx="9" fill="#0018C0" />
+      <text x="35" y="41" text-anchor="middle" class="font-main extrabold text-white" font-size="16">1</text>
+      <text x="64" y="40" class="font-main extrabold text-navy" font-size="17">Registro</text>
+      <text x="18" y="74" class="font-main regular text-body" font-size="13">Completa el formulario y accede al video</text>
+      <text x="18" y="93" class="font-main regular text-body" font-size="13">informativo con los requisitos y beneficios de</text>
+      <text x="18" y="112" class="font-main regular text-body" font-size="13">la certificación.</text>
+
+      
+      <rect x="0" y="178" width="350" height="176" rx="14" fill="#FFFFFF" stroke="#E2E8F0" filter="url(#cardShadowMobile)" />
+      <rect x="18" y="196" width="34" height="34" rx="9" fill="#0018C0" />
+      <text x="35" y="219" text-anchor="middle" class="font-main extrabold text-white" font-size="16">2</text>
+      <text x="64" y="218" class="font-main extrabold text-navy" font-size="17">Aplicación</text>
+      <text x="18" y="252" class="font-main regular text-body" font-size="13">Envía tu solicitud formal y completa el syllabus</text>
+      <text x="18" y="271" class="font-main regular text-body" font-size="13">académico dentro del portal. Este paso activa</text>
+      <text x="18" y="290" class="font-main regular text-body" font-size="13">la evaluación de tu programa.</text>
+
+      
+      <rect x="0" y="368" width="350" height="196" rx="14" fill="#FFFFFF" stroke="#E2E8F0" filter="url(#cardShadowMobile)" />
+      <rect x="18" y="386" width="34" height="34" rx="9" fill="#840B36" />
+      <text x="35" y="409" text-anchor="middle" class="font-main extrabold text-white" font-size="16">3</text>
+      <text x="64" y="408" class="font-main extrabold text-navy" font-size="17">Evaluación</text>
+      <text x="18" y="442" class="font-main regular text-body" font-size="13">El Comité Académico revisa tu contenido según</text>
+      <text x="18" y="461" class="font-main regular text-body" font-size="13">los estándares CEL–FGU.</text>
+      <text x="18" y="490" class="font-main bold text-crimson" font-size="12.5">Si no se aprueba, se devuelve el 100% de la</text>
+      <text x="18" y="508" class="font-main bold text-crimson" font-size="12.5">inversión realizada en la aplicación.</text>
+
+      
+      <rect x="0" y="578" width="350" height="184" rx="14" fill="#FFFFFF" stroke="#E2E8F0" filter="url(#cardShadowMobile)" />
+      <rect x="18" y="596" width="34" height="34" rx="9" fill="#0018C0" />
+      <text x="35" y="619" text-anchor="middle" class="font-main extrabold text-white" font-size="16">4</text>
+      <text x="64" y="618" class="font-main extrabold text-navy" font-size="17">Implementación</text>
+      <text x="18" y="652" class="font-main regular text-body" font-size="13">Tu Success Manager te acompañará para</text>
+      <text x="18" y="671" class="font-main regular text-body" font-size="13">integrar logos, manual institucional y sistema</text>
+      <text x="18" y="690" class="font-main regular text-body" font-size="13">de certificación en tu ecosistema digital para</text>
+      <text x="18" y="709" class="font-main regular text-body" font-size="13">emitir certificados oficiales de inmediato.</text>
+    </g>
+  </g>
+
+  
+  
+  
+  <g id="08_Banner_Plazas_Limitadas_Mobile">
+    <rect x="0" y="4458" width="390" height="500" fill="url(#bannerPlazasGradMobile)" />
+    <rect x="0" y="4458" width="390" height="500" fill="url(#subtleGridMobile)" />
+
+    <text x="195" y="4522" text-anchor="middle" class="font-main extrabold text-white" font-size="23">Las plazas de evaluación son</text>
+    <text x="195" y="4550" text-anchor="middle" class="font-main extrabold text-white" font-size="23">limitadas</text>
+
+    <text x="195" y="4592" text-anchor="middle" class="font-main regular text-white" fill-opacity="0.95" font-size="13.5">Debido a la alta demanda, solo estamos certificando</text>
+    <text x="195" y="4612" text-anchor="middle" class="font-main regular text-white" fill-opacity="0.95" font-size="13.5">un número reducido de programas por cuatrimestre.</text>
+
+    <text x="195" y="4650" text-anchor="middle" class="font-main regular text-white" fill-opacity="0.95" font-size="13.5">Anualmente, seleccionamos un número limitado de</text>
+    <text x="195" y="4670" text-anchor="middle" class="font-main regular text-white" fill-opacity="0.95" font-size="13.5">programas para evaluar si cumplen con los</text>
+    <text x="195" y="4690" text-anchor="middle" class="font-main regular text-white" fill-opacity="0.95" font-size="13.5">estándares necesarios para recibir nuestra</text>
+    <text x="195" y="4710" text-anchor="middle" class="font-main regular text-white" fill-opacity="0.95" font-size="13.5">certificación académica internacional.</text>
+
+    <text x="195" y="4748" text-anchor="middle" class="font-main bold text-white" font-size="13.5">No todos los aplicantes son aceptados, lo cual</text>
+    <text x="195" y="4768" text-anchor="middle" class="font-main bold text-white" font-size="13.5">garantiza el prestigio y exclusividad de esta</text>
+    <text x="195" y="4788" text-anchor="middle" class="font-main bold text-white" font-size="13.5">credencial.</text>
+
+    <rect x="95" y="4832" width="200" height="48" rx="11" fill="#FACC15" />
+    <text x="195" y="4861" text-anchor="middle" class="font-main extrabold text-navy" font-size="14" letter-spacing="0.8">REGÍSTRATE</text>
+  </g>
+
+  
+  
+  
+  <g id="09_Footer_Institucional_Mobile">
+    <rect x="0" y="4958" width="390" height="462" fill="#0A1138" />
+
+    <text x="195" y="5024" text-anchor="middle" class="font-main extrabold text-white" font-size="19">Eleva tu autoridad. Multiplica tu valor.</text>
+    <text x="195" y="5054" text-anchor="middle" class="font-main extrabold" fill="#FACC15" font-size="17">Certifica tu curso con respaldo</text>
+    <text x="195" y="5078" text-anchor="middle" class="font-main extrabold" fill="#FACC15" font-size="17">universitario internacional.</text>
+
+    <line x1="20" y1="5118" x2="370" y2="5118" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1" />
+
+    
+    <rect x="42" y="5148" width="144" height="40" rx="7" fill="#FFFFFF" fill-opacity="0.08" stroke="#FFFFFF" stroke-opacity="0.3" stroke-dasharray="3 3" />
+    <text x="114" y="5167" text-anchor="middle" class="font-main bold text-white" font-size="9.5">LOGO CEL BLANCO</text>
+    <text x="114" y="5179" text-anchor="middle" class="font-main regular text-white" fill-opacity="0.7" font-size="7.5">CEL_blanco.png</text>
+
+    <rect x="198" y="5148" width="150" height="40" rx="8" fill="#FFFFFF" />
+    <text x="273" y="5167" text-anchor="middle" class="font-main bold text-crimson" font-size="9.5">LOGO FGU HORIZ.</text>
+    <text x="273" y="5179" text-anchor="middle" class="font-main regular text-muted" font-size="7.5">FGU_kit_marca.png</text>
+
+    <text x="195" y="5234" text-anchor="middle" class="font-main regular text-white" fill-opacity="0.7" font-size="12">Acreditación  •  Verificación QR  •  Partners</text>
+
+    <text x="195" y="5310" text-anchor="middle" class="font-main regular text-white" fill-opacity="0.5" font-size="10.5">© 2026 Center of Education and Leadership (CEL) &amp;</text>
+    <text x="195" y="5328" text-anchor="middle" class="font-main regular text-white" fill-opacity="0.5" font-size="10.5">Florida Global University (FGU). Todos los derechos reservados.</text>
+  </g>
+
+  
+  
+  
+  <g id="10_Marca_De_Agua_Diagonal_Mobile">
+    <rect x="0" y="0" width="390" height="5420" fill="url(#watermarkPatternMobile)" />
+  </g>
+</svg>

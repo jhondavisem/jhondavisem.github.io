@@ -1,0 +1,397 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1440" height="4560" viewBox="0 0 1440 4560">
+  <defs>
+    <linearGradient id="linear-gradient-1" x1="0" y1="88" x2="588.817" y2="1249.502" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#050b2e" stop-opacity="0.96"/>
+      <stop offset="0.55" stop-color="#0a176e" stop-opacity="0.92"/>
+      <stop offset="1" stop-color="#840b36" stop-opacity="0.9"/>
+    </linearGradient>
+    <clipPath id="clip-path-1">
+      <path d="M0 0 L44 0 L44 44 L0 44 Z"/>
+    </clipPath>
+    <pattern id="pattern-1" patternUnits="userSpaceOnUse" width="44" height="44" patternTransform="matrix(1 0 0 1 0 0)">
+      <g clip-path="url(#clip-path-1)">
+        <polyline points="44,0 0,0 0,44" fill="none" stroke="#ffffff" stroke-opacity="0.05"/>
+      </g>
+    </pattern>
+    <clipPath id="clip-path-2">
+      <path d="M802.02 171 L1497.78 171 L1497.78 639 L802.02 639 Z"/>
+    </clipPath>
+    <filter id="filter-1" filterUnits="userSpaceOnUse" x="808" y="158" width="564" height="494" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="14"/><feOffset dx="0" dy="8" result="shadow"/><feFlood flood-color="#0a1138" flood-opacity="0.07"/><feComposite in2="shadow" operator="in" result="paint"/><feMerge><feMergeNode in="paint"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <clipPath id="clip-path-3">
+      <path d="M98 914.8 L362 914.8 L362 1049.2 L98 1049.2 Z"/>
+    </clipPath>
+    <filter id="filter-2" filterUnits="userSpaceOnUse" x="67.5" y="873.5" width="325" height="217" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="14"/><feOffset dx="0" dy="8" result="shadow"/><feFlood flood-color="#0a1138" flood-opacity="0.07"/><feComposite in2="shadow" operator="in" result="paint"/><feMerge><feMergeNode in="paint"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <clipPath id="clip-path-4">
+      <path d="M343 914.8 L607 914.8 L607 1049.2 L343 1049.2 Z"/>
+    </clipPath>
+    <filter id="filter-3" filterUnits="userSpaceOnUse" x="312.5" y="873.5" width="325" height="217" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="14"/><feOffset dx="0" dy="8" result="shadow"/><feFlood flood-color="#0a1138" flood-opacity="0.07"/><feComposite in2="shadow" operator="in" result="paint"/><feMerge><feMergeNode in="paint"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <clipPath id="clip-path-5">
+      <path d="M588 914.8 L852 914.8 L852 1049.2 L588 1049.2 Z"/>
+    </clipPath>
+    <filter id="filter-4" filterUnits="userSpaceOnUse" x="557.5" y="873.5" width="325" height="217" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="14"/><feOffset dx="0" dy="8" result="shadow"/><feFlood flood-color="#0a1138" flood-opacity="0.07"/><feComposite in2="shadow" operator="in" result="paint"/><feMerge><feMergeNode in="paint"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <clipPath id="clip-path-6">
+      <path d="M833 914.8 L1097 914.8 L1097 1049.2 L833 1049.2 Z"/>
+    </clipPath>
+    <filter id="filter-5" filterUnits="userSpaceOnUse" x="802.5" y="873.5" width="325" height="217" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="14"/><feOffset dx="0" dy="8" result="shadow"/><feFlood flood-color="#0a1138" flood-opacity="0.07"/><feComposite in2="shadow" operator="in" result="paint"/><feMerge><feMergeNode in="paint"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <clipPath id="clip-path-7">
+      <path d="M1078 914.8 L1342 914.8 L1342 1049.2 L1078 1049.2 Z"/>
+    </clipPath>
+    <filter id="filter-6" filterUnits="userSpaceOnUse" x="1047.5" y="873.5" width="325" height="217" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="14"/><feOffset dx="0" dy="8" result="shadow"/><feFlood flood-color="#0a1138" flood-opacity="0.07"/><feComposite in2="shadow" operator="in" result="paint"/><feMerge><feMergeNode in="paint"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <clipPath id="clip-path-8">
+      <path d="M128 1578.2 L752 1578.2 L752 1719.8 L128 1719.8 Z"/>
+    </clipPath>
+    <filter id="filter-7" filterUnits="userSpaceOnUse" x="127.5" y="1537.5" width="625" height="223" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="14"/><feOffset dx="0" dy="8" result="shadow"/><feFlood flood-color="#0a1138" flood-opacity="0.07"/><feComposite in2="shadow" operator="in" result="paint"/><feMerge><feMergeNode in="paint"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <clipPath id="clip-path-9">
+      <path d="M688 1578.2 L1312 1578.2 L1312 1719.8 L688 1719.8 Z"/>
+    </clipPath>
+    <filter id="filter-8" filterUnits="userSpaceOnUse" x="687.5" y="1537.5" width="625" height="223" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="14"/><feOffset dx="0" dy="8" result="shadow"/><feFlood flood-color="#0a1138" flood-opacity="0.07"/><feComposite in2="shadow" operator="in" result="paint"/><feMerge><feMergeNode in="paint"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <clipPath id="clip-path-10">
+      <path d="M128 1720.2 L752 1720.2 L752 1861.8 L128 1861.8 Z"/>
+    </clipPath>
+    <filter id="filter-9" filterUnits="userSpaceOnUse" x="127.5" y="1679.5" width="625" height="223" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="14"/><feOffset dx="0" dy="8" result="shadow"/><feFlood flood-color="#0a1138" flood-opacity="0.07"/><feComposite in2="shadow" operator="in" result="paint"/><feMerge><feMergeNode in="paint"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <clipPath id="clip-path-11">
+      <path d="M688 1720.2 L1312 1720.2 L1312 1861.8 L688 1861.8 Z"/>
+    </clipPath>
+    <filter id="filter-10" filterUnits="userSpaceOnUse" x="687.5" y="1679.5" width="625" height="223" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="14"/><feOffset dx="0" dy="8" result="shadow"/><feFlood flood-color="#0a1138" flood-opacity="0.07"/><feComposite in2="shadow" operator="in" result="paint"/><feMerge><feMergeNode in="paint"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <clipPath id="clip-path-12">
+      <path d="M146 1877.2 L554 1877.2 L554 2078.8 L146 2078.8 Z"/>
+    </clipPath>
+    <filter id="filter-11" filterUnits="userSpaceOnUse" x="127.5" y="1841.5" width="445" height="273" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="14"/><feOffset dx="0" dy="8" result="shadow"/><feFlood flood-color="#0a1138" flood-opacity="0.07"/><feComposite in2="shadow" operator="in" result="paint"/><feMerge><feMergeNode in="paint"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <clipPath id="clip-path-13">
+      <path d="M516 1877.2 L924 1877.2 L924 2078.8 L516 2078.8 Z"/>
+    </clipPath>
+    <filter id="filter-12" filterUnits="userSpaceOnUse" x="497.5" y="1841.5" width="445" height="273" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="14"/><feOffset dx="0" dy="8" result="shadow"/><feFlood flood-color="#0a1138" flood-opacity="0.07"/><feComposite in2="shadow" operator="in" result="paint"/><feMerge><feMergeNode in="paint"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <clipPath id="clip-path-14">
+      <path d="M886 1877.2 L1294 1877.2 L1294 2078.8 L886 2078.8 Z"/>
+    </clipPath>
+    <filter id="filter-13" filterUnits="userSpaceOnUse" x="867.5" y="1841.5" width="445" height="273" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="14"/><feOffset dx="0" dy="8" result="shadow"/><feFlood flood-color="#0a1138" flood-opacity="0.07"/><feComposite in2="shadow" operator="in" result="paint"/><feMerge><feMergeNode in="paint"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <clipPath id="clip-path-15">
+      <path d="M92 3012 L428 3012 L428 3444 L92 3444 Z"/>
+    </clipPath>
+    <filter id="filter-14" filterUnits="userSpaceOnUse" x="67.5" y="2995.5" width="385" height="465" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="14"/><feOffset dx="0" dy="8" result="shadow"/><feFlood flood-color="#0a1138" flood-opacity="0.07"/><feComposite in2="shadow" operator="in" result="paint"/><feMerge><feMergeNode in="paint"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <clipPath id="clip-path-16">
+      <path d="M398 3012 L734 3012 L734 3444 L398 3444 Z"/>
+    </clipPath>
+    <filter id="filter-15" filterUnits="userSpaceOnUse" x="373.5" y="2995.5" width="385" height="465" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="14"/><feOffset dx="0" dy="8" result="shadow"/><feFlood flood-color="#0a1138" flood-opacity="0.07"/><feComposite in2="shadow" operator="in" result="paint"/><feMerge><feMergeNode in="paint"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <clipPath id="clip-path-17">
+      <path d="M704 3012 L1040 3012 L1040 3444 L704 3444 Z"/>
+    </clipPath>
+    <filter id="filter-16" filterUnits="userSpaceOnUse" x="679.5" y="2995.5" width="385" height="465" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="14"/><feOffset dx="0" dy="8" result="shadow"/><feFlood flood-color="#0a1138" flood-opacity="0.07"/><feComposite in2="shadow" operator="in" result="paint"/><feMerge><feMergeNode in="paint"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <clipPath id="clip-path-18">
+      <path d="M1009.8 3012 L1348.2 3012 L1348.2 3444 L1009.8 3444 Z"/>
+    </clipPath>
+    <filter id="filter-17" filterUnits="userSpaceOnUse" x="985.5" y="2995.5" width="387" height="465" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="14"/><feOffset dx="0" dy="8" result="shadow"/><feFlood flood-color="#0a1138" flood-opacity="0.07"/><feComposite in2="shadow" operator="in" result="paint"/><feMerge><feMergeNode in="paint"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <linearGradient id="linear-gradient-2" x1="0" y1="3498" x2="1440" y2="3498" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0018c0"/>
+      <stop offset="0.5" stop-color="#3b1078"/>
+      <stop offset="1" stop-color="#840b36"/>
+    </linearGradient>
+    <clipPath id="clip-path-19">
+      <path d="M0 0 L520 0 L520 240 L0 240 Z"/>
+    </clipPath>
+    <pattern id="pattern-2" patternUnits="userSpaceOnUse" width="520" height="240" patternTransform="matrix(0.914 -0.407 0.407 0.914 0 0)">
+      <g clip-path="url(#clip-path-19)">
+        <text transform="matrix(1 0 0 1 20 90)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="18" fill="#0a1138" stroke="#ffffff" stroke-width="0.6"><tspan x="0" y="0">Jhon Davis - Evaluación Técnica Apréndika</tspan></text>
+        <text transform="matrix(1 0 0 1 240 200)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="18" fill="#0a1138" stroke="#ffffff" stroke-width="0.6"><tspan x="0" y="0">Jhon Davis - Evaluación Técnica Apréndika</tspan></text>
+      </g>
+    </pattern>
+  </defs>
+  <title>gemini-svg.svg</title>
+  <g id="Layer_1" data-name="Layer 1">
+    <rect id="Fondo_Base" x="0" y="0" width="1440" height="4560" fill="#ffffff"/>
+    <g id="_01_Header_Institucional" data-name="01_Header_Institucional">
+      <rect x="0" y="0" width="1440" height="88" fill="#ffffff"/>
+      <line x1="0" y1="88" x2="1440" y2="88" fill="#000000" stroke="#e2e8f0"/>
+      <path d="M128 20 L302 20 C306.418 20 310 23.582 310 28 L310 60 C310 64.418 306.418 68 302 68 L128 68 C123.582 68 120 64.418 120 60 L120 28 C120 23.582 123.582 20 128 20 Z" fill="#f8fafc" stroke="#cbd5e1" stroke-dasharray="4 4"/>
+      <text transform="matrix(1 0 0 1 215 42)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="13" fill="#0a1138" text-anchor="middle"><tspan x="0" y="0">LOGO CEL</tspan></text>
+      <text transform="matrix(1 0 0 1 215 57)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="10" fill="#64748b" text-anchor="middle"><tspan x="0" y="0">CEL_Leadership_color_horizontal.png</tspan></text>
+      <line x1="330" y1="26" x2="330" y2="62" fill="#000000" stroke="#cbd5e1" stroke-width="1.5"/>
+      <path d="M358 20 L552 20 C556.418 20 560 23.582 560 28 L560 60 C560 64.418 556.418 68 552 68 L358 68 C353.582 68 350 64.418 350 60 L350 28 C350 23.582 353.582 20 358 20 Z" fill="#f8fafc" stroke="#cbd5e1" stroke-dasharray="4 4"/>
+      <text transform="matrix(1 0 0 1 455 42)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="13" fill="#840b36" text-anchor="middle"><tspan x="0" y="0">LOGO FGU</tspan></text>
+      <text transform="matrix(1 0 0 1 455 57)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="10" fill="#64748b" text-anchor="middle"><tspan x="0" y="0">FGU_kit de marca_RGB_Mesa...png</tspan></text>
+      <path d="M1160 22 L1310 22 C1315.523 22 1320 26.477 1320 32 L1320 56 C1320 61.523 1315.523 66 1310 66 L1160 66 C1154.477 66 1150 61.523 1150 56 L1150 32 C1150 26.477 1154.477 22 1160 22 Z" fill="#facc15"/>
+      <text transform="matrix(1 0 0 1 1234.6 49)" x="0.4" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="14" fill="#0a1138" letter-spacing="0.8" text-anchor="middle"><tspan x="0.4" y="0">APLICA AHORA</tspan></text>
+    </g>
+    <g id="_02_Hero_Principal" data-name="02_Hero_Principal">
+      <rect x="0" y="88" width="1440" height="730" fill="url(#linear-gradient-1)"/>
+      <rect x="0" y="88" width="1440" height="730" fill="url(#pattern-1)"/>
+      <path d="M137 148 L433 148 C442.389 148 450 155.611 450 165 L450 165 C450 174.389 442.389 182 433 182 L137 182 C127.611 182 120 174.389 120 165 L120 165 C120 155.611 127.611 148 137 148 Z" fill="#ffffff" fill-opacity="0.12" stroke="#ffffff" stroke-opacity="0.25"/>
+      <text transform="matrix(1 0 0 1 284.4 170)" x="0.6" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="12" fill="#ffffff" letter-spacing="1.2" text-anchor="middle"><tspan x="0.6" y="0">CERTIFICACIÓN INTERNACIONAL CEL – FGU</tspan></text>
+      <text transform="matrix(1 0 0 1 120 238)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="44" fill="#ffffff"><tspan x="0" y="0">Elevamos tu infoproducto con una</tspan></text>
+      <text transform="matrix(1 0 0 1 120 292)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="44" fill="#ffffff"><tspan x="0" y="0">certificación oficial y aval universitario</tspan></text>
+      <text transform="matrix(1 0 0 1 120 346)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="44" fill="#ffffff"><tspan x="0" y="0">de reconocimiento internacional.</tspan></text>
+      <text transform="matrix(1 0 0 1 120 400)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="21" fill="#facc15"><tspan x="0" y="0">¿Eres infoproductor, experto o academia y quieres aumentar</tspan></text>
+      <text transform="matrix(1 0 0 1 120 428)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="21" fill="#facc15"><tspan x="0" y="0">el valor percibido de tus cursos digitales?</tspan></text>
+      <text transform="matrix(1 0 0 1 120 478)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="17" fill="#ffffff"><tspan x="0" y="0">Imagina poder vender tu programa con la confianza de ofrecer no solo resultados, sino</tspan></text>
+      <text transform="matrix(1 0 0 1 120 504)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="17" fill="#ffffff"><tspan x="0" y="0">también una certificación universitaria internacional emitida por el Center of Education</tspan></text>
+      <text transform="matrix(1 0 0 1 120 530)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="17" fill="#ffffff"><tspan x="0" y="0">and Leadership y avalada por Florida Global University of the United States.</tspan></text>
+      <g>
+        <path d="M126 575 L138 575 C141.314 575 144 577.686 144 581 L144 593 C144 596.314 141.314 599 138 599 L126 599 C122.686 599 120 596.314 120 593 L120 581 C120 577.686 122.686 575 126 575 Z" fill="#facc15"/>
+        <polygon points="129,581 129,593 138,587" fill="#0a1138"/>
+        <text transform="matrix(1 0 0 1 156 593)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="17" fill="#ffffff"><tspan x="0" y="0">Aumenta tus precios sin objeciones.</tspan></text>
+        <path d="M126 615 L138 615 C141.314 615 144 617.686 144 621 L144 633 C144 636.314 141.314 639 138 639 L126 639 C122.686 639 120 636.314 120 633 L120 621 C120 617.686 122.686 615 126 615 Z" fill="#facc15"/>
+        <polygon points="129,621 129,633 138,627" fill="#0a1138"/>
+        <text transform="matrix(1 0 0 1 156 633)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="17" fill="#ffffff"><tspan x="0" y="0">Destácate en un mercado competitivo.</tspan></text>
+        <path d="M126 655 L138 655 C141.314 655 144 657.686 144 661 L144 673 C144 676.314 141.314 679 138 679 L126 679 C122.686 679 120 676.314 120 673 L120 661 C120 657.686 122.686 655 126 655 Z" fill="#facc15"/>
+        <polygon points="129,661 129,673 138,667" fill="#0a1138"/>
+        <text transform="matrix(1 0 0 1 156 673)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="17" fill="#ffffff"><tspan x="0" y="0">Eleva tu autoridad y credibilidad.</tspan></text>
+      </g>
+      <g clip-path="url(#clip-path-2)">
+        <g filter="url(#filter-1)">
+          <g id="Hero_Formulario">
+            <path d="M880 210 L1300 210 C1311.046 210 1320 218.954 1320 230 L1320 580 C1320 591.046 1311.046 600 1300 600 L880 600 C868.954 600 860 591.046 860 580 L860 230 C860 218.954 868.954 210 880 210 Z" fill="#ffffff"/>
+            <path d="M910 244 L1042 244 C1049.732 244 1056 250.268 1056 258 L1056 258 C1056 265.732 1049.732 272 1042 272 L910 272 C902.268 272 896 265.732 896 258 L896 258 C896 250.268 902.268 244 910 244 Z" fill="#eef2ff"/>
+            <text transform="matrix(1 0 0 1 975.5 262)" x="0.5" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="11" fill="#0018c0" letter-spacing="1" text-anchor="middle"><tspan x="0.5" y="0">ACCESO INMEDIATO</tspan></text>
+            <text transform="matrix(1 0 0 1 896 308)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="23" fill="#0a1138"><tspan x="0" y="0">Ingresa a continuación tu correo</tspan></text>
+            <text transform="matrix(1 0 0 1 896 336)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="23" fill="#0a1138"><tspan x="0" y="0">para ver el video informativo</tspan></text>
+            <text transform="matrix(1 0 0 1 896 378)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="12" fill="#64748b" letter-spacing="0.8"><tspan x="0" y="0">FORMULARIO</tspan></text>
+            <path d="M908 390 L1272 390 C1278.627 390 1284 395.373 1284 402 L1284 432 C1284 438.627 1278.627 444 1272 444 L908 444 C901.373 444 896 438.627 896 432 L896 402 C896 395.373 901.373 390 908 390 Z" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+            <text transform="matrix(1 0 0 1 914 423)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="15" fill="#64748b"><tspan x="0" y="0">Ingresa tu correo aquí</tspan></text>
+            <path d="M908 462 L1272 462 C1278.627 462 1284 467.373 1284 474 L1284 506 C1284 512.627 1278.627 518 1272 518 L908 518 C901.373 518 896 512.627 896 506 L896 474 C896 467.373 901.373 462 908 462 Z" fill="#facc15"/>
+            <text transform="matrix(1 0 0 1 1089.6 496)" x="0.4" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="15" fill="#0a1138" letter-spacing="0.8" text-anchor="middle"><tspan x="0.4" y="0">VER VIDEO INFORMATIVO</tspan></text>
+            <text transform="matrix(1 0 0 1 1090 554)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="12" fill="#64748b" text-anchor="middle"><tspan x="0" y="0">Evaluación académica oficial • Sin compromiso inicial</tspan></text>
+          </g>
+        </g>
+      </g>
+    </g>
+    <g id="_03_Aliados_Academicos" data-name="03_Aliados_Academicos">
+      <rect x="0" y="818" width="1440" height="290" fill="#f8fafc"/>
+      <text transform="matrix(1 0 0 1 720 886)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="28" fill="#0a1138" text-anchor="middle"><tspan x="0" y="0">Aliados que certifican sus cursos con nuestro respaldo académico</tspan></text>
+      <g>
+        <g clip-path="url(#clip-path-3)">
+          <g filter="url(#filter-2)">
+            <path d="M134 926 L326 926 C333.732 926 340 932.268 340 940 L340 1024 C340 1031.732 333.732 1038 326 1038 L134 1038 C126.268 1038 120 1031.732 120 1024 L120 940 C120 932.268 126.268 926 134 926 Z" fill="#ffffff" stroke="#e2e8f0"/>
+          </g>
+        </g>
+        <text transform="matrix(1 0 0 1 230 980)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="13" fill="#0a1138" text-anchor="middle"><tspan x="0" y="0">ALIADO 1</tspan></text>
+        <text transform="matrix(1 0 0 1 230 1000)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="10" fill="#64748b" text-anchor="middle"><tspan x="0" y="0">LOGOS DE ALIADOS_ (1).png</tspan></text>
+        <g clip-path="url(#clip-path-4)">
+          <g filter="url(#filter-3)">
+            <path d="M379 926 L571 926 C578.732 926 585 932.268 585 940 L585 1024 C585 1031.732 578.732 1038 571 1038 L379 1038 C371.268 1038 365 1031.732 365 1024 L365 940 C365 932.268 371.268 926 379 926 Z" fill="#ffffff" stroke="#e2e8f0"/>
+          </g>
+        </g>
+        <text transform="matrix(1 0 0 1 475 980)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="13" fill="#0a1138" text-anchor="middle"><tspan x="0" y="0">ALIADO 2</tspan></text>
+        <text transform="matrix(1 0 0 1 475 1000)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="10" fill="#64748b" text-anchor="middle"><tspan x="0" y="0">LOGOS DE ALIADOS_ (2).png</tspan></text>
+        <g clip-path="url(#clip-path-5)">
+          <g filter="url(#filter-4)">
+            <path d="M624 926 L816 926 C823.732 926 830 932.268 830 940 L830 1024 C830 1031.732 823.732 1038 816 1038 L624 1038 C616.268 1038 610 1031.732 610 1024 L610 940 C610 932.268 616.268 926 624 926 Z" fill="#ffffff" stroke="#e2e8f0"/>
+          </g>
+        </g>
+        <text transform="matrix(1 0 0 1 720 980)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="13" fill="#0a1138" text-anchor="middle"><tspan x="0" y="0">ALIADO 3</tspan></text>
+        <text transform="matrix(1 0 0 1 720 1000)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="10" fill="#64748b" text-anchor="middle"><tspan x="0" y="0">LOGOS DE ALIADOS_ (3).png</tspan></text>
+        <g clip-path="url(#clip-path-6)">
+          <g filter="url(#filter-5)">
+            <path d="M869 926 L1061 926 C1068.732 926 1075 932.268 1075 940 L1075 1024 C1075 1031.732 1068.732 1038 1061 1038 L869 1038 C861.268 1038 855 1031.732 855 1024 L855 940 C855 932.268 861.268 926 869 926 Z" fill="#ffffff" stroke="#e2e8f0"/>
+          </g>
+        </g>
+        <text transform="matrix(1 0 0 1 965 980)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="13" fill="#0a1138" text-anchor="middle"><tspan x="0" y="0">ALIADO 4</tspan></text>
+        <text transform="matrix(1 0 0 1 965 1000)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="10" fill="#64748b" text-anchor="middle"><tspan x="0" y="0">LOGOS DE ALIADOS_ (4).png</tspan></text>
+        <g clip-path="url(#clip-path-7)">
+          <g filter="url(#filter-6)">
+            <path d="M1114 926 L1306 926 C1313.732 926 1320 932.268 1320 940 L1320 1024 C1320 1031.732 1313.732 1038 1306 1038 L1114 1038 C1106.268 1038 1100 1031.732 1100 1024 L1100 940 C1100 932.268 1106.268 926 1114 926 Z" fill="#ffffff" stroke="#e2e8f0"/>
+          </g>
+        </g>
+        <text transform="matrix(1 0 0 1 1210 980)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="13" fill="#0a1138" text-anchor="middle"><tspan x="0" y="0">ALIADO 5</tspan></text>
+        <text transform="matrix(1 0 0 1 1210 1000)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="10" fill="#64748b" text-anchor="middle"><tspan x="0" y="0">LOGOS DE ALIADOS_ (5).png</tspan></text>
+      </g>
+    </g>
+    <g id="_04_Oportunidad_Exclusiva" data-name="04_Oportunidad_Exclusiva">
+      <rect x="0" y="1108" width="1440" height="370" fill="#ffffff"/>
+      <path d="M232 1148 L1208 1148 C1220.15 1148 1230 1157.85 1230 1170 L1230 1416 C1230 1428.15 1220.15 1438 1208 1438 L232 1438 C219.85 1438 210 1428.15 210 1416 L210 1170 C210 1157.85 219.85 1148 232 1148 Z" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+      <path d="M694.5 1182 L745.5 1182 C746.881 1182 748 1183.119 748 1184.5 L748 1184.5 C748 1185.881 746.881 1187 745.5 1187 L694.5 1187 C693.119 1187 692 1185.881 692 1184.5 L692 1184.5 C692 1183.119 693.119 1182 694.5 1182 Z" fill="#840b36"/>
+      <text transform="matrix(1 0 0 1 720 1232)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="30" fill="#0a1138" text-anchor="middle"><tspan x="0" y="0">Esta oportunidad es solo para infoproductores</tspan></text>
+      <text transform="matrix(1 0 0 1 720 1268)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="30" fill="#0a1138" text-anchor="middle"><tspan x="0" y="0">o expertos que buscan diferenciarse</tspan></text>
+      <text transform="matrix(1 0 0 1 720 1316)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="17" fill="#334155" text-anchor="middle"><tspan x="0" y="0">Estamos seleccionando un grupo limitado de programas para evaluar si cumplen con los estándares</tspan></text>
+      <text transform="matrix(1 0 0 1 720 1340)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="17" fill="#334155" text-anchor="middle"><tspan x="0" y="0">académicos requeridos para recibir nuestra certificación.</tspan></text>
+      <text transform="matrix(1 0 0 1 720 1384)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="17" fill="#0a1138" text-anchor="middle"><tspan x="0" y="0">Si tu curso califica, podrás integrarle una credencial de reconocimiento internacional que eleva</tspan></text>
+      <text transform="matrix(1 0 0 1 720 1408)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="17" fill="#0a1138" text-anchor="middle"><tspan x="0" y="0">automáticamente su posicionamiento en el mercado, justifica un mayor ticket y te permite acceder a nuevos públicos.</tspan></text>
+    </g>
+    <g id="_05_Por_Que_Certificar" data-name="05_Por_Que_Certificar">
+      <rect x="0" y="1478" width="1440" height="660" fill="#f8fafc"/>
+      <text transform="matrix(1 0 0 1 720 1552)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="34" fill="#0a1138" text-anchor="middle"><tspan x="0" y="0">¿Por qué certificar tus formaciones?</tspan></text>
+      <g>
+        <g clip-path="url(#clip-path-8)">
+          <g filter="url(#filter-7)">
+            <path d="M196 1590 L684 1590 C692.837 1590 700 1597.163 700 1606 L700 1692 C700 1700.837 692.837 1708 684 1708 L196 1708 C187.163 1708 180 1700.837 180 1692 L180 1606 C180 1597.163 187.163 1590 196 1590 Z" fill="#ffffff" stroke="#e2e8f0"/>
+          </g>
+        </g>
+        <path d="M211 1614 L223 1614 C226.866 1614 230 1617.134 230 1621 L230 1633 C230 1636.866 226.866 1640 223 1640 L211 1640 C207.134 1640 204 1636.866 204 1633 L204 1621 C204 1617.134 207.134 1614 211 1614 Z" fill="#10b981"/>
+        <polyline points="210,1627 215,1632 224,1622" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/>
+        <text transform="matrix(1 0 0 1 244 1632)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="16" fill="#0a1138"><tspan x="0" y="0">Porque tus alumnos no solo quieren aprender:</tspan></text>
+        <text transform="matrix(1 0 0 1 244 1658)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="15" fill="#334155"><tspan x="0" y="0">Quieren una credencial seria, profesional y con respaldo</tspan></text>
+        <text transform="matrix(1 0 0 1 244 1680)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="15" fill="#334155"><tspan x="0" y="0">universitario.</tspan></text>
+        <g clip-path="url(#clip-path-9)">
+          <g filter="url(#filter-8)">
+            <path d="M756 1590 L1244 1590 C1252.837 1590 1260 1597.163 1260 1606 L1260 1692 C1260 1700.837 1252.837 1708 1244 1708 L756 1708 C747.163 1708 740 1700.837 740 1692 L740 1606 C740 1597.163 747.163 1590 756 1590 Z" fill="#ffffff" stroke="#e2e8f0"/>
+          </g>
+        </g>
+        <path d="M771 1614 L783 1614 C786.866 1614 790 1617.134 790 1621 L790 1633 C790 1636.866 786.866 1640 783 1640 L771 1640 C767.134 1640 764 1636.866 764 1633 L764 1621 C764 1617.134 767.134 1614 771 1614 Z" fill="#10b981"/>
+        <polyline points="770,1627 775,1632 784,1622" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/>
+        <text transform="matrix(1 0 0 1 804 1632)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="16" fill="#0a1138"><tspan x="0" y="0">Porque una certificación aumenta la percepción de</tspan></text>
+        <text transform="matrix(1 0 0 1 804 1656)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="16" fill="#0a1138"><tspan x="0" y="0">valor y te permite cobrar más, sin afectar conversiones.</tspan></text>
+        <g clip-path="url(#clip-path-10)">
+          <g filter="url(#filter-9)">
+            <path d="M196 1732 L684 1732 C692.837 1732 700 1739.163 700 1748 L700 1834 C700 1842.837 692.837 1850 684 1850 L196 1850 C187.163 1850 180 1842.837 180 1834 L180 1748 C180 1739.163 187.163 1732 196 1732 Z" fill="#ffffff" stroke="#e2e8f0"/>
+          </g>
+        </g>
+        <path d="M211 1756 L223 1756 C226.866 1756 230 1759.134 230 1763 L230 1775 C230 1778.866 226.866 1782 223 1782 L211 1782 C207.134 1782 204 1778.866 204 1775 L204 1763 C204 1759.134 207.134 1756 211 1756 Z" fill="#10b981"/>
+        <polyline points="210,1769 215,1774 224,1764" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/>
+        <text transform="matrix(1 0 0 1 244 1774)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="16" fill="#0a1138"><tspan x="0" y="0">Porque te diferencia automáticamente de cientos de</tspan></text>
+        <text transform="matrix(1 0 0 1 244 1798)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="16" fill="#0a1138"><tspan x="0" y="0">cursos similares que compiten solo por precio.</tspan></text>
+        <g clip-path="url(#clip-path-11)">
+          <g filter="url(#filter-10)">
+            <path d="M756 1732 L1244 1732 C1252.837 1732 1260 1739.163 1260 1748 L1260 1834 C1260 1842.837 1252.837 1850 1244 1850 L756 1850 C747.163 1850 740 1842.837 740 1834 L740 1748 C740 1739.163 747.163 1732 756 1732 Z" fill="#ffffff" stroke="#e2e8f0"/>
+          </g>
+        </g>
+        <path d="M771 1756 L783 1756 C786.866 1756 790 1759.134 790 1763 L790 1775 C790 1778.866 786.866 1782 783 1782 L771 1782 C767.134 1782 764 1778.866 764 1775 L764 1763 C764 1759.134 767.134 1756 771 1756 Z" fill="#10b981"/>
+        <polyline points="770,1769 775,1774 784,1764" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/>
+        <text transform="matrix(1 0 0 1 804 1774)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="16" fill="#0a1138"><tspan x="0" y="0">Porque los programas certificados por CEL avalados</tspan></text>
+        <text transform="matrix(1 0 0 1 804 1798)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="16" fill="#0a1138"><tspan x="0" y="0">por la FGU reportan:</tspan></text>
+      </g>
+      <g>
+        <g clip-path="url(#clip-path-12)">
+          <g filter="url(#filter-11)">
+            <path d="M198 1894 L502 1894 C511.941 1894 520 1902.059 520 1912 L520 2044 C520 2053.941 511.941 2062 502 2062 L198 2062 C188.059 2062 180 2053.941 180 2044 L180 1912 C180 1902.059 188.059 1894 198 1894 Z" fill="#ffffff" stroke="#e2e8f0"/>
+          </g>
+        </g>
+        <text transform="matrix(1 0 0 1 350 1966)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="32" fill="#0018c0" text-anchor="middle"><tspan x="0" y="0">Hasta un 300%</tspan></text>
+        <text transform="matrix(1 0 0 1 350 2008)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="17" fill="#0a1138" text-anchor="middle"><tspan x="0" y="0">de aumento en precios</tspan></text>
+        <g clip-path="url(#clip-path-13)">
+          <g filter="url(#filter-12)">
+            <path d="M568 1894 L872 1894 C881.941 1894 890 1902.059 890 1912 L890 2044 C890 2053.941 881.941 2062 872 2062 L568 2062 C558.059 2062 550 2053.941 550 2044 L550 1912 C550 1902.059 558.059 1894 568 1894 Z" fill="#ffffff" stroke="#e2e8f0"/>
+          </g>
+        </g>
+        <text transform="matrix(1 0 0 1 720 1970)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="44" fill="#840b36" text-anchor="middle"><tspan x="0" y="0">+78%</tspan></text>
+        <text transform="matrix(1 0 0 1 720 2010)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="17" fill="#0a1138" text-anchor="middle"><tspan x="0" y="0">de finalización</tspan></text>
+        <g clip-path="url(#clip-path-14)">
+          <g filter="url(#filter-13)">
+            <path d="M938 1894 L1242 1894 C1251.941 1894 1260 1902.059 1260 1912 L1260 2044 C1260 2053.941 1251.941 2062 1242 2062 L938 2062 C928.059 2062 920 2053.941 920 2044 L920 1912 C920 1902.059 928.059 1894 938 1894 Z" fill="#ffffff" stroke="#e2e8f0"/>
+          </g>
+        </g>
+        <text transform="matrix(1 0 0 1 1090 1970)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="44" fill="#0018c0" text-anchor="middle"><tspan x="0" y="0">+63%</tspan></text>
+        <text transform="matrix(1 0 0 1 1090 2010)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="17" fill="#0a1138" text-anchor="middle"><tspan x="0" y="0">de recomendaciones orgánicas</tspan></text>
+      </g>
+    </g>
+    <g id="_06_Que_Incluye_Certificacion" data-name="06_Que_Incluye_Certificacion">
+      <rect x="0" y="2138" width="1440" height="780" fill="#ffffff"/>
+      <text transform="matrix(1 0 0 1 720 2214)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="34" fill="#0a1138" text-anchor="middle"><tspan x="0" y="0">¿Qué incluye nuestra certificación?</tspan></text>
+      <g>
+        <path d="M140 2262 L680 2262 C691.046 2262 700 2270.954 700 2282 L700 2682 C700 2693.046 691.046 2702 680 2702 L140 2702 C128.954 2702 120 2693.046 120 2682 L120 2282 C120 2270.954 128.954 2262 140 2262 Z" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="8 6"/>
+        <text transform="matrix(1 0 0 1 410 2467)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="20" fill="#0a1138" text-anchor="middle"><tspan x="0" y="0">MOCKUP CERTIFICADO OFICIAL CEL – FGU</tspan></text>
+        <text transform="matrix(1 0 0 1 410 2497)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="14" fill="#64748b" text-anchor="middle"><tspan x="0" y="0">Colocar aquí: MODELO DE CERTIFICADO.png</tspan></text>
+      </g>
+      <g>
+        <path d="M760 2262 L1300 2262 C1311.046 2262 1320 2270.954 1320 2282 L1320 2822 C1320 2833.046 1311.046 2842 1300 2842 L760 2842 C748.954 2842 740 2833.046 740 2822 L740 2282 C740 2270.954 748.954 2262 760 2262 Z" fill="#f8fafc" stroke="#e2e8f0"/>
+        <g class="font-main semibold text-navy">
+          <path d="M783.414 2296.929 L789.071 2302.586 C789.852 2303.367 789.852 2304.633 789.071 2305.414 L783.414 2311.071 C782.633 2311.852 781.367 2311.852 780.586 2311.071 L774.929 2305.414 C774.148 2304.633 774.148 2303.367 774.929 2302.586 L780.586 2296.929 C781.367 2296.148 782.633 2296.148 783.414 2296.929 Z" fill="#0018c0"/>
+          <text transform="matrix(1 0 0 1 802 2310)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="16" fill="#0a1138"><tspan x="0" y="0">Certificación oficial de CEL - Center of Education and Leadership.</tspan></text>
+          <path d="M783.414 2350.929 L789.071 2356.586 C789.852 2357.367 789.852 2358.633 789.071 2359.414 L783.414 2365.071 C782.633 2365.852 781.367 2365.852 780.586 2365.071 L774.929 2359.414 C774.148 2358.633 774.148 2357.367 774.929 2356.586 L780.586 2350.929 C781.367 2350.148 782.633 2350.148 783.414 2350.929 Z" fill="#0018c0"/>
+          <text transform="matrix(1 0 0 1 802 2364)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="16" fill="#0a1138"><tspan x="0" y="0">El aval de FGU - Florida Global University of the United States.</tspan></text>
+          <path d="M783.414 2404.929 L789.071 2410.586 C789.852 2411.367 789.852 2412.633 789.071 2413.414 L783.414 2419.071 C782.633 2419.852 781.367 2419.852 780.586 2419.071 L774.929 2413.414 C774.148 2412.633 774.148 2411.367 774.929 2410.586 L780.586 2404.929 C781.367 2404.148 782.633 2404.148 783.414 2404.929 Z" fill="#0018c0"/>
+          <text transform="matrix(1 0 0 1 802 2418)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="16" fill="#0a1138"><tspan x="0" y="0">Certificación personalizada con tu marca.</tspan></text>
+          <path d="M783.414 2458.929 L789.071 2464.586 C789.852 2465.367 789.852 2466.633 789.071 2467.414 L783.414 2473.071 C782.633 2473.852 781.367 2473.852 780.586 2473.071 L774.929 2467.414 C774.148 2466.633 774.148 2465.367 774.929 2464.586 L780.586 2458.929 C781.367 2458.148 782.633 2458.148 783.414 2458.929 Z" fill="#0018c0"/>
+          <text transform="matrix(1 0 0 1 802 2472)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="16" fill="#0a1138"><tspan x="0" y="0">Plataforma de gestión de certificados para tus alumnos.</tspan></text>
+          <path d="M783.414 2512.929 L789.071 2518.586 C789.852 2519.367 789.852 2520.633 789.071 2521.414 L783.414 2527.071 C782.633 2527.852 781.367 2527.852 780.586 2527.071 L774.929 2521.414 C774.148 2520.633 774.148 2519.367 774.929 2518.586 L780.586 2512.929 C781.367 2512.148 782.633 2512.148 783.414 2512.929 Z" fill="#0018c0"/>
+          <text transform="matrix(1 0 0 1 802 2526)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="16" fill="#0a1138"><tspan x="0" y="0">Verificación digital mediante código QR.</tspan></text>
+          <path d="M783.414 2566.929 L789.071 2572.586 C789.852 2573.367 789.852 2574.633 789.071 2575.414 L783.414 2581.071 C782.633 2581.852 781.367 2581.852 780.586 2581.071 L774.929 2575.414 C774.148 2574.633 774.148 2573.367 774.929 2572.586 L780.586 2566.929 C781.367 2566.148 782.633 2566.148 783.414 2566.929 Z" fill="#0018c0"/>
+          <text transform="matrix(1 0 0 1 802 2580)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="16" fill="#0a1138"><tspan x="0" y="0">Insignias digitales con tecnología Blockchain.</tspan></text>
+          <path d="M783.414 2620.929 L789.071 2626.586 C789.852 2627.367 789.852 2628.633 789.071 2629.414 L783.414 2635.071 C782.633 2635.852 781.367 2635.852 780.586 2635.071 L774.929 2629.414 C774.148 2628.633 774.148 2627.367 774.929 2626.586 L780.586 2620.929 C781.367 2620.148 782.633 2620.148 783.414 2620.929 Z" fill="#0018c0"/>
+          <text transform="matrix(1 0 0 1 802 2634)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="16" fill="#0a1138"><tspan x="0" y="0">Asesoría y acompañamiento personalizado con un Success Manager.</tspan></text>
+          <path d="M783.414 2674.929 L789.071 2680.586 C789.852 2681.367 789.852 2682.633 789.071 2683.414 L783.414 2689.071 C782.633 2689.852 781.367 2689.852 780.586 2689.071 L774.929 2683.414 C774.148 2682.633 774.148 2681.367 774.929 2680.586 L780.586 2674.929 C781.367 2674.148 782.633 2674.148 783.414 2674.929 Z" fill="#0018c0"/>
+          <text transform="matrix(1 0 0 1 802 2688)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="16" fill="#0a1138"><tspan x="0" y="0">Acceso a la comunidad de Partners certificados.</tspan></text>
+        </g>
+        <path d="M788 2748 L1272 2748 C1278.627 2748 1284 2753.373 1284 2760 L1284 2794 C1284 2800.627 1278.627 2806 1272 2806 L788 2806 C781.373 2806 776 2800.627 776 2794 L776 2760 C776 2753.373 781.373 2748 788 2748 Z" fill="#facc15"/>
+        <text transform="matrix(1 0 0 1 1029.5 2783)" x="0.5" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="16" fill="#0a1138" letter-spacing="1" text-anchor="middle"><tspan x="0.5" y="0">APLICA AHORA</tspan></text>
+      </g>
+    </g>
+    <g id="_07_Proceso_10_Dias" data-name="07_Proceso_10_Dias">
+      <rect x="0" y="2918" width="1440" height="580" fill="#f8fafc"/>
+      <text transform="matrix(1 0 0 1 720 2994)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="34" fill="#0a1138" text-anchor="middle"><tspan x="0" y="0">Certifica tus programas con aval universitario en menos de 10 días</tspan></text>
+      <g>
+        <g clip-path="url(#clip-path-15)">
+          <g filter="url(#filter-14)">
+            <path d="M138 3048 L382 3048 C391.941 3048 400 3056.059 400 3066 L400 3390 C400 3399.941 391.941 3408 382 3408 L138 3408 C128.059 3408 120 3399.941 120 3390 L120 3066 C120 3056.059 128.059 3048 138 3048 Z" fill="#ffffff" stroke="#e2e8f0"/>
+          </g>
+        </g>
+        <path d="M156 3076 L176 3076 C182.627 3076 188 3081.373 188 3088 L188 3108 C188 3114.627 182.627 3120 176 3120 L156 3120 C149.373 3120 144 3114.627 144 3108 L144 3088 C144 3081.373 149.373 3076 156 3076 Z" fill="#0018c0"/>
+        <text transform="matrix(1 0 0 1 166 3105)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="20" fill="#ffffff" text-anchor="middle"><tspan x="0" y="0">1</tspan></text>
+        <text transform="matrix(1 0 0 1 144 3154)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="22" fill="#0a1138"><tspan x="0" y="0">Registro</tspan></text>
+        <text transform="matrix(1 0 0 1 144 3188)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="15" fill="#334155"><tspan x="0" y="0">Completa el formulario y</tspan></text>
+        <text transform="matrix(1 0 0 1 144 3212)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="15" fill="#334155"><tspan x="0" y="0">accede al video informativo</tspan></text>
+        <text transform="matrix(1 0 0 1 144 3236)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="15" fill="#334155"><tspan x="0" y="0">con los requisitos y</tspan></text>
+        <text transform="matrix(1 0 0 1 144 3260)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="15" fill="#334155"><tspan x="0" y="0">beneficios de la</tspan></text>
+        <text transform="matrix(1 0 0 1 144 3284)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="15" fill="#334155"><tspan x="0" y="0">certificación.</tspan></text>
+        <g clip-path="url(#clip-path-16)">
+          <g filter="url(#filter-15)">
+            <path d="M444 3048 L688 3048 C697.941 3048 706 3056.059 706 3066 L706 3390 C706 3399.941 697.941 3408 688 3408 L444 3408 C434.059 3408 426 3399.941 426 3390 L426 3066 C426 3056.059 434.059 3048 444 3048 Z" fill="#ffffff" stroke="#e2e8f0"/>
+          </g>
+        </g>
+        <path d="M462 3076 L482 3076 C488.627 3076 494 3081.373 494 3088 L494 3108 C494 3114.627 488.627 3120 482 3120 L462 3120 C455.373 3120 450 3114.627 450 3108 L450 3088 C450 3081.373 455.373 3076 462 3076 Z" fill="#0018c0"/>
+        <text transform="matrix(1 0 0 1 472 3105)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="20" fill="#ffffff" text-anchor="middle"><tspan x="0" y="0">2</tspan></text>
+        <text transform="matrix(1 0 0 1 450 3154)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="22" fill="#0a1138"><tspan x="0" y="0">Aplicación</tspan></text>
+        <text transform="matrix(1 0 0 1 450 3188)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="15" fill="#334155"><tspan x="0" y="0">Envía tu solicitud formal y</tspan></text>
+        <text transform="matrix(1 0 0 1 450 3212)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="15" fill="#334155"><tspan x="0" y="0">completa el syllabus</tspan></text>
+        <text transform="matrix(1 0 0 1 450 3236)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="15" fill="#334155"><tspan x="0" y="0">académico dentro del</tspan></text>
+        <text transform="matrix(1 0 0 1 450 3260)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="15" fill="#334155"><tspan x="0" y="0">portal. Este paso activa la</tspan></text>
+        <text transform="matrix(1 0 0 1 450 3284)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="15" fill="#334155"><tspan x="0" y="0">evaluación de tu programa.</tspan></text>
+        <g clip-path="url(#clip-path-17)">
+          <g filter="url(#filter-16)">
+            <path d="M750 3048 L994 3048 C1003.941 3048 1012 3056.059 1012 3066 L1012 3390 C1012 3399.941 1003.941 3408 994 3408 L750 3408 C740.059 3408 732 3399.941 732 3390 L732 3066 C732 3056.059 740.059 3048 750 3048 Z" fill="#ffffff" stroke="#e2e8f0"/>
+          </g>
+        </g>
+        <path d="M768 3076 L788 3076 C794.627 3076 800 3081.373 800 3088 L800 3108 C800 3114.627 794.627 3120 788 3120 L768 3120 C761.373 3120 756 3114.627 756 3108 L756 3088 C756 3081.373 761.373 3076 768 3076 Z" fill="#840b36"/>
+        <text transform="matrix(1 0 0 1 778 3105)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="20" fill="#ffffff" text-anchor="middle"><tspan x="0" y="0">3</tspan></text>
+        <text transform="matrix(1 0 0 1 756 3154)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="22" fill="#0a1138"><tspan x="0" y="0">Evaluación</tspan></text>
+        <text transform="matrix(1 0 0 1 756 3188)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="15" fill="#334155"><tspan x="0" y="0">El Comité Académico revisa</tspan></text>
+        <text transform="matrix(1 0 0 1 756 3212)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="15" fill="#334155"><tspan x="0" y="0">tu contenido según los</tspan></text>
+        <text transform="matrix(1 0 0 1 756 3236)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="15" fill="#334155"><tspan x="0" y="0">estándares CEL–FGU.</tspan></text>
+        <text transform="matrix(1 0 0 1 756 3268)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="14" fill="#840b36"><tspan x="0" y="0">Si no se aprueba, se devuelve</tspan></text>
+        <text transform="matrix(1 0 0 1 756 3290)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="14" fill="#840b36"><tspan x="0" y="0">el 100% de la inversión</tspan></text>
+        <text transform="matrix(1 0 0 1 756 3312)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="14" fill="#840b36"><tspan x="0" y="0">realizada en la aplicación.</tspan></text>
+        <g clip-path="url(#clip-path-18)">
+          <g filter="url(#filter-17)">
+            <path d="M1056 3048 L1302 3048 C1311.941 3048 1320 3056.059 1320 3066 L1320 3390 C1320 3399.941 1311.941 3408 1302 3408 L1056 3408 C1046.059 3408 1038 3399.941 1038 3390 L1038 3066 C1038 3056.059 1046.059 3048 1056 3048 Z" fill="#ffffff" stroke="#e2e8f0"/>
+          </g>
+        </g>
+        <path d="M1074 3076 L1094 3076 C1100.627 3076 1106 3081.373 1106 3088 L1106 3108 C1106 3114.627 1100.627 3120 1094 3120 L1074 3120 C1067.373 3120 1062 3114.627 1062 3108 L1062 3088 C1062 3081.373 1067.373 3076 1074 3076 Z" fill="#0018c0"/>
+        <text transform="matrix(1 0 0 1 1084 3105)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="20" fill="#ffffff" text-anchor="middle"><tspan x="0" y="0">4</tspan></text>
+        <text transform="matrix(1 0 0 1 1062 3154)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="22" fill="#0a1138"><tspan x="0" y="0">Implementación</tspan></text>
+        <text transform="matrix(1 0 0 1 1062 3188)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="15" fill="#334155"><tspan x="0" y="0">Tu Success Manager te</tspan></text>
+        <text transform="matrix(1 0 0 1 1062 3212)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="15" fill="#334155"><tspan x="0" y="0">acompañará para integrar</tspan></text>
+        <text transform="matrix(1 0 0 1 1062 3236)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="15" fill="#334155"><tspan x="0" y="0">logos, manual institucional y</tspan></text>
+        <text transform="matrix(1 0 0 1 1062 3260)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="15" fill="#334155"><tspan x="0" y="0">sistema de certificación en</tspan></text>
+        <text transform="matrix(1 0 0 1 1062 3284)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="15" fill="#334155"><tspan x="0" y="0">tu ecosistema digital para</tspan></text>
+        <text transform="matrix(1 0 0 1 1062 3308)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="15" fill="#334155"><tspan x="0" y="0">emitir certificados oficiales.</tspan></text>
+      </g>
+    </g>
+    <g id="_08_Banner_Plazas_Limitadas" data-name="08_Banner_Plazas_Limitadas">
+      <rect x="0" y="3498" width="1440" height="460" fill="url(#linear-gradient-2)"/>
+      <rect x="0" y="3498" width="1440" height="460" fill="url(#pattern-1)"/>
+      <text transform="matrix(1 0 0 1 720 3594)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="38" fill="#ffffff" text-anchor="middle"><tspan x="0" y="0">Las plazas de evaluación son limitadas</tspan></text>
+      <text transform="matrix(1 0 0 1 720 3646)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="18" fill="#ffffff" text-anchor="middle"><tspan x="0" y="0">Debido a la alta demanda, solo estamos certificando un número reducido de programas por cuatrimestre.</tspan></text>
+      <text transform="matrix(1 0 0 1 720 3694)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="18" fill="#ffffff" text-anchor="middle"><tspan x="0" y="0">Anualmente, seleccionamos un número limitado de programas para evaluar si cumplen con los estándares</tspan></text>
+      <text transform="matrix(1 0 0 1 720 3720)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="18" fill="#ffffff" text-anchor="middle"><tspan x="0" y="0">necesarios para recibir nuestra certificación académica internacional.</tspan></text>
+      <text transform="matrix(1 0 0 1 720 3768)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="18" fill="#ffffff" text-anchor="middle"><tspan x="0" y="0">No todos los aplicantes son aceptados, lo cual garantiza el prestigio y exclusividad de esta credencial.</tspan></text>
+      <path d="M609 3814 L831 3814 C838.732 3814 845 3820.268 845 3828 L845 3858 C845 3865.732 838.732 3872 831 3872 L609 3872 C601.268 3872 595 3865.732 595 3858 L595 3828 C595 3820.268 601.268 3814 609 3814 Z" fill="#facc15"/>
+      <text transform="matrix(1 0 0 1 719.4 3849)" x="0.6" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="16" fill="#0a1138" letter-spacing="1.2" text-anchor="middle"><tspan x="0.6" y="0">REGÍSTRATE</tspan></text>
+    </g>
+    <g id="_09_Footer_Institucional" data-name="09_Footer_Institucional">
+      <rect x="0" y="3958" width="1440" height="602" fill="#0a1138"/>
+      <text transform="matrix(1 0 0 1 720 4086)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="30" fill="#ffffff" text-anchor="middle"><tspan x="0" y="0">Eleva tu autoridad. Multiplica tu valor.</tspan></text>
+      <text transform="matrix(1 0 0 1 720 4126)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="28" fill="#facc15" text-anchor="middle"><tspan x="0" y="0">Certifica tu curso con respaldo universitario internacional.</tspan></text>
+      <line x1="120" y1="4210" x2="1320" y2="4210" fill="#000000" stroke="#ffffff" stroke-opacity="0.14"/>
+      <path d="M128 4256 L312 4256 C316.418 4256 320 4259.582 320 4264 L320 4300 C320 4304.418 316.418 4308 312 4308 L128 4308 C123.582 4308 120 4304.418 120 4300 L120 4264 C120 4259.582 123.582 4256 128 4256 Z" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.3" stroke-dasharray="4 4"/>
+      <text transform="matrix(1 0 0 1 220 4280)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="13" fill="#ffffff" text-anchor="middle"><tspan x="0" y="0">LOGO CEL BLANCO</tspan></text>
+      <text transform="matrix(1 0 0 1 220 4296)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="10" fill="#ffffff" text-anchor="middle"><tspan x="0" y="0">CEL_Leadership_blanco_horizontal.png</tspan></text>
+      <path d="M354 4256 L554 4256 C559.523 4256 564 4260.477 564 4266 L564 4298 C564 4303.523 559.523 4308 554 4308 L354 4308 C348.477 4308 344 4303.523 344 4298 L344 4266 C344 4260.477 348.477 4256 354 4256 Z" fill="#ffffff"/>
+      <text transform="matrix(1 0 0 1 454 4280)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="13" fill="#840b36" text-anchor="middle"><tspan x="0" y="0">LOGO FGU HORIZONTAL</tspan></text>
+      <text transform="matrix(1 0 0 1 454 4296)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="10" fill="#64748b" text-anchor="middle"><tspan x="0" y="0">FGU_kit de marca_RGB_Mesa...png</tspan></text>
+      <text transform="matrix(1 0 0 1 1320 4287)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="14" fill="#ffffff" text-anchor="end"><tspan x="0" y="0">Acreditación • Verificación QR • Partners</tspan></text>
+      <text transform="matrix(1 0 0 1 720 4460)" x="0" y="0" xml:space="preserve" font-family="&apos;Source Sans 3&apos;, sans-serif" font-size="13" fill="#ffffff" text-anchor="middle"><tspan x="0" y="0">© 2026 Center of Education and Leadership (CEL) &amp; Florida Global University (FGU). Todos los derechos reservados.</tspan></text>
+    </g>
+    <g id="_10_Marca_De_Agua_Diagonal" data-name="10_Marca_De_Agua_Diagonal" display="none">
+      <rect x="0" y="0" width="1440" height="4560" fill="url(#pattern-2)"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light only" />
+  <title>Landing Page Institucional CEL - FGU</title>
+
+  <!-- Tipografía oficial Mukta -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Mukta', 'sans-serif'],
+          },
+          colors: {
+            celPrimary: '#0018C0',
+            celNavy: '#0C1226',
+            fguCrimson: '#840B36',
+            celAccent: '#F2B705',
+            celSurface: '#F4F6FB',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      font-family: 'Mukta', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color-scheme: light only;
+      forced-color-adjust: none;
+      background-color: #FFFFFF;
+      color: #0C1226;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+
+    header,
+    section,
+    footer,
+    main {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: clip;
+    }
+
+    /* Blindaje contra modo oscuro forzado en móviles */
+    .bg-pure-white {
+      background-color: #FFFFFF !important;
+      color-scheme: light only;
+      forced-color-adjust: none;
+    }
+
+    .bg-light-surface {
+      background-color: #F4F6FB !important;
+      color-scheme: light only;
+      forced-color-adjust: none;
+    }
+
+    /* Sección 1: Hero con imagen UNIVERSIDAD (2).jpg y degradado azul institucional */
+    .hero-section-bg {
+      background-color: #0C1226;
+      background-image:
+        linear-gradient(135deg, rgba(12, 18, 38, 0.90) 0%, rgba(0, 24, 192, 0.84) 55%, rgba(12, 18, 38, 0.92) 100%),
+        url('UNIVERSIDAD (2).jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    /* Retícula sutil */
+    .grid-overlay {
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 44px 44px;
+    }
+
+    /* Sección 3: Imagen abc 46548e.jpg a todo color y nitidez con velo muy sutil */
+    .oportunidad-bg {
+      background-color: #E8ECF6;
+      background-image:
+        linear-gradient(180deg, rgba(244, 246, 251, 0.14) 0%, rgba(12, 18, 38, 0.18) 100%),
+        url('abc 46548e.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      filter: saturate(1.12) contrast(1.04);
+      position: relative;
+    }
+
+    .oportunidad-bg > * {
+      filter: none;
+    }
+
+    /* Sección 7: Banner final 1440x460 con fondo banner-plazas.jpg y respaldo degradado #0018C0 a #840B36 */
+    .banner-plazas-bg {
+      min-height: 460px;
+      background-color: #0018C0;
+      background-image:
+        linear-gradient(180deg, rgba(12, 18, 38, 0.22) 0%, rgba(12, 18, 38, 0.28) 100%),
+        url('banner-plazas.jpg'),
+        linear-gradient(90deg, #0018C0 0%, #840B36 100%);
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    /* Sombra ejecutiva del certificado protagonista */
+    .diploma-shadow {
+      box-shadow:
+        0 26px 56px -12px rgba(12, 18, 38, 0.25),
+        0 10px 24px -6px rgba(0, 24, 192, 0.14),
+        0 0 0 1px rgba(0, 24, 192, 0.10);
+    }
+
+    /* Zonas arrastrables para reemplazo rápido de imágenes */
+    .drop-target {
+      transition: outline 0.2s ease, transform 0.2s ease;
+    }
+
+    .drop-target.drag-over {
+      outline: 3px dashed #F2B705 !important;
+      outline-offset: -3px;
+    }
+
+    /* Modo Captura limpio (Tecla H) y modo Impresión */
+    body.capture-mode #tools-bar {
+      display: none !important;
+    }
+
+    @media print {
+      #tools-bar {
+        display: none !important;
+      }
+    }
+
+    /* Ajustes específicos para vista móvil (<= 767px) */
+    @media (max-width: 767px) {
+      .mobile-header-bar {
+        padding-top: 0.625rem !important;
+        padding-bottom: 0.625rem !important;
+      }
+
+      .mobile-header-logo {
+        height: 24px !important;
+        max-height: 24px !important;
+        width: auto !important;
+      }
+
+      .mobile-cta-sm {
+        padding: 0.5rem 0.9rem !important;
+        font-size: 12px !important;
+        border-radius: 0.65rem !important;
+      }
+
+      .mobile-hero-title {
+        font-size: 24px !important;
+        line-height: 1.2 !important;
+      }
+
+      .mobile-hero-subtitle {
+        font-size: 16px !important;
+        line-height: 1.35 !important;
+      }
+
+      .mobile-hero-text {
+        font-size: 14px !important;
+        line-height: 1.55 !important;
+      }
+
+      .mobile-section-title {
+        font-size: 22px !important;
+        line-height: 1.22 !important;
+      }
+
+      .mobile-card-compact {
+        padding: 1.125rem !important;
+        border-radius: 1rem !important;
+      }
+
+      .mobile-aliado-card {
+        height: 72px !important;
+        padding: 0.625rem !important;
+        border-radius: 0.85rem !important;
+      }
+
+      .mobile-aliado-img {
+        max-height: 38px !important;
+      }
+
+      .mobile-btn-compact {
+        padding: 0.75rem 1.25rem !important;
+        font-size: 13.5px !important;
+        border-radius: 0.75rem !important;
+      }
+
+      .banner-plazas-bg {
+        min-height: auto;
+        padding-top: 3rem !important;
+        padding-bottom: 3rem !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-pure-white text-celNavy relative">
+
+  <!-- =====================================================================
+       BARRA SUPERIOR FIJA DE HERRAMIENTAS (Ocultable con Tecla H o Botón)
+  ====================================================================== -->
+  <div id="tools-bar" class="sticky top-0 z-[9999] bg-celNavy text-white border-b border-white/15 px-3 sm:px-6 py-2 shadow-xl">
+    <div class="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center gap-1.5">
+        <span class="px-2 py-0.5 rounded bg-celPrimary text-white text-[11px] font-bold uppercase tracking-wider mr-1">
+          Recursos
+        </span>
+
+        <button type="button" onclick="openPicker('file-cel-color')" class="px-2 py-1 rounded bg-white/10 hover:bg-white/20 border border-white/15 text-[11px] font-semibold cursor-pointer">
+          Logo CEL color
+        </button>
+        <input id="file-cel-color" type="file" accept="image/*" class="hidden" onchange="handleFileInput(this, 'cel-color')" />
+
+        <button type="button" onclick="openPicker('file-fgu')" class="px-2 py-1 rounded bg-white/10 hover:bg-white/20 border border-white/15 text-[11px] font-semibold cursor-pointer">
+          Logo FGU
+        </button>
+        <input id="file-fgu" type="file" accept="image/*" class="hidden" onchange="handleFileInput(this, 'fgu')" />
+
+        <button type="button" onclick="openPicker('file-hero')" class="px-2 py-1 rounded bg-white/10 hover:bg-white/20 border border-white/15 text-[11px] font-semibold cursor-pointer">
+          Fondo Hero
+        </button>
+        <input id="file-hero" type="file" accept="image/*" class="hidden" onchange="handleFileInput(this, 'hero')" />
+
+        <button type="button" onclick="openPicker('file-aliado-1')" class="px-2 py-1 rounded bg-white/10 hover:bg-white/20 border border-white/15 text-[11px] font-semibold cursor-pointer">
+          Aliado 1
+        </button>
+        <input id="file-aliado-1" type="file" accept="image/*" class="hidden" onchange="handleFileInput(this, 'aliado-1')" />
+
+        <button type="button" onclick="openPicker('file-aliado-2')" class="px-2 py-1 rounded bg-white/10 hover:bg-white/20 border border-white/15 text-[11px] font-semibold cursor-pointer">
+          Aliado 2
+        </button>
+        <input id="file-aliado-2" type="file" accept="image/*" class="hidden" onchange="handleFileInput(this, 'aliado-2')" />
+
+        <button type="button" onclick="openPicker('file-aliado-3')" class="px-2 py-1 rounded bg-white/10 hover:bg-white/20 border border-white/15 text-[11px] font-semibold cursor-pointer">
+          Aliado 3
+        </button>
+        <input id="file-aliado-3" type="file" accept="image/*" class="hidden" onchange="handleFileInput(this, 'aliado-3')" />
+
+        <button type="button" onclick="openPicker('file-aliado-4')" class="px-2 py-1 rounded bg-white/10 hover:bg-white/20 border border-white/15 text-[11px] font-semibold cursor-pointer">
+          Aliado 4
+        </button>
+        <input id="file-aliado-4" type="file" accept="image/*" class="hidden" onchange="handleFileInput(this, 'aliado-4')" />
+
+        <button type="button" onclick="openPicker('file-aliado-5')" class="px-2 py-1 rounded bg-white/10 hover:bg-white/20 border border-white/15 text-[11px] font-semibold cursor-pointer">
+          Aliado 5
+        </button>
+        <input id="file-aliado-5" type="file" accept="image/*" class="hidden" onchange="handleFileInput(this, 'aliado-5')" />
+
+        <button type="button" onclick="openPicker('file-oportunidad')" class="px-2 py-1 rounded bg-white/10 hover:bg-white/20 border border-white/15 text-[11px] font-semibold cursor-pointer">
+          Fondo Oportunidad
+        </button>
+        <input id="file-oportunidad" type="file" accept="image/*" class="hidden" onchange="handleFileInput(this, 'oportunidad')" />
+
+        <button type="button" onclick="openPicker('file-certificado')" class="px-2 py-1 rounded bg-white/10 hover:bg-white/20 border border-white/15 text-[11px] font-semibold cursor-pointer">
+          Certificado
+        </button>
+        <input id="file-certificado" type="file" accept="image/*" class="hidden" onchange="handleFileInput(this, 'certificado')" />
+
+        <button type="button" onclick="openPicker('file-plazas')" class="px-2 py-1 rounded bg-white/10 hover:bg-white/20 border border-white/15 text-[11px] font-semibold cursor-pointer">
+          Fondo Banner Plazas
+        </button>
+        <input id="file-plazas" type="file" accept="image/*" class="hidden" onchange="handleFileInput(this, 'plazas')" />
+
+        <button type="button" onclick="openPicker('file-cel-blanco')" class="px-2 py-1 rounded bg-white/10 hover:bg-white/20 border border-white/15 text-[11px] font-semibold cursor-pointer">
+          Logo CEL blanco
+        </button>
+        <input id="file-cel-blanco" type="file" accept="image/*" class="hidden" onchange="handleFileInput(this, 'cel-blanco')" />
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="toggleCaptureMode()" class="px-3 py-1 rounded bg-celAccent hover:brightness-105 text-celNavy text-[11px] font-extrabold uppercase tracking-wide cursor-pointer">
+          Modo Captura (H)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       SECCIÓN 1: HEADER INSTITUCIONAL Y HERO
+  ====================================================================== -->
+  <header id="inicio" class="bg-pure-white border-b border-slate-200/90 shadow-sm relative z-30">
+    <div class="mobile-header-bar max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-14 py-4 flex items-center justify-between gap-3">
+      <!-- Logos Institucionales -->
+      <div class="flex items-center gap-3 sm:gap-6 min-w-0">
+        <!-- Logo CEL Color -->
+        <div
+          class="drop-target flex items-center cursor-pointer"
+          title="Haz clic o arrastra CEL_Leadership_color_horizontal.png"
+          onclick="openPicker('file-cel-color')"
+          ondragover="onDragOver(event)"
+          ondragleave="onDragLeave(event)"
+          ondrop="onDropFile(event, 'cel-color')"
+        >
+          <img
+            id="img-cel-color"
+            src="CEL_Leadership_color_horizontal.png"
+            alt="CEL - Center of Education and Leadership"
+            class="mobile-header-logo h-9 sm:h-11 w-auto object-contain"
+            onerror="this.classList.add('hidden'); document.getElementById('fb-cel-color').classList.remove('hidden');"
+          />
+          <div id="fb-cel-color" class="hidden flex items-center gap-2">
+            <span class="w-8 h-8 rounded-lg bg-celPrimary text-white font-extrabold text-sm flex items-center justify-center">CEL</span>
+            <span class="font-extrabold text-celPrimary text-base sm:text-lg leading-tight">CEL</span>
+          </div>
+        </div>
+
+        <div class="h-7 sm:h-9 w-[1px] bg-slate-200 shrink-0"></div>
+
+        <!-- Logo FGU Horizontal -->
+        <div
+          class="drop-target flex items-center cursor-pointer"
+          title="Haz clic o arrastra FGU_kit de marca_RGB_Mesa de trabajo 1 copia 2.png"
+          onclick="openPicker('file-fgu')"
+          ondragover="onDragOver(event)"
+          ondragleave="onDragLeave(event)"
+          ondrop="onDropFile(event, 'fgu')"
+        >
+          <img
+            id="img-fgu-header"
+            src="FGU_kit de marca_RGB_Mesa de trabajo 1 copia 2.png"
+            alt="Florida Global University"
+            class="mobile-header-logo h-9 sm:h-11 w-auto object-contain"
+            onerror="this.classList.add('hidden'); document.getElementById('fb-fgu-header').classList.remove('hidden');"
+          />
+          <div id="fb-fgu-header" class="hidden flex items-center gap-2">
+            <span class="w-8 h-8 rounded-lg bg-fguCrimson text-white font-extrabold text-xs flex items-center justify-center">FGU</span>
+            <span class="font-extrabold text-fguCrimson text-xs sm:text-sm uppercase leading-tight">Florida Global University</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Botón APLICA AHORA -->
+      <a
+        href="#registro-plazas"
+        class="mobile-cta-sm inline-flex items-center justify-center px-5 sm:px-7 py-2.5 rounded-xl bg-celAccent hover:brightness-105 text-celNavy font-extrabold text-[13.5px] sm:text-[15px] uppercase tracking-wider shadow-md transition shrink-0"
+      >
+        APLICA AHORA
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero sobre UNIVERSIDAD (2).jpg con degradado azul institucional -->
+  <section
+    id="hero-section"
+    class="hero-section-bg drop-target relative w-full text-white overflow-hidden"
+    ondragover="onDragOver(event)"
+    ondragleave="onDragLeave(event)"
+    ondrop="onDropFile(event, 'hero')"
+  >
+    <div class="absolute inset-0 grid-overlay pointer-events-none"></div>
+
+    <div class="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-14 py-12 sm:py-20 lg:py-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+
+        <!-- Columna Izquierda: Copy Principal + 3 Puntos Clave -->
+        <div class="lg:col-span-7 text-left">
+          <h1 class="mobile-hero-title text-[32px] sm:text-[42px] lg:text-[48px] leading-[1.14] font-extrabold text-white mb-5">
+            Elevamos tu infoproducto con una certificación oficial y aval universitario de reconocimiento internacional.
+          </h1>
+
+          <p class="mobile-hero-subtitle text-[18px] sm:text-[22px] leading-[1.35] font-bold text-celAccent mb-5">
+            ¿Eres infoproductor, experto o academia y quieres aumentar el valor percibido de tus cursos digitales?
+          </p>
+
+          <p class="mobile-hero-text text-[16px] sm:text-[18.5px] leading-[1.65] font-normal text-white/95 mb-7 max-w-[680px]">
+            Imagina poder vender tu programa con la confianza de ofrecer no solo resultados, sino también una certificación universitaria internacional emitida por el Center of Education and Leadership y avalada por Florida Global University of the United States.
+          </p>
+
+          <!-- 3 Puntos Clave con ícono ▶️ -->
+          <ul class="space-y-3 text-[15.5px] sm:text-[18px] font-semibold text-white">
+            <li class="flex items-center gap-3">
+              <span class="text-[16px] sm:text-[18px] shrink-0">▶️</span>
+              <span>Aumenta tus precios sin objeciones.</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="text-[16px] sm:text-[18px] shrink-0">▶️</span>
+              <span>Destácate en un mercado competitivo.</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="text-[16px] sm:text-[18px] shrink-0">▶️</span>
+              <span>Eleva tu autoridad y credibilidad.</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Columna Derecha: Tarjeta de Formulario Blanca -->
+        <div class="lg:col-span-5">
+          <div class="bg-pure-white mobile-card-compact rounded-3xl p-6 sm:p-8 lg:p-9 shadow-2xl border border-slate-200 text-celNavy">
+            <div class="w-12 h-1.5 rounded-full bg-celPrimary mb-4"></div>
+
+            <h2 class="text-[20px] sm:text-[24px] leading-[1.25] font-extrabold text-celNavy mb-5">
+              Ingresa a continuación tu correo para ver el video informativo
+            </h2>
+
+            <form onsubmit="handleHeroForm(event)" class="space-y-4">
+              <div>
+                <label for="hero-email" class="sr-only">Ingresa tu correo aquí</label>
+                <input
+                  id="hero-email"
+                  type="email"
+                  required
+                  placeholder="Ingresa tu correo aquí"
+                  class="w-full px-4 py-3.5 rounded-xl bg-light-surface border border-slate-300 text-celNavy placeholder-slate-500 text-[15px] sm:text-[16px] focus:outline-none focus:border-celPrimary focus:ring-2 focus:ring-celPrimary/20"
+                />
+              </div>
+
+              <button
+                type="submit"
+                class="mobile-btn-compact w-full py-4 px-6 rounded-xl bg-celAccent hover:brightness-105 text-celNavy font-extrabold text-[15px] sm:text-[16.5px] uppercase tracking-wider shadow-lg transition cursor-pointer"
+              >
+                VER VIDEO INFORMATIVO
+              </button>
+            </form>
+
+            <p id="hero-form-msg" class="hidden mt-3 text-[13.5px] font-bold text-emerald-700 text-center">
+              ¡Solicitud recibida! Acceso habilitado al video informativo institucional.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SECCIÓN 2: ALIADOS QUE CERTIFICAN SUS CURSOS CON NUESTRO RESPALDO ACADÉMICO
+  ====================================================================== -->
+  <section id="aliados" class="bg-pure-white py-12 sm:py-20 border-b border-slate-100">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-14">
+
+      <div class="max-w-[820px] mx-auto text-center mb-8 sm:mb-12">
+        <h2 class="mobile-section-title text-[26px] sm:text-[36px] lg:text-[40px] leading-[1.18] font-extrabold text-celNavy">
+          Aliados que certifican sus cursos con nuestro respaldo académico
+        </h2>
+      </div>
+
+      <!-- Cuadrícula de 5 tarjetas blancas (2 columnas compactas en móvil con el 5to centrado) -->
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-6">
+
+        <!-- Aliado 1 -->
+        <div
+          class="drop-target bg-pure-white mobile-aliado-card h-[128px] sm:h-[144px] rounded-2xl border border-slate-200 shadow-[0_8px_24px_-8px_rgba(12,18,38,0.08)] p-4 sm:p-5 flex items-center justify-center cursor-pointer"
+          title="Haz clic o arrastra LOGOS DE ALIADOS_ (1).png"
+          onclick="openPicker('file-aliado-1')"
+          ondragover="onDragOver(event)"
+          ondragleave="onDragLeave(event)"
+          ondrop="onDropFile(event, 'aliado-1')"
+        >
+          <img
+            id="img-aliado-1"
+            src="LOGOS DE ALIADOS_ (1).png"
+            alt="Aliado Académico 1"
+            class="mobile-aliado-img max-h-[82px] w-auto max-w-full object-contain"
+            onerror="this.classList.add('hidden'); document.getElementById('fb-aliado-1').classList.remove('hidden');"
+          />
+          <span id="fb-aliado-1" class="hidden text-xs sm:text-sm font-bold text-slate-500 text-center">Aliado 1</span>
+        </div>
+
+        <!-- Aliado 2 -->
+        <div
+          class="drop-target bg-pure-white mobile-aliado-card h-[128px] sm:h-[144px] rounded-2xl border border-slate-200 shadow-[0_8px_24px_-8px_rgba(12,18,38,0.08)] p-4 sm:p-5 flex items-center justify-center cursor-pointer"
+          title="Haz clic o arrastra LOGOS DE ALIADOS_ (2).png"
+          onclick="openPicker('file-aliado-2')"
+          ondragover="onDragOver(event)"
+          ondragleave="onDragLeave(event)"
+          ondrop="onDropFile(event, 'aliado-2')"
+        >
+          <img
+            id="img-aliado-2"
+            src="LOGOS DE ALIADOS_ (2).png"
+            alt="Aliado Académico 2"
+            class="mobile-aliado-img max-h-[82px] w-auto max-w-full object-contain"
+            onerror="this.classList.add('hidden'); document.getElementById('fb-aliado-2').classList.remove('hidden');"
+          />
+          <span id="fb-aliado-2" class="hidden text-xs sm:text-sm font-bold text-slate-500 text-center">Aliado 2</span>
+        </div>
+
+        <!-- Aliado 3 -->
+        <div
+          class="drop-target bg-pure-white mobile-aliado-card h-[128px] sm:h-[144px] rounded-2xl border border-slate-200 shadow-[0_8px_24px_-8px_rgba(12,18,38,0.08)] p-4 sm:p-5 flex items-center justify-center cursor-pointer"
+          title="Haz clic o arrastra LOGOS DE ALIADOS_ (3).png"
+          onclick="openPicker('file-aliado-3')"
+          ondragover="onDragOver(event)"
+          ondragleave="onDragLeave(event)"
+          ondrop="onDropFile(event, 'aliado-3')"
+        >
+          <img
+            id="img-aliado-3"
+            src="LOGOS DE ALIADOS_ (3).png"
+            alt="Aliado Académico 3"
+            class="mobile-aliado-img max-h-[82px] w-auto max-w-full object-contain"
+            onerror="this.classList.add('hidden'); document.getElementById('fb-aliado-3').classList.remove('hidden');"
+          />
+          <span id="fb-aliado-3" class="hidden text-xs sm:text-sm font-bold text-slate-500 text-center">Aliado 3</span>
+        </div>
+
+        <!-- Aliado 4 -->
+        <div
+          class="drop-target bg-pure-white mobile-aliado-card h-[128px] sm:h-[144px] rounded-2xl border border-slate-200 shadow-[0_8px_24px_-8px_rgba(12,18,38,0.08)] p-4 sm:p-5 flex items-center justify-center cursor-pointer"
+          title="Haz clic o arrastra LOGOS DE ALIADOS_ (4).png"
+          onclick="openPicker('file-aliado-4')"
+          ondragover="onDragOver(event)"
+          ondragleave="onDragLeave(event)"
+          ondrop="onDropFile(event, 'aliado-4')"
+        >
+          <img
+            id="img-aliado-4"
+            src="LOGOS DE ALIADOS_ (4).png"
+            alt="Aliado Académico 4"
+            class="mobile-aliado-img max-h-[82px] w-auto max-w-full object-contain"
+            onerror="this.classList.add('hidden'); document.getElementById('fb-aliado-4').classList.remove('hidden');"
+          />
+          <span id="fb-aliado-4" class="hidden text-xs sm:text-sm font-bold text-slate-500 text-center">Aliado 4</span>
+        </div>
+
+        <!-- Aliado 5 (Centrado en móvil ocupando la fila inferior) -->
+        <div
+          class="col-span-2 md:col-span-1 flex justify-center"
+        >
+          <div
+            class="drop-target bg-pure-white mobile-aliado-card w-[calc(50%-0.375rem)] md:w-full h-[128px] sm:h-[144px] rounded-2xl border border-slate-200 shadow-[0_8px_24px_-8px_rgba(12,18,38,0.08)] p-4 sm:p-5 flex items-center justify-center cursor-pointer"
+            title="Haz clic o arrastra LOGOS DE ALIADOS_ (5).png"
+            onclick="openPicker('file-aliado-5')"
+            ondragover="onDragOver(event)"
+            ondragleave="onDragLeave(event)"
+            ondrop="onDropFile(event, 'aliado-5')"
+          >
+            <img
+              id="img-aliado-5"
+              src="LOGOS DE ALIADOS_ (5).png"
+              alt="Aliado Académico 5"
+              class="mobile-aliado-img max-h-[82px] w-auto max-w-full object-contain"
+              onerror="this.classList.add('hidden'); document.getElementById('fb-aliado-5').classList.remove('hidden');"
+            />
+            <span id="fb-aliado-5" class="hidden text-xs sm:text-sm font-bold text-slate-500 text-center">Aliado 5</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SECCIÓN 3: OPORTUNIDAD PARA INFOPRODUCTORES (FONDO abc 46548e.jpg)
+  ====================================================================== -->
+  <section
+    id="oportunidad-section"
+    class="oportunidad-bg drop-target py-14 sm:py-24 border-b border-slate-200/80"
+    ondragover="onDragOver(event)"
+    ondragleave="onDragLeave(event)"
+    ondrop="onDropFile(event, 'oportunidad')"
+  >
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-14">
+      <div class="bg-pure-white mobile-card-compact max-w-[880px] mx-auto rounded-3xl p-7 sm:p-12 lg:p-14 shadow-[0_24px_60px_-12px_rgba(12,18,38,0.28)] border border-white/80 text-center">
+        <div class="w-14 h-1.5 rounded-full bg-fguCrimson mx-auto mb-5"></div>
+
+        <h2 class="mobile-section-title text-[26px] sm:text-[36px] lg:text-[40px] leading-[1.18] font-extrabold text-celNavy mb-6">
+          Esta oportunidad es solo para infoproductores o expertos que buscan diferenciarse
+        </h2>
+
+        <p class="text-[16px] sm:text-[19px] leading-[1.68] font-normal text-slate-700 mb-5">
+          Estamos seleccionando un grupo limitado de programas para evaluar si cumplen con los estándares académicos requeridos para recibir nuestra certificación.
+        </p>
+
+        <p class="text-[16px] sm:text-[19px] leading-[1.68] font-semibold text-celNavy">
+          Si tu curso califica, podrás integrarle una credencial de reconocimiento internacional que eleva automáticamente su posicionamiento en el mercado, justifica un mayor ticket y te permite acceder a nuevos públicos.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SECCIÓN 4: ¿POR QUÉ CERTIFICAR TUS FORMACIONES?
+  ====================================================================== -->
+  <section id="por-que" class="bg-pure-white py-14 sm:py-24 border-b border-slate-100">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-14">
+
+      <div class="max-w-[820px] mx-auto text-center mb-10 sm:mb-14">
+        <h2 class="mobile-section-title text-[26px] sm:text-[38px] lg:text-[42px] leading-[1.16] font-extrabold text-celNavy">
+          ¿Por qué certificar tus formaciones?
+        </h2>
+      </div>
+
+      <!-- 4 Bloques con ✅ -->
+      <div class="max-w-[960px] mx-auto space-y-4 sm:space-y-5 mb-10 sm:mb-12">
+
+        <div class="bg-light-surface mobile-card-compact rounded-2xl p-5 sm:p-7 border border-slate-200/80 flex items-start gap-3.5 sm:gap-4">
+          <span class="text-[20px] sm:text-[24px] leading-none shrink-0 mt-0.5">✅</span>
+          <p class="text-[15.5px] sm:text-[18.5px] leading-[1.55] font-medium text-celNavy">
+            <strong class="font-extrabold">Porque tus alumnos no solo quieren aprender:</strong> Quieren una credencial seria, profesional y con respaldo universitario.
+          </p>
+        </div>
+
+        <div class="bg-light-surface mobile-card-compact rounded-2xl p-5 sm:p-7 border border-slate-200/80 flex items-start gap-3.5 sm:gap-4">
+          <span class="text-[20px] sm:text-[24px] leading-none shrink-0 mt-0.5">✅</span>
+          <p class="text-[15.5px] sm:text-[18.5px] leading-[1.55] font-medium text-celNavy">
+            Porque una certificación aumenta la percepción de valor y te permite cobrar más, sin afectar conversiones.
+          </p>
+        </div>
+
+        <div class="bg-light-surface mobile-card-compact rounded-2xl p-5 sm:p-7 border border-slate-200/80 flex items-start gap-3.5 sm:gap-4">
+          <span class="text-[20px] sm:text-[24px] leading-none shrink-0 mt-0.5">✅</span>
+          <p class="text-[15.5px] sm:text-[18.5px] leading-[1.55] font-medium text-celNavy">
+            Porque te diferencia automáticamente de cientos de cursos similares que compiten solo por precio.
+          </p>
+        </div>
+
+        <div class="bg-light-surface mobile-card-compact rounded-2xl p-5 sm:p-7 border border-slate-200/80 flex items-start gap-3.5 sm:gap-4">
+          <span class="text-[20px] sm:text-[24px] leading-none shrink-0 mt-0.5">✅</span>
+          <p class="text-[15.5px] sm:text-[18.5px] leading-[1.55] font-bold text-celNavy">
+            Porque los programas certificados por CEL avalados por la FGU reportan:
+          </p>
+        </div>
+
+      </div>
+
+      <!-- 3 Tarjetas de Métricas -->
+      <div class="max-w-[960px] mx-auto grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
+        <div class="bg-pure-white mobile-card-compact rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-[0_12px_30px_-10px_rgba(12,18,38,0.1)] text-center">
+          <span class="block text-[26px] sm:text-[34px] font-extrabold text-celPrimary leading-tight mb-1.5">
+            Hasta un 300%
+          </span>
+          <span class="block text-[15px] sm:text-[17px] font-bold text-celNavy">
+            de aumento en precios
+          </span>
+        </div>
+
+        <div class="bg-pure-white mobile-card-compact rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-[0_12px_30px_-10px_rgba(12,18,38,0.1)] text-center">
+          <span class="block text-[28px] sm:text-[36px] font-extrabold text-fguCrimson leading-tight mb-1.5">
+            +78%
+          </span>
+          <span class="block text-[15px] sm:text-[17px] font-bold text-celNavy">
+            de finalización
+          </span>
+        </div>
+
+        <div class="bg-pure-white mobile-card-compact rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-[0_12px_30px_-10px_rgba(12,18,38,0.1)] text-center">
+          <span class="block text-[28px] sm:text-[36px] font-extrabold text-celPrimary leading-tight mb-1.5">
+            +63%
+          </span>
+          <span class="block text-[15px] sm:text-[17px] font-bold text-celNavy">
+            de recomendaciones orgánicas
+          </span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SECCIÓN 5: ¿QUÉ INCLUYE NUESTRA CERTIFICACIÓN? (DIPLOMA PROTAGONISTA)
+  ====================================================================== -->
+  <section id="incluye" class="bg-light-surface py-14 sm:py-24 border-b border-slate-200/80">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-14">
+
+      <div class="max-w-[820px] mx-auto text-center mb-10 sm:mb-14">
+        <h2 class="mobile-section-title text-[26px] sm:text-[38px] lg:text-[42px] leading-[1.16] font-extrabold text-celNavy">
+          ¿Qué incluye nuestra certificación?
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+
+        <!-- Columna Izquierda: Mockup Grande Protagonista de MODELO DE CERTIFICADO.png -->
+        <div class="lg:col-span-6">
+          <div
+            class="drop-target bg-pure-white rounded-3xl p-3 sm:p-5 diploma-shadow border border-slate-200 cursor-pointer"
+            title="Haz clic o arrastra MODELO DE CERTIFICADO.png"
+            onclick="openPicker('file-certificado')"
+            ondragover="onDragOver(event)"
+            ondragleave="onDragLeave(event)"
+            ondrop="onDropFile(event, 'certificado')"
+          >
+            <img
+              id="img-certificado"
+              src="MODELO DE CERTIFICADO.png"
+              alt="Modelo de Certificado Oficial CEL - Florida Global University"
+              class="w-full h-auto rounded-2xl object-contain mx-auto"
+              onerror="this.classList.add('hidden'); document.getElementById('fb-certificado').classList.remove('hidden');"
+            />
+            <div id="fb-certificado" class="hidden bg-pure-white rounded-2xl border-4 border-double border-celPrimary p-8 text-center">
+              <p class="font-extrabold text-celPrimary text-lg">MODELO DE CERTIFICADO.png</p>
+              <p class="text-sm text-slate-600 mt-1">Haz clic o arrastra la imagen oficial del certificado aquí.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Columna Derecha: Los 8 ítems con 🔹 + Botón APLICA AHORA -->
+        <div class="lg:col-span-6">
+          <div class="bg-pure-white mobile-card-compact rounded-3xl p-6 sm:p-9 border border-slate-200/90 shadow-lg">
+            <ul class="space-y-3.5 sm:space-y-4 text-[15.5px] sm:text-[18px] leading-[1.5] font-medium text-celNavy mb-7 sm:mb-8">
+              <li class="flex items-start gap-3">
+                <span class="shrink-0 mt-0.5">🔹</span>
+                <span>Certificación oficial de CEL - Center of Education and Leadership.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="shrink-0 mt-0.5">🔹</span>
+                <span>El aval de FGU - Florida Global University of the United States.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="shrink-0 mt-0.5">🔹</span>
+                <span>Certificación personalizada con tu marca.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="shrink-0 mt-0.5">🔹</span>
+                <span>Plataforma de gestión de certificados para tus alumnos.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="shrink-0 mt-0.5">🔹</span>
+                <span>Verificación digital mediante código QR.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="shrink-0 mt-0.5">🔹</span>
+                <span>Insignias digitales con tecnología Blockchain.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="shrink-0 mt-0.5">🔹</span>
+                <span>Asesoría y acompañamiento personalizado con un Success Manager.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="shrink-0 mt-0.5">🔹</span>
+                <span>Acceso a la comunidad de Partners certificados.</span>
+              </li>
+            </ul>
+
+            <a
+              href="#registro-plazas"
+              class="mobile-btn-compact inline-flex items-center justify-center w-full sm:w-auto px-10 py-4 rounded-xl bg-celAccent hover:brightness-105 text-celNavy font-extrabold text-[15.5px] sm:text-[17px] uppercase tracking-wider shadow-lg transition"
+            >
+              APLICA AHORA
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SECCIÓN 6: CERTIFICA TUS PROGRAMAS CON AVAL UNIVERSITARIO EN MENOS DE 10 DÍAS
+  ====================================================================== -->
+  <section id="pasos" class="bg-pure-white py-14 sm:py-24">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-14">
+
+      <div class="max-w-[860px] mx-auto text-center mb-10 sm:mb-14">
+        <h2 class="mobile-section-title text-[26px] sm:text-[38px] lg:text-[42px] leading-[1.16] font-extrabold text-celNavy">
+          Certifica tus programas con aval universitario en menos de 10 días
+        </h2>
+      </div>
+
+      <!-- 4 Pasos Numerados -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+
+        <!-- Paso 1 -->
+        <div class="bg-light-surface mobile-card-compact rounded-3xl p-6 sm:p-8 border border-slate-200/90 flex flex-col">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="w-10 h-10 rounded-xl bg-celPrimary text-white font-extrabold text-[18px] flex items-center justify-center shrink-0">1</span>
+            <h3 class="text-[20px] sm:text-[22px] font-extrabold text-celNavy">Registro</h3>
+          </div>
+          <p class="text-[15px] sm:text-[16.5px] leading-[1.6] text-slate-700">
+            Completa el formulario y accede al video informativo con los requisitos y beneficios de la certificación.
+          </p>
+        </div>
+
+        <!-- Paso 2 -->
+        <div class="bg-light-surface mobile-card-compact rounded-3xl p-6 sm:p-8 border border-slate-200/90 flex flex-col">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="w-10 h-10 rounded-xl bg-celPrimary text-white font-extrabold text-[18px] flex items-center justify-center shrink-0">2</span>
+            <h3 class="text-[20px] sm:text-[22px] font-extrabold text-celNavy">Aplicación</h3>
+          </div>
+          <p class="text-[15px] sm:text-[16.5px] leading-[1.6] text-slate-700">
+            Envía tu solicitud formal y completa el syllabus académico dentro del portal. Este paso activa la evaluación de tu programa.
+          </p>
+        </div>
+
+        <!-- Paso 3 -->
+        <div class="bg-light-surface mobile-card-compact rounded-3xl p-6 sm:p-8 border border-slate-200/90 flex flex-col">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="w-10 h-10 rounded-xl bg-fguCrimson text-white font-extrabold text-[18px] flex items-center justify-center shrink-0">3</span>
+            <h3 class="text-[20px] sm:text-[22px] font-extrabold text-celNavy">Evaluación</h3>
+          </div>
+          <p class="text-[15px] sm:text-[16.5px] leading-[1.6] text-slate-700">
+            El Comité Académico revisa tu contenido según los estándares CEL–FGU. Si no se aprueba, se devuelve el 100% de la inversión realizada en la aplicación.
+          </p>
+        </div>
+
+        <!-- Paso 4 -->
+        <div class="bg-light-surface mobile-card-compact rounded-3xl p-6 sm:p-8 border border-slate-200/90 flex flex-col">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="w-10 h-10 rounded-xl bg-celNavy text-celAccent font-extrabold text-[18px] flex items-center justify-center shrink-0">4</span>
+            <h3 class="text-[20px] sm:text-[22px] font-extrabold text-celNavy">Implementación</h3>
+          </div>
+          <p class="text-[15px] sm:text-[16.5px] leading-[1.6] text-slate-700">
+            Tu Success Manager te acompañará para integrar logos, manual institucional y sistema de certificación en tu ecosistema digital para que puedas emitir certificados oficiales de inmediato.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SECCIÓN 7: BANNER FINAL "LAS PLAZAS DE EVALUACIÓN SON LIMITADAS" (1440x460)
+  ====================================================================== -->
+  <section
+    id="registro-plazas"
+    class="banner-plazas-bg drop-target relative w-full text-white py-16 sm:py-[84px] flex items-center justify-center"
+    ondragover="onDragOver(event)"
+    ondragleave="onDragLeave(event)"
+    ondrop="onDropFile(event, 'plazas')"
+  >
+    <div id="banner-plazas-section" class="relative z-10 w-full max-w-[820px] mx-auto px-5 sm:px-8 text-center">
+
+      <h2 class="mobile-section-title text-[28px] sm:text-[36px] lg:text-[42px] leading-[1.18] font-extrabold text-white mb-5 sm:mb-6 drop-shadow">
+        Las plazas de evaluación son limitadas
+      </h2>
+
+      <p class="text-[15.5px] sm:text-[19px] leading-[1.62] font-normal text-white/95 mb-4 drop-shadow-sm">
+        Debido a la alta demanda, solo estamos certificando un número reducido de programas por cuatrimestre.
+      </p>
+
+      <p class="text-[15.5px] sm:text-[19px] leading-[1.62] font-normal text-white/95 mb-4 drop-shadow-sm">
+        Anualmente, seleccionamos un número limitado de programas para evaluar si cumplen con los estándares necesarios para recibir nuestra certificación académica internacional.
+      </p>
+
+      <p class="text-[15.5px] sm:text-[19px] leading-[1.62] font-bold text-white mb-7 sm:mb-9 drop-shadow-sm">
+        No todos los aplicantes son aceptados, lo cual garantiza el prestigio y exclusividad de esta credencial.
+      </p>
+
+      <a
+        href="#inicio"
+        class="mobile-btn-compact inline-flex items-center justify-center w-full sm:w-auto px-12 py-4 rounded-2xl bg-celAccent hover:brightness-105 text-celNavy font-extrabold text-[16px] sm:text-[18px] uppercase tracking-wider shadow-[0_14px_32px_rgba(0,0,0,0.32)] transition"
+      >
+        REGÍSTRATE
+      </a>
+
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SECCIÓN 8: FOOTER INSTITUCIONAL AZUL MARINO (#0C1226)
+  ====================================================================== -->
+  <footer class="w-full bg-celNavy text-white py-12 sm:py-16">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-14">
+
+      <div class="text-center pb-8 sm:pb-10 border-b border-white/15">
+        <p class="text-[18px] sm:text-[24px] leading-[1.35] font-extrabold text-white">
+          Eleva tu autoridad. Multiplica tu valor. Certifica tu curso con respaldo universitario internacional.
+        </p>
+      </div>
+
+      <div class="pt-8 sm:pt-10 flex flex-col sm:flex-row items-center justify-between gap-6">
+        <!-- Logos Horizontales -->
+        <div class="flex flex-wrap items-center justify-center gap-4 sm:gap-6">
+          <!-- Logo CEL Blanco Horizontal -->
+          <div
+            class="drop-target flex items-center cursor-pointer"
+            title="Haz clic o arrastra CEL_Leadership_blanco_horizontal.png"
+            onclick="openPicker('file-cel-blanco')"
+            ondragover="onDragOver(event)"
+            ondragleave="onDragLeave(event)"
+            ondrop="onDropFile(event, 'cel-blanco')"
+          >
+            <img
+              id="img-cel-blanco"
+              src="CEL_Leadership_blanco_horizontal.png"
+              alt="CEL - Center of Education and Leadership"
+              class="h-9 sm:h-11 w-auto object-contain"
+              onerror="this.classList.add('hidden'); document.getElementById('fb-cel-blanco').classList.remove('hidden');"
+            />
+            <span id="fb-cel-blanco" class="hidden font-extrabold text-white text-lg">CEL</span>
+          </div>
+
+          <!-- Logo FGU Horizontal dentro de pastilla blanca redondeada -->
+          <div
+            class="drop-target bg-pure-white rounded-xl px-4 py-2 flex items-center justify-center shadow-md cursor-pointer"
+            title="Haz clic o arrastra FGU_kit de marca_RGB_Mesa de trabajo 1 copia 2.png"
+            onclick="openPicker('file-fgu')"
+            ondragover="onDragOver(event)"
+            ondragleave="onDragLeave(event)"
+            ondrop="onDropFile(event, 'fgu')"
+          >
+            <img
+              id="img-fgu-footer"
+              src="FGU_kit de marca_RGB_Mesa de trabajo 1 copia 2.png"
+              alt="Florida Global University"
+              class="h-8 sm:h-10 w-auto object-contain"
+              onerror="this.classList.add('hidden'); document.getElementById('fb-fgu-footer').classList.remove('hidden');"
+            />
+            <span id="fb-fgu-footer" class="hidden font-extrabold text-fguCrimson text-xs uppercase">Florida Global University</span>
+          </div>
+        </div>
+
+        <p class="text-[12.5px] sm:text-[13.5px] text-slate-300 text-center sm:text-right">
+          © Center of Education and Leadership (CEL) &amp; Florida Global University. Todos los derechos reservados.
+        </p>
+      </div>
+
+    </div>
+  </footer>
+
+  <script>
+    function openPicker(inputId) {
+      if (document.body.classList.contains('capture-mode')) return;
+      const input = document.getElementById(inputId);
+      if (input) input.click();
+    }
+
+    function applyAssetDataUrl(slot, url) {
+      if (!url) return;
+
+      if (slot === 'cel-color') {
+        const img = document.getElementById('img-cel-color');
+        const fb = document.getElementById('fb-cel-color');
+        if (img) { img.src = url; img.classList.remove('hidden'); }
+        if (fb) fb.classList.add('hidden');
+      } else if (slot === 'cel-blanco') {
+        const img = document.getElementById('img-cel-blanco');
+        const fb = document.getElementById('fb-cel-blanco');
+        if (img) { img.src = url; img.classList.remove('hidden'); }
+        if (fb) fb.classList.add('hidden');
+      } else if (slot === 'fgu') {
+        ['header', 'footer'].forEach((pos) => {
+          const img = document.getElementById('img-fgu-' + pos);
+          const fb = document.getElementById('fb-fgu-' + pos);
+          if (img) { img.src = url; img.classList.remove('hidden'); }
+          if (fb) fb.classList.add('hidden');
+        });
+      } else if (slot === 'hero') {
+        const el = document.getElementById('hero-section');
+        if (el) {
+          el.style.backgroundImage = `linear-gradient(135deg, rgba(12, 18, 38, 0.90) 0%, rgba(0, 24, 192, 0.84) 55%, rgba(12, 18, 38, 0.92) 100%), url('${url}')`;
+        }
+      } else if (slot.startsWith('aliado-')) {
+        const num = slot.split('-')[1];
+        const img = document.getElementById('img-aliado-' + num);
+        const fb = document.getElementById('fb-aliado-' + num);
+        if (img) { img.src = url; img.classList.remove('hidden'); }
+        if (fb) fb.classList.add('hidden');
+      } else if (slot === 'oportunidad') {
+        const el = document.getElementById('oportunidad-section');
+        if (el) {
+          el.style.backgroundImage = `linear-gradient(180deg, rgba(244, 246, 251, 0.14) 0%, rgba(12, 18, 38, 0.18) 100%), url('${url}')`;
+        }
+      } else if (slot === 'certificado') {
+        const img = document.getElementById('img-certificado');
+        const fb = document.getElementById('fb-certificado');
+        if (img) { img.src = url; img.classList.remove('hidden'); }
+        if (fb) fb.classList.add('hidden');
+      } else if (slot === 'plazas') {
+        const el = document.getElementById('registro-plazas');
+        if (el) {
+          el.style.backgroundImage = `linear-gradient(180deg, rgba(12, 18, 38, 0.22) 0%, rgba(12, 18, 38, 0.28) 100%), url('${url}'), linear-gradient(90deg, #0018C0 0%, #840B36 100%)`;
+        }
+      }
+    }
+
+    function readAndApplyFile(file, slot) {
+      if (!file || !file.type.startsWith('image/')) return;
+      const reader = new FileReader();
+      reader.onload = (e) => applyAssetDataUrl(slot, e.target.result);
+      reader.readAsDataURL(file);
+    }
+
+    function handleFileInput(inputEl, slot) {
+      if (inputEl && inputEl.files && inputEl.files[0]) {
+        readAndApplyFile(inputEl.files[0], slot);
+      }
+    }
+
+    function onDragOver(e) {
+      e.preventDefault();
+      e.stopPropagation();
+      if (!document.body.classList.contains('capture-mode')) {
+        e.currentTarget.classList.add('drag-over');
+      }
+    }
+
+    function onDragLeave(e) {
+      e.preventDefault();
+      e.stopPropagation();
+      e.currentTarget.classList.remove('drag-over');
+    }
+
+    function onDropFile(e, slot) {
+      e.preventDefault();
+      e.stopPropagation();
+      e.currentTarget.classList.remove('drag-over');
+      if (document.body.classList.contains('capture-mode')) return;
+      const files = e.dataTransfer && e.dataTransfer.files;
+      if (files && files[0]) {
+        readAndApplyFile(files[0], slot);
+      }
+    }
+
+    function toggleCaptureMode() {
+      document.body.classList.toggle('capture-mode');
+    }
+
+    function handleHeroForm(e) {
+      e.preventDefault();
+      const msg = document.getElementById('hero-form-msg');
+      if (msg) msg.classList.remove('hidden');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      const tag = document.activeElement && document.activeElement.tagName;
+      if (e.key.toLowerCase() === 'h' && tag !== 'INPUT' && tag !== 'TEXTAREA') {
+        toggleCaptureMode();
+      }
+    });
+  </script>
+</body>
+</html>
