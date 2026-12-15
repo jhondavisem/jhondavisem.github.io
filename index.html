@@ -695,14 +695,14 @@
         <button onclick="filterProjects('all')" data-filter="all" class="filter-link active text-sm font-medium text-obsidian whitespace-nowrap transition-colors">
           Todos
         </button>
-        <button onclick="filterProjects('single')" data-filter="single" class="filter-link text-sm font-medium text-sageMuted hover:text-obsidian whitespace-nowrap transition-colors">
-          Piezas Gráficas
-        </button>
         <button onclick="filterProjects('carousel')" data-filter="carousel" class="filter-link text-sm font-medium text-sageMuted hover:text-obsidian whitespace-nowrap transition-colors">
           Carruseles
         </button>
         <button onclick="filterProjects('reels')" data-filter="reels" class="filter-link text-sm font-medium text-sageMuted hover:text-obsidian whitespace-nowrap transition-colors">
           Reels &amp; Vertical
+        </button>
+        <button onclick="filterProjects('single')" data-filter="single" class="filter-link text-sm font-medium text-sageMuted hover:text-obsidian whitespace-nowrap transition-colors">
+          Piezas Gráficas
         </button>
         <button onclick="filterProjects('logos')" data-filter="logos" class="filter-link text-sm font-medium text-sageMuted hover:text-obsidian whitespace-nowrap transition-colors">
           Logos Animados
@@ -1582,6 +1582,40 @@
 
       // --- CARRUSELES (CAROUSEL) ---
       {
+        id: 'alejandro-cocacola-carousel',
+        title: 'Caso de Estudio: Coca-Cola — Branding & Estrategia',
+        client: 'Carrusel Educativo · Marca Personal',
+        category: 'carousel',
+        categoryLabel: 'Carruseles',
+        year: '2026',
+        description: 'Carrusel narrativo de 6 láminas sobre evolución de marca, posicionamiento emocional y adaptabilidad visual diseñado para maximizar guardados y lecturas en Instagram.',
+        type: 'carousel',
+        slides: [
+          { src: '2. Carruseles/Cocacóla - Alejandro Castillo/Alejandro-Cocacóla-carousel (1).jpg', caption: 'Portada · ¿Cómo una marca de más de 100 años sigue siendo #1?' },
+          { src: '2. Carruseles/Cocacóla - Alejandro Castillo/Alejandro-Cocacóla-carousel (2).jpg', caption: 'Posicionamiento Emocional' },
+          { src: '2. Carruseles/Cocacóla - Alejandro Castillo/Alejandro-Cocacóla-carousel (3).jpg', caption: 'Escucha Activa del Mercado' },
+          { src: '2. Carruseles/Cocacóla - Alejandro Castillo/Alejandro-Cocacóla-carousel (4).jpg', caption: 'Diversificación sin Perder el Foco' },
+          { src: '2. Carruseles/Cocacóla - Alejandro Castillo/Alejandro-Cocacóla-carousel (5).jpg', caption: 'Evolución Constante en Imagen y Canales' },
+          { src: '2. Carruseles/Cocacóla - Alejandro Castillo/Alejandro-Cocacóla-carousel (6).jpg', caption: 'Conclusión y Llamado a la Acción' }
+        ]
+      },
+      {
+        id: 'spiderman-carillas-carousel',
+        title: 'Carillas Dentales — Estética & Sonrisa',
+        client: 'Carrusel Continuo · Odontología Estética',
+        category: 'carousel',
+        categoryLabel: 'Carruseles',
+        year: '2026',
+        description: 'Carrusel de 4 láminas unidas por un hilo visual continuo, comparando cerámica vs. resina con estética oscura de alto contraste.',
+        type: 'carousel',
+        slides: [
+          { src: '2. Carruseles/Spiderman Carillas Carrousel - Frenemy/Spiderman-carillas-carousel (1).jpg', caption: 'Portada · Carillas Estéticas' },
+          { src: '2. Carruseles/Spiderman Carillas Carrousel - Frenemy/Spiderman-carillas-carousel (2).jpg', caption: 'Transición Visual' },
+          { src: '2. Carruseles/Spiderman Carillas Carrousel - Frenemy/Spiderman-carillas-carousel (3).jpg', caption: 'Comparativa: Cerámica vs. Resina' },
+          { src: '2. Carruseles/Spiderman Carillas Carrousel - Frenemy/Spiderman-carillas-carousel (4).jpg', caption: 'Cierre · Comenta Sonrisa' }
+        ]
+      },
+      {
         id: 'passat-vr6-carousel',
         title: 'Passat GLX VR6 — Powered by Schrick',
         client: 'Carrusel Editorial · Gráfica Textil & Mockups',
@@ -1620,24 +1654,6 @@
         ]
       },
       {
-        id: 'alejandro-cocacola-carousel',
-        title: 'Caso de Estudio: Coca-Cola — Branding & Estrategia',
-        client: 'Carrusel Educativo · Marca Personal',
-        category: 'carousel',
-        categoryLabel: 'Carruseles',
-        year: '2026',
-        description: 'Carrusel narrativo de 6 láminas sobre evolución de marca, posicionamiento emocional y adaptabilidad visual diseñado para maximizar guardados y lecturas en Instagram.',
-        type: 'carousel',
-        slides: [
-          { src: '2. Carruseles/Cocacóla - Alejandro Castillo/Alejandro-Cocacóla-carousel (1).jpg', caption: 'Portada · ¿Cómo una marca de más de 100 años sigue siendo #1?' },
-          { src: '2. Carruseles/Cocacóla - Alejandro Castillo/Alejandro-Cocacóla-carousel (2).jpg', caption: 'Posicionamiento Emocional' },
-          { src: '2. Carruseles/Cocacóla - Alejandro Castillo/Alejandro-Cocacóla-carousel (3).jpg', caption: 'Escucha Activa del Mercado' },
-          { src: '2. Carruseles/Cocacóla - Alejandro Castillo/Alejandro-Cocacóla-carousel (4).jpg', caption: 'Diversificación sin Perder el Foco' },
-          { src: '2. Carruseles/Cocacóla - Alejandro Castillo/Alejandro-Cocacóla-carousel (5).jpg', caption: 'Evolución Constante en Imagen y Canales' },
-          { src: '2. Carruseles/Cocacóla - Alejandro Castillo/Alejandro-Cocacóla-carousel (6).jpg', caption: 'Conclusión y Llamado a la Acción' }
-        ]
-      },
-      {
         id: 'spiderman-botox-carousel',
         title: 'Campaña Creativa · Clínica Apoquindo (Mixto)',
         client: 'Carrusel Mixto (Foto + Video) · Salud & Estética',
@@ -1670,22 +1686,6 @@
           { src: '2. Carruseles/Mundial de BOTOX - Frenemy/Mundial-de-botox-carousel (5).jpg', caption: 'Señales Clave a Evaluar' },
           { src: '2. Carruseles/Mundial de BOTOX - Frenemy/Mundial-de-botox-carousel (6).jpg', caption: 'Beneficios y Aplicación Natural' },
           { src: '2. Carruseles/Mundial de BOTOX - Frenemy/Mundial-de-botox-carousel (7).jpg', caption: 'Cierre · Agenda tu Evaluación' }
-        ]
-      },
-      {
-        id: 'spiderman-carillas-carousel',
-        title: 'Carillas Dentales — Estética & Sonrisa',
-        client: 'Carrusel Continuo · Odontología Estética',
-        category: 'carousel',
-        categoryLabel: 'Carruseles',
-        year: '2026',
-        description: 'Carrusel de 4 láminas unidas por un hilo visual continuo, comparando cerámica vs. resina con estética oscura de alto contraste.',
-        type: 'carousel',
-        slides: [
-          { src: '2. Carruseles/Spiderman Carillas Carrousel - Frenemy/Spiderman-carillas-carousel (1).jpg', caption: 'Portada · Carillas Estéticas' },
-          { src: '2. Carruseles/Spiderman Carillas Carrousel - Frenemy/Spiderman-carillas-carousel (2).jpg', caption: 'Transición Visual' },
-          { src: '2. Carruseles/Spiderman Carillas Carrousel - Frenemy/Spiderman-carillas-carousel (3).jpg', caption: 'Comparativa: Cerámica vs. Resina' },
-          { src: '2. Carruseles/Spiderman Carillas Carrousel - Frenemy/Spiderman-carillas-carousel (4).jpg', caption: 'Cierre · Comenta Sonrisa' }
         ]
       },
 
@@ -1875,9 +1875,9 @@
     ];
 
     const CATEGORY_GROUPS = [
-      { key: 'single', label: 'Piezas Gráficas', subtitle: 'Fotomontaje comercial & Key Visuals' },
       { key: 'carousel', label: 'Carruseles', subtitle: 'Series editoriales 4:5 para redes sociales' },
       { key: 'reels', label: 'Reels & Vertical', subtitle: 'Edición dinámica 9:16 de alto impacto' },
+      { key: 'single', label: 'Piezas Gráficas', subtitle: 'Fotomontaje comercial & Key Visuals' },
       { key: 'logos', label: 'Logos Animados', subtitle: 'Identidad en movimiento 2D · Bucle 1:1' },
       { key: 'web', label: 'Diseño Web', subtitle: 'Landing pages institucionales y comerciales' }
     ];
@@ -2149,32 +2149,48 @@
 
       if (item.type === 'local-video' && item.videoSrc) {
         return `
-          <div class="relative w-full h-full bg-[#161615]">
+          <div class="relative w-full h-full bg-[#161615] overflow-hidden">
+            <!-- Portada editorial de respaldo mientras carga el fotograma del video -->
+            <div class="signature-grid absolute inset-0 bg-gradient-to-br from-[#1F211B] via-[#151615] to-[#0B0C0B] flex flex-col justify-between p-5 sm:p-6 pointer-events-none">
+              <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-limeBrand animate-dot-pulse"></span>
+                <span class="text-[10px] font-mono tracking-widest text-limeBrand/90 uppercase">PREVIEW · 9:16</span>
+              </div>
+              <div class="my-auto pr-2">
+                <p class="font-display text-base sm:text-xl font-bold text-obsidian leading-snug line-clamp-3">${item.title}</p>
+                <p class="text-[11px] sm:text-xs text-sageMuted mt-1.5 line-clamp-2">${item.client}</p>
+              </div>
+              <div class="flex items-center justify-between text-[10px] font-mono text-sageMuted/80 border-t border-white/10 pt-2.5">
+                <span>HD VERTICAL</span>
+                <span class="text-emeraldBrand">● MP4</span>
+              </div>
+            </div>
+
+            <!-- Video buscando fotograma real en el segundo 0.8 (evita cuadros negros/blancos de fade-in inicial) -->
             <video
-              src="${item.videoSrc}"
+              src="${item.videoSrc}#t=0.8"
               muted
               loop
               playsinline
-              preload="metadata"
+              preload="auto"
+              onloadedmetadata="try { if (this.duration > 1.2) this.currentTime = 0.8; } catch(e) {}"
+              onloadeddata="this.style.opacity='1';"
               onmouseenter="this.play().catch(()=>{})"
               onmouseleave="this.pause()"
-              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-              class="work-media w-full h-full object-cover"
+              onerror="this.style.display='none';"
+              style="opacity: 0; transition: opacity 0.35s ease;"
+              class="work-media relative z-10 w-full h-full object-cover"
             ></video>
-            <div style="display:none;" class="signature-grid w-full h-full flex-col justify-between p-7">
-              <span class="text-[11px] font-mono text-emeraldBrand">REEL 9:16</span>
-              <div>
-                <p class="font-display text-2xl font-bold text-obsidian">${item.title}</p>
-                <p class="text-xs text-sageMuted mt-1">${item.client}</p>
-              </div>
-              <span class="text-[11px] font-mono text-sageMuted">JHONDAVIS.SITE</span>
-            </div>
-            <div class="absolute inset-0 flex items-center justify-center bg-black/20 group-hover:bg-black/10 transition-colors pointer-events-none">
-              <div class="w-12 h-12 rounded-full bg-ivory/95 text-canvas flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+
+            <div class="absolute inset-0 z-20 bg-gradient-to-t from-black/70 via-black/15 to-black/25 group-hover:from-black/50 transition-colors pointer-events-none"></div>
+
+            <div class="absolute inset-0 z-20 flex items-center justify-center pointer-events-none">
+              <div class="w-12 h-12 rounded-full bg-ivory/95 text-canvas flex items-center justify-center shadow-[0_10px_28px_rgba(0,0,0,0.65)] group-hover:scale-110 transition-transform">
                 <i data-lucide="play" class="w-4 h-4 fill-current ml-0.5"></i>
               </div>
             </div>
-            <span class="absolute top-3.5 right-3.5 px-2.5 py-1 rounded-full bg-black/75 backdrop-blur-md border border-white/10 text-[10px] font-semibold text-emeraldBrand uppercase tracking-wider pointer-events-none">
+
+            <span class="absolute top-3.5 right-3.5 z-20 px-2.5 py-1 rounded-full bg-black/75 backdrop-blur-md border border-white/10 text-[10px] font-semibold text-emeraldBrand uppercase tracking-wider pointer-events-none">
               Reel 9:16
             </span>
           </div>
