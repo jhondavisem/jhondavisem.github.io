@@ -2058,6 +2058,8 @@
               <img
                 src="${slide.src}"
                 alt="${slide.caption}"
+                loading="${idx === 0 ? 'eager' : 'lazy'}"
+                decoding="async"
                 draggable="false"
                 oncontextmenu="return false;"
                 ondragstart="return false;"
@@ -2117,7 +2119,7 @@
         const fallback = createFallbackDataUri(item.title, item.client, 1);
         return `
           <div oncontextmenu="return false;" ondragstart="return false;" class="relative w-full h-full">
-            <img src="${item.imageUrl}" alt="${item.title}" draggable="false" oncontextmenu="return false;" ondragstart="return false;" onerror="this.onerror=null;this.src='${fallback}';" class="protected-media work-media w-full h-full object-cover pointer-events-none" />
+            <img src="${item.imageUrl}" alt="${item.title}" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false;" ondragstart="return false;" onerror="this.onerror=null;this.src='${fallback}';" class="protected-media work-media w-full h-full object-cover pointer-events-none" />
           </div>
         `;
       }
@@ -2387,67 +2389,67 @@
         </article>
       `;
     }
-
-    // Renderizar cuadrícula filtrada (en 'Todos', hileras compactas de 3 en 3 en móvil con apertura táctil directa)
+    // Renderizar cuadrícula filtrada de forma instantánea sin bloqueos de opacidad
     function renderGallery(filter = 'all') {
       const grid = document.getElementById('portfolio-grid');
-      grid.style.opacity = '0';
 
-      setTimeout(() => {
-        if (filter === 'all') {
-          grid.className = 'flex flex-col gap-10 md:gap-16 transition-opacity duration-300';
-          grid.innerHTML = CATEGORY_GROUPS.map((group) => {
-            const items = portfolioItems.filter((item) => item.category === group.key);
-            if (!items.length) return '';
+      if (filter === 'all') {
+        grid.className = 'flex flex-col gap-10 md:gap-16';
+        grid.innerHTML = CATEGORY_GROUPS.map((group) => {
+          const items = portfolioItems.filter((item) => item.category === group.key);
+          if (!items.length) return '';
 
-            const isWebGroup = group.key === 'web';
-            const innerGridClass = isWebGroup
-              ? 'grid grid-cols-2 md:grid-cols-4 gap-3.5 sm:gap-5 md:gap-6'
-              : 'grid grid-cols-2 md:grid-cols-2 gap-3.5 sm:gap-5 md:gap-x-8 md:gap-y-14';
-            const countLabel = String(items.length).padStart(2, '0') + (items.length === 1 ? ' PIEZA' : ' PIEZAS');
+          const isWebGroup = group.key === 'web';
+          const innerGridClass = isWebGroup
+            ? 'grid grid-cols-2 md:grid-cols-4 gap-3.5 sm:gap-5 md:gap-6'
+            : 'grid grid-cols-2 md:grid-cols-2 gap-3.5 sm:gap-5 md:gap-x-8 md:gap-y-14';
+          const countLabel = String(items.length).padStart(2, '0') + (items.length === 1 ? ' PIEZA' : ' PIEZAS');
 
-            return `
-              <section class="w-full">
-                <!-- Separador editorial de categoría -->
-                <div class="flex items-center gap-3 md:gap-4 mb-4 md:mb-8">
-                  <div class="flex items-center gap-2 md:gap-2.5 shrink-0">
-                    <span class="w-2 h-2 rounded-full bg-limeBrand"></span>
-                    <h3 class="font-display text-sm sm:text-base md:text-lg font-bold tracking-tight text-obsidian">
-                      ${group.label}
-                    </h3>
-                  </div>
-                  <div class="h-[1px] flex-1 bg-hairline"></div>
-                  <div class="flex items-center gap-2.5 shrink-0 text-xs">
-                    <span class="hidden md:inline text-sageMuted">${group.subtitle}</span>
-                    <span class="hidden md:inline text-hairline">·</span>
-                    <span class="font-mono text-[11px] font-semibold tracking-wider text-limeBrand/90">${countLabel}</span>
-                  </div>
+          return `
+            <section class="w-full">
+              <!-- Separador editorial de categoría -->
+              <div class="flex items-center gap-3 md:gap-4 mb-4 md:mb-8">
+                <div class="flex items-center gap-2 md:gap-2.5 shrink-0">
+                  <span class="w-2 h-2 rounded-full bg-limeBrand"></span>
+                  <h3 class="font-display text-sm sm:text-base md:text-lg font-bold tracking-tight text-obsidian">
+                    ${group.label}
+                  </h3>
                 </div>
-
-                <div class="${innerGridClass}">
-                  ${items.map((item, idx) => buildProjectCardHtml(item, idx, true)).join('')}
+                <div class="h-[1px] flex-1 bg-hairline"></div>
+                <div class="flex items-center gap-2.5 shrink-0 text-xs">
+                  <span class="hidden md:inline text-sageMuted">${group.subtitle}</span>
+                  <span class="hidden md:inline text-hairline">·</span>
+                  <span class="font-mono text-[11px] font-semibold tracking-wider text-limeBrand/90">${countLabel}</span>
                 </div>
-              </section>
-            `;
-          }).join('');
-        } else {
-          const filtered = portfolioItems.filter((item) => item.category === filter);
-          const isWebFilter = filter === 'web';
-          grid.className = isWebFilter
-            ? 'grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-5 sm:gap-6 transition-opacity duration-300'
-            : 'grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-14 transition-opacity duration-300';
+              </div>
 
-          grid.innerHTML = filtered
-            .map((item, idx) => buildProjectCardHtml(item, idx, false))
-            .join('');
-        }
+              <div class="${innerGridClass}">
+                ${items.map((item, idx) => buildProjectCardHtml(item, idx, true)).join('')}
+              </div>
+            </section>
+          `;
+        }).join('');
+      } else {
+        const filtered = portfolioItems.filter((item) => item.category === filter);
+        const isWebFilter = filter === 'web';
+        grid.className = isWebFilter
+          ? 'grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-5 sm:gap-6'
+          : 'grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-14';
 
-        grid.style.opacity = '1';
-        safeRenderIcons();
-        bindInteractiveCards();
-        initCarouselMouseDrag();
-        observeScrollReveals();
-      }, 140);
+        grid.innerHTML = filtered
+          .map((item, idx) => buildProjectCardHtml(item, idx, false))
+          .join('');
+      }
+
+      // Hacer visibles las tarjetas de inmediato al filtrar para evitar pantallas en negro
+      grid.style.opacity = '1';
+      grid.querySelectorAll('.reveal-on-scroll').forEach((card) => {
+        card.classList.add('is-visible');
+      });
+
+      safeRenderIcons();
+      bindInteractiveCards();
+      initCarouselMouseDrag();
     }
 
     // Cambiar filtro activo en la barra de navegación del portafolio
