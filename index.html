@@ -2300,24 +2300,7 @@
           `;
         }
 
-        const compactPreviewHtml = item.type === 'carousel'
-          ? `
-            <div oncontextmenu="return false;" ondragstart="return false;" class="relative w-full h-full bg-black">
-              <img
-                src="${item.slides[0].src || ''}"
-                alt="${item.title}"
-                draggable="false"
-                oncontextmenu="return false;"
-                ondragstart="return false;"
-                onerror="this.onerror=null;this.src='${createFallbackDataUri(item.title, item.client, 1)}';"
-                class="protected-media work-media w-full h-full object-cover pointer-events-none"
-              />
-              <span class="absolute top-1.5 right-1.5 md:top-3 md:right-3 px-1.5 py-0.5 md:px-2.5 md:py-1 rounded-full bg-black/75 backdrop-blur-md border border-white/10 text-[9px] md:text-[11px] font-semibold text-white pointer-events-none">
-                1/${item.slides.length}
-              </span>
-            </div>
-          `
-          : renderVisualPreview(item);
+        const compactPreviewHtml = renderVisualPreview(item);
 
         return `
           <article
