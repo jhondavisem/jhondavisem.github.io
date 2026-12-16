@@ -6,6 +6,10 @@
   <title>Jhon Davis — Diseño Gráfico, Video & Animación 2D</title>
   <link rel="icon" type="image/png" href="icon_JD-banner.png" />
 
+  <!-- Preload de recursos críticos visibles al instante -->
+  <link rel="preload" as="image" href="icon_JD-banner.png" />
+  <link rel="preload" as="image" href="Banner web1.jpg" />
+
   <!-- Tipografías editoriales minimalistas -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -14,8 +18,8 @@
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Iconos Lucide -->
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Iconos Lucide (con defer para no bloquear el primer pintado) -->
+  <script defer src="https://unpkg.com/lucide@latest"></script>
 
   <script>
     tailwind.config = {
@@ -132,13 +136,12 @@
     /* Botones e isotipo magnéticos */
     .magnetic-el {
       transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, background-color 0.25s ease;
-      will-change: transform;
     }
 
     /* Escena orbital del Hero */
     @keyframes spinSlow {
-      from { transform: translate(-50%, -50%) rotate(0deg); }
-      to { transform: translate(-50%, -50%) rotate(360deg); }
+      from { transform: translate3d(-50%, -50%, 0) rotate(0deg); }
+      to { transform: translate3d(-50%, -50%, 0) rotate(360deg); }
     }
     .orbit-ring-spin {
       animation: spinSlow 46s linear infinite;
@@ -164,11 +167,62 @@
     }
 
     .orbit-chip {
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.09);
       transition: border-color 0.25s ease, box-shadow 0.25s ease;
       user-select: none;
+    }
+    .orbit-chip:hover {
+      border-color: rgba(178, 215, 21, 0.6);
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.78), 0 0 20px rgba(178, 215, 21, 0.14);
+    }
+
+    /* Tarjeta 3D inclinable y arrastrable en el Hero */
+    .hero-tilt-wrapper {
+      perspective: 1100px;
+    }
+    .hero-tilt-card {
+      transform-style: preserve-3d;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+    }
+    .hero-tilt-card.is-returning {
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+    }
+
+    /* Cinta continua (Marquee) de especialidades */
+    @keyframes marqueeScroll {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 32s linear infinite;
+    }
+
+    /* Fondo negro puro inmune a inversión de color en navegadores móviles para icon_JD-banner.png */
+    .jd-logo-black-box {
+      background: #000000 !important;
+      background-color: #000000 !important;
+      color-scheme: dark only;
+    }
+
+    /* Renderizado diferido para secciones inferiores (ahorra CPU sin aceleración por hardware) */
+    #sobre-mi, #contacto {
+      content-visibility: auto;
+      contain-intrinsic-size: 600px;
+    }
+
+    /* Efecto de televisor antiguo / monitor CRT ligero */
+    @keyframes crtFlicker {
+      0%, 100% { opacity: 0.96; }
+      50% { opacity: 0.92; }
+    }
+
+    @keyframes crtScanBeam {
+      0% { transform: translate3d(0, -120%, 0); }
+      100% { transform: translate3d(0, 420%, 0); }
     }
     .orbit-chip:hover {
       border-color: rgba(178, 215, 21, 0.6);
@@ -272,7 +326,6 @@
       display: flex;
       width: max-content;
       animation: aboutLogosMarquee 44s linear infinite;
-      will-change: transform;
     }
     .about-logos-mask {
       -webkit-mask-image: linear-gradient(
@@ -308,43 +361,44 @@
       }
       55% {
         opacity: 1;
-        filter: blur(3px);
+    /* Transición de cámara rápida hacia abajo + Apertura de Laptop 3D (sin blur costoso para CPU) */
+    @keyframes cameraWarpDown {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, 56vh, 0) scale(0.95);
       }
       100% {
         opacity: 1;
         transform: translate3d(0, 0, 0) scale(1);
-        filter: blur(0px);
       }
     }
     @keyframes cameraWarpUp {
       0% {
         opacity: 1;
         transform: translate3d(0, 0, 0) scale(1);
-        filter: blur(0px);
       }
       100% {
         opacity: 0;
-        transform: translate3d(0, 68vh, 0) scale(0.94);
-        filter: blur(12px);
+        transform: translate3d(0, 56vh, 0) scale(0.95);
       }
     }
     @keyframes speedStreaks {
-      0% { opacity: 0; transform: translateY(35%) scaleY(1.4); }
+      0% { opacity: 0; transform: translate3d(0, 35%, 0) scaleY(1.3); }
       40% { opacity: 0.85; }
-      100% { opacity: 0; transform: translateY(-45%) scaleY(1); }
+      100% { opacity: 0; transform: translate3d(0, -45%, 0) scaleY(1); }
     }
 
     .web-stage-overlay {
       perspective: 2200px;
     }
     .web-stage-camera.entering {
-      animation: cameraWarpDown 0.72s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: cameraWarpDown 0.58s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
     .web-stage-camera.leaving {
-      animation: cameraWarpUp 0.52s cubic-bezier(0.55, 0, 0.85, 0.35) forwards;
+      animation: cameraWarpUp 0.44s cubic-bezier(0.55, 0, 0.85, 0.35) forwards;
     }
     .speed-lines-layer.active {
-      animation: speedStreaks 0.68s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: speedStreaks 0.58s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
     /* Tapa de la laptop en perspectiva 3D */
@@ -354,8 +408,7 @@
     .laptop-lid {
       transform-origin: bottom center;
       transform: rotateX(-86deg);
-      transition: transform 0.95s cubic-bezier(0.19, 1, 0.22, 1) 0.32s;
-      will-change: transform;
+      transition: transform 0.8s cubic-bezier(0.19, 1, 0.22, 1) 0.24s;
     }
     .laptop-assembly.is-open .laptop-lid {
       transform: rotateX(0deg);
@@ -395,7 +448,6 @@
     /* Tarjetas de proyectos con tilt 3D e iluminación radial verde en el borde */
     .work-card {
       transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-      will-change: transform;
     }
     .work-card:hover .work-media {
       transform: scale(1.022);
@@ -458,8 +510,8 @@
 
     /* Aparición suave al hacer scroll */
     .reveal-on-scroll {
-      opacity: 0;
-      transform: translateY(18px);
+      opacity: 1;
+      transform: translateY(0);
       transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .reveal-on-scroll.is-visible {
@@ -2009,10 +2061,11 @@
         <div class="w-[230px] h-[230px] sm:w-[275px] sm:h-[275px] lg:w-[310px] lg:h-[310px] aspect-square shrink-0 rounded-[28px] overflow-hidden border border-white/15 bg-surface/75 shadow-[0_18px_45px_rgba(0,0,0,0.85)] relative">
           <video
             src="${logo.videoSrc}"
-            autoplay
             loop
             muted
             playsinline
+            preload="none"
+            data-auto-pause="true"
             disablepictureinpicture
             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
             class="w-full h-full object-cover rounded-[28px] pointer-events-none select-none"
@@ -2023,6 +2076,8 @@
           </div>
         </div>
       `).join('');
+
+      observeAutoPauseVideos();
     }
 
     // Respaldo SVG elegante en caso de que no exista un archivo multimedia local
@@ -2195,10 +2250,11 @@
           <div class="relative w-full h-full bg-[#161615] flex items-center justify-center">
             <video
               src="${item.videoSrc}"
-              autoplay
               loop
               muted
               playsinline
+              preload="metadata"
+              data-auto-pause="true"
               disablepictureinpicture
               controlslist="nodownload nofullscreen noremoteplayback"
               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
@@ -2489,6 +2545,7 @@
       safeRenderIcons();
       bindInteractiveCards();
       initCarouselMouseDrag();
+      observeAutoPauseVideos();
     }
 
     // Cambiar filtro activo en la barra de navegación del portafolio
@@ -3014,23 +3071,59 @@
       });
     }
 
-    // Parallax para elementos flotantes de la sección #sobre-mi
+    // Parallax y reproducción inteligente: pausa videos fuera de pantalla para liberar CPU/GPU
+    let videoVisibilityObserver = null;
+    function observeAutoPauseVideos() {
+      const videos = document.querySelectorAll('video[data-auto-pause="true"], #hero-showreel-card video');
+      if (!videos.length) return;
+
+      if (!('IntersectionObserver' in window)) {
+        videos.forEach((v) => v.play().catch(() => {}));
+        return;
+      }
+
+      if (!videoVisibilityObserver) {
+        videoVisibilityObserver = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            const vid = entry.target;
+            if (entry.isIntersecting) {
+              vid.play().catch(() => {});
+            } else {
+              vid.pause();
+            }
+          });
+        }, { rootMargin: '120px 0px 120px 0px', threshold: 0.05 });
+      }
+
+      videos.forEach((v) => {
+        if (v.dataset.visibilityObserved === 'true') return;
+        v.dataset.visibilityObserved = 'true';
+        videoVisibilityObserver.observe(v);
+      });
+    }
+
+    // Parallax para elementos flotantes de la sección #sobre-mi (optimizado con requestAnimationFrame)
     function initAboutOrbitParallax() {
       const stage = document.getElementById('about-orbit-stage');
       const items = document.querySelectorAll('.about-parallax');
       if (!stage || !items.length || !window.matchMedia('(pointer: fine)').matches) return;
 
+      let rafId = null;
       stage.addEventListener('mousemove', (e) => {
-        const rect = stage.getBoundingClientRect();
-        const nx = (e.clientX - rect.left) / rect.width - 0.5;
-        const ny = (e.clientY - rect.top) / rect.height - 0.5;
+        if (rafId) return;
+        rafId = requestAnimationFrame(() => {
+          const rect = stage.getBoundingClientRect();
+          const nx = (e.clientX - rect.left) / rect.width - 0.5;
+          const ny = (e.clientY - rect.top) / rect.height - 0.5;
 
-        items.forEach((item) => {
-          if (item.dataset.dragging === 'true') return;
-          const depth = parseFloat(item.dataset.aboutParallax || '16');
-          const baseX = parseFloat(item.dataset.offsetX || '0');
-          const baseY = parseFloat(item.dataset.offsetY || '0');
-          item.style.transform = `translate3d(${baseX + nx * depth}px, ${baseY + ny * depth}px, 0)`;
+          items.forEach((item) => {
+            if (item.dataset.dragging === 'true') return;
+            const depth = parseFloat(item.dataset.aboutParallax || '16');
+            const baseX = parseFloat(item.dataset.offsetX || '0');
+            const baseY = parseFloat(item.dataset.offsetY || '0');
+            item.style.transform = `translate3d(${baseX + nx * depth}px, ${baseY + ny * depth}px, 0)`;
+          });
+          rafId = null;
         });
       });
 
@@ -3052,25 +3145,30 @@
       const banner = document.getElementById('hero-bg-banner');
       const timecodeEl = document.getElementById('hero-timecode');
 
-      // A) Parallax en capas dentro del Hero
+      // A) Parallax en capas dentro del Hero (optimizado con requestAnimationFrame)
       const parallaxItems = document.querySelectorAll('.orbit-parallax');
       if (stage && window.matchMedia('(pointer: fine)').matches) {
+        let heroRafId = null;
         stage.addEventListener('mousemove', (e) => {
-          const rect = stage.getBoundingClientRect();
-          const nx = (e.clientX - rect.left) / rect.width - 0.5;
-          const ny = (e.clientY - rect.top) / rect.height - 0.5;
+          if (heroRafId) return;
+          heroRafId = requestAnimationFrame(() => {
+            const rect = stage.getBoundingClientRect();
+            const nx = (e.clientX - rect.left) / rect.width - 0.5;
+            const ny = (e.clientY - rect.top) / rect.height - 0.5;
 
-          parallaxItems.forEach((item) => {
-            if (item.dataset.dragging === 'true') return;
-            const depth = parseFloat(item.dataset.parallax || '15');
-            const baseX = parseFloat(item.dataset.offsetX || '0');
-            const baseY = parseFloat(item.dataset.offsetY || '0');
-            item.style.transform = `translate3d(${baseX + nx * depth}px, ${baseY + ny * depth}px, 0)`;
+            parallaxItems.forEach((item) => {
+              if (item.dataset.dragging === 'true') return;
+              const depth = parseFloat(item.dataset.parallax || '15');
+              const baseX = parseFloat(item.dataset.offsetX || '0');
+              const baseY = parseFloat(item.dataset.offsetY || '0');
+              item.style.transform = `translate3d(${baseX + nx * depth}px, ${baseY + ny * depth}px, 0)`;
+            });
+
+            if (banner) {
+              banner.style.transform = `scale(1.03) translate3d(${nx * -12}px, ${ny * -8}px, 0)`;
+            }
+            heroRafId = null;
           });
-
-          if (banner) {
-            banner.style.transform = `scale(1.03) translate3d(${nx * -12}px, ${ny * -8}px, 0)`;
-          }
         });
 
         stage.addEventListener('mouseleave', () => {
@@ -3292,17 +3390,8 @@
 
     // Aparición suave al hacer scroll
     function observeScrollReveals() {
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            observer.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
-
-      document.querySelectorAll('.reveal-on-scroll:not(.is-visible)').forEach((el) => {
-        observer.observe(el);
+      document.querySelectorAll('.reveal-on-scroll').forEach((el) => {
+        el.classList.add('is-visible');
       });
     }
 
@@ -3319,6 +3408,7 @@
       initHeroOrbitScene();
       initAboutOrbitParallax();
       observeScrollReveals();
+      observeAutoPauseVideos();
       safeRenderIcons();
     });
   </script>
