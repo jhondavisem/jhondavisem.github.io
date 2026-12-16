@@ -2217,31 +2217,19 @@
 
       if (item.type === 'local-video' && item.videoSrc) {
         return `
-          <div class="relative w-full h-full bg-[#161615] overflow-hidden">
-            <!-- Portada editorial de respaldo mientras carga el fotograma del video -->
-            <div class="signature-grid absolute inset-0 bg-gradient-to-br from-[#1F211B] via-[#151615] to-[#0B0C0B] flex flex-col justify-between p-5 sm:p-6 pointer-events-none">
-              <div class="flex items-center gap-2">
-                <span class="w-2 h-2 rounded-full bg-limeBrand animate-dot-pulse"></span>
-                <span class="text-[10px] font-mono tracking-widest text-limeBrand/90 uppercase">PREVIEW · 9:16</span>
-              </div>
-              <div class="my-auto pr-2">
-                <p class="font-display text-base sm:text-xl font-bold text-obsidian leading-snug line-clamp-3">${item.title}</p>
-                <p class="text-[11px] sm:text-xs text-sageMuted mt-1.5 line-clamp-2">${item.client}</p>
-              </div>
-              <div class="flex items-center justify-between text-[10px] font-mono text-sageMuted/80 border-t border-white/10 pt-2.5">
-                <span>HD VERTICAL</span>
-                <span class="text-emeraldBrand">● MP4</span>
-              </div>
-            </div>
+          <div class="relative w-full h-full bg-black overflow-hidden">
+            <!-- Fondo negro limpio mientras decodifica el fotograma real del video -->
+            <div class="absolute inset-0 bg-black pointer-events-none"></div>
 
-            <!-- Video buscando fotograma real en el segundo 0.8 (evita cuadros negros/blancos de fade-in inicial) -->
+            <!-- Fotograma real del video sin reproducir automáticamente (#t=1.0 evita cuadros negros iniciales) -->
             <video
-              src="${item.videoSrc}#t=0.8"
+              src="${item.videoSrc}#t=1.0"
               muted
               loop
               playsinline
-              preload="auto"
-              onloadedmetadata="try { if (this.duration > 1.2) this.currentTime = 0.8; } catch(e) {}"
+              preload="metadata"
+              onloadedmetadata="try { if (this.duration > 1.5) this.currentTime = 1.0; else if (this.duration > 0.3) this.currentTime = 0.25; } catch(e) {}"
+              onseeked="this.style.opacity='1';"
               onloadeddata="this.style.opacity='1';"
               onmouseenter="this.play().catch(()=>{})"
               onmouseleave="this.pause()"
@@ -2250,8 +2238,10 @@
               class="work-media relative z-10 w-full h-full object-cover"
             ></video>
 
-            <div class="absolute inset-0 z-20 bg-gradient-to-t from-black/70 via-black/15 to-black/25 group-hover:from-black/50 transition-colors pointer-events-none"></div>
+            <!-- Degradado cinematográfico sutil para resaltar el botón de play -->
+            <div class="absolute inset-0 z-20 bg-gradient-to-t from-black/75 via-black/15 to-black/25 group-hover:from-black/50 transition-colors pointer-events-none"></div>
 
+            <!-- Botón de reproducción centrado -->
             <div class="absolute inset-0 z-20 flex items-center justify-center pointer-events-none">
               <div class="w-12 h-12 rounded-full bg-ivory/95 text-canvas flex items-center justify-center shadow-[0_10px_28px_rgba(0,0,0,0.65)] group-hover:scale-110 transition-transform">
                 <i data-lucide="play" class="w-4 h-4 fill-current ml-0.5"></i>
@@ -2853,14 +2843,22 @@
 
         if (item.type === 'local-video' && item.videoSrc) {
           track.innerHTML = `
-            <div class="w-full h-full flex items-center justify-center bg-black">
+            <div class="relative w-full h-full flex items-center justify-center bg-[#0E0F0F]">
+              <div class="modal-video-loader absolute inset-0 flex flex-col items-center justify-center gap-3 pointer-events-none">
+                <div class="w-8 h-8 rounded-full border-2 border-white/15 border-t-limeBrand animate-spin"></div>
+                <span class="text-[11px] font-mono tracking-widest text-sageMuted uppercase">Cargando video...</span>
+              </div>
               <video
                 src="${item.videoSrc}"
                 autoplay
                 loop
                 controls
                 playsinline
-                class="w-full h-full object-contain"
+                preload="auto"
+                oncanplay="this.style.opacity='1'; const l = this.previousElementSibling; if (l) l.style.display='none';"
+                onplaying="this.style.opacity='1'; const l = this.previousElementSibling; if (l) l.style.display='none';"
+                style="opacity: 0; transition: opacity 0.25s ease;"
+                class="relative z-10 w-full h-full object-contain bg-black"
               ></video>
             </div>
           `;
